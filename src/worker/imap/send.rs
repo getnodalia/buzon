@@ -289,10 +289,10 @@ pub(super) async fn delete_draft(
     uid: u32,
 ) -> Result<(), async_imap::error::Error> {
     sel(session, path).await?;
-    let _: Result<Vec<Fetch>, _> = store_uids(session, uid.to_string(), "+FLAGS (\\Deleted)")
+    let _: Vec<Fetch> = store_uids(session, uid.to_string(), "+FLAGS (\\Deleted)")
         .await?
         .try_collect()
-        .await;
+        .await?;
     let _: Vec<u32> = expunge_all(session).await?.try_collect().await?;
     Ok(())
 }

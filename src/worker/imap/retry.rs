@@ -10,6 +10,25 @@ use crate::worker::imap::fetch_mode::{is_parse_error, previews_rejected, step_fe
 use crate::worker::imap::sync::load_messages;
 use crate::worker::imap::ImapSession;
 
+/// The session of the request, logging in again when an earlier step of the same request dropped
+/// it: a read that fails puts no session back, so a request that goes on to a second read (the
+/// sent copy's listing, then the draft's) cannot count on there being one.
+pub(super) async fn session_or_login<'a>(
+    session: &'a mut Option<ImapSession>,
+    account: &AccountConfig,
+) -> Result<&'a mut ImapSession, async_imap::error::Error> {
+    if session.is_none() {
+        *session = Some(
+            connect(account)
+                .await
+                .map_err(|_| async_imap::error::Error::ConnectionLost)?,
+        );
+    }
+    session
+        .as_mut()
+        .ok_or(async_imap::error::Error::ConnectionLost)
+}
+
 /// Run `load_messages`, retrying once over a fresh login if the first attempt
 /// fails (typically a server-dropped idle connection: "unexpected EOF"). On
 /// success the (possibly new) session is stored back; on failure it is dropped.
@@ -22,7 +41,10 @@ pub(super) async fn load_messages_retry(
     use_envelope: &mut bool,
     cache: Option<&Cache>,
 ) -> Result<Vec<Message>, async_imap::error::Error> {
-    let mut s = session.take().expect("session ensured before call");
+    session_or_login(session, account).await?;
+    let Some(mut s) = session.take() else {
+        return Err(async_imap::error::Error::ConnectionLost);
+    };
     let mut result = load_messages(account_id, &mut s, folder_id, path, *use_envelope, cache).await;
 
     // A non-empty success is trustworthy — keep the session and return it.
@@ -89,7 +111,10 @@ async fn with_one_retry<T>(
     account: &AccountConfig,
     mut read: impl AsyncFnMut(&mut ImapSession) -> Result<T, async_imap::error::Error>,
 ) -> Result<T, async_imap::error::Error> {
-    let mut s = session.take().expect("session ensured before call");
+    session_or_login(session, account).await?;
+    let Some(mut s) = session.take() else {
+        return Err(async_imap::error::Error::ConnectionLost);
+    };
     let mut res = read(&mut s).await;
     if res.is_err() {
         if let Ok(fresh) = connect(account).await {
@@ -154,4 +179,43 @@ pub(super) async fn load_raw_retry(
     uid: u32,
 ) -> Result<Vec<u8>, async_imap::error::Error> {
     with_one_retry(session, account, async |s| load_raw(s, path, uid).await).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::worker::test_support::sample_account;
+
+    /// A server that refuses at once: nothing listens on port 1 of this machine.
+    fn refusing() -> AccountConfig {
+        AccountConfig {
+            imap_host: "127.0.0.1".into(),
+            imap_port: 1,
+            password: "unused".into(),
+            ..sample_account()
+        }
+    }
+
+    // A read that fails drops the session, and a request that goes on to another read must get
+    // an error back, not a panic (sending an edited draft listed the sent copy, then the draft).
+    #[tokio::test]
+    async fn a_dropped_session_that_cannot_log_in_again_is_an_error() {
+        let account = refusing();
+        let mut session = None;
+        assert!(session_or_login(&mut session, &account).await.is_err());
+        assert!(session.is_none());
+        let mut envelope = false;
+        let listed =
+            load_messages_retry(1, &mut session, &account, 1, "INBOX", &mut envelope, None).await;
+        assert!(matches!(
+            listed,
+            Err(async_imap::error::Error::ConnectionLost)
+        ));
+        let body = load_raw_retry(&mut session, &account, "INBOX", 1).await;
+        assert!(matches!(
+            body,
+            Err(async_imap::error::Error::ConnectionLost)
+        ));
+        assert!(session.is_none());
+    }
 }
