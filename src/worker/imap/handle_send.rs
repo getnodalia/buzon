@@ -138,14 +138,19 @@ impl<E: Emit> ImapWorker<E> {
                         // when listing the sent copy fails, and the mail has gone
                         // out by now, so log in again and, failing that, leave the
                         // old draft where it is rather than lose the worker.
-                        match session_or_login(session, account).await {
-                            Ok(sess) => {
-                                let _ = delete_draft(sess, &o.path, o.uid).await;
+                        let deleted = match session_or_login(session, account).await {
+                            Ok(sess) => delete_draft(sess, &o.path, o.uid).await,
+                            Err(error) => Err(error),
+                        };
+                        match deleted {
+                            Ok(()) => {
+                                if let Some(c) = cache.as_ref() {
+                                    c.delete_message(account_id, &o.path, o.uid);
+                                }
                             }
-                            Err(e) => tracing::warn!("sent, but the old draft stays: {e}"),
-                        }
-                        if let Some(c) = cache.as_ref() {
-                            c.delete_message(account_id, &o.path, o.uid);
+                            Err(error) => {
+                                tracing::warn!("sent, but removing the old draft failed: {error}");
+                            }
                         }
                         if let Ok(messages) = load_messages_retry(
                             account_id,
