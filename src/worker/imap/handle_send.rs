@@ -6,7 +6,7 @@ use crate::i18n::{i18n, i18n_f};
 use crate::worker::compose::build::{build_draft, draft_message_id, restore_msgid_case};
 use crate::worker::drafts::{draft_not_saved, saving_text};
 use crate::worker::imap::folders::refresh_folders;
-use crate::worker::imap::retry::load_messages_retry;
+use crate::worker::imap::retry::{load_messages_retry, session_or_login};
 use crate::worker::imap::send::{
     append_draft, delete_draft, file_sent_copy, flush_outbox, index_sent_copy, mark_answered,
 };
@@ -134,12 +134,15 @@ impl<E: Emit> ImapWorker<E> {
                 // now-obsolete draft and refresh the Drafts folder.
                 if let Some(o) = message.draft_origin.clone() {
                     if o.account_id == account_id {
-                        {
-                            // Not `ensured`: index_sent_copy above can leave
-                            // the session `None`, and this then panics (a
-                            // suspected bug kept as it is, B1 in the notes).
-                            let sess = session.as_mut().unwrap();
-                            let _ = delete_draft(sess, &o.path, o.uid).await;
+                        // Not `ensured`: index_sent_copy above drops the session
+                        // when listing the sent copy fails, and the mail has gone
+                        // out by now, so log in again and, failing that, leave the
+                        // old draft where it is rather than lose the worker.
+                        match session_or_login(session, account).await {
+                            Ok(sess) => {
+                                let _ = delete_draft(sess, &o.path, o.uid).await;
+                            }
+                            Err(e) => tracing::warn!("sent, but the old draft stays: {e}"),
                         }
                         if let Some(c) = cache.as_ref() {
                             c.delete_message(account_id, &o.path, o.uid);
