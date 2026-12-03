@@ -3,6 +3,10 @@
 Buzón is the email client of the Nodalia suite: native, written in Rust, with no telemetry,
 remote content blocked by default and credentials kept in the system keyring.
 
+## What's new in 0.1.11
+
+- Looking for updates no longer fails with GitHub's request limit when several people or programs share a network: Buzón reads GitHub's release pages, which have no hourly limit, and only falls back to its API if those do not answer
+
 ## What's new in 0.1.10
 
 - Collapsing the sidebar and opening it again no longer shows two sets of window controls
