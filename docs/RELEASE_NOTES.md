@@ -3,6 +3,12 @@
 Buzón is the email client of the Nodalia suite: native, written in Rust, with no telemetry,
 remote content blocked by default and credentials kept in the system keyring.
 
+## What's new in 0.1.10
+
+- Collapsing the sidebar and opening it again no longer shows two sets of window controls
+- Sending an edited draft no longer stops the mail worker if the Sent listing fails
+- The mail libraries (`async-imap`, `mail-parser`, `rusqlite`) are up to date
+
 ## What's new in 0.1.9
 
 - The AppImage carries its version in the file name (`Buzon-0.1.9-x86_64.AppImage`), so Nodalia Launcher and the Nodalix Store can install and update it
