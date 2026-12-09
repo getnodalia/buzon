@@ -136,7 +136,11 @@ pub(super) async fn copy_uids(
 ) -> Result<(), async_imap::error::Error> {
     let cmd = format!("UID COPY {set} {}", quote_mailbox(dest));
     wire(&cmd);
-    let r = session.uid_copy(set, quote_mailbox(dest)).await;
+    // async-imap quotes the name itself (0.12 on; 0.10 sent it as given), so
+    // it goes in bare: quoted here too, a name with a space reached the
+    // server as `"\"Deleted Messages\""`, a mailbox that does not exist, and
+    // every delete on a server without MOVE (iCloud) failed.
+    let r = session.uid_copy(set, dest).await;
     wired(&cmd, &r);
     r
 }

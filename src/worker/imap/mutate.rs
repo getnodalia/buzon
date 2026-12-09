@@ -95,11 +95,9 @@ pub(super) async fn uid_move(
     if can_move {
         return mv_uids(session, set, dest).await;
     }
-    // `uid_copy` sends the mailbox name as given (unlike `uid_mv`, which
-    // quotes it), so a name with a space — iCloud's "Deleted Messages", the
-    // one server this path actually serves — went out bare and every move
-    // and delete there answered "BAD Parse Error" (1.22.0 to 1.23.0).
-    // `copy_uids` quotes it.
+    // A name with a space — iCloud's "Deleted Messages", the one server this
+    // path actually serves — has to reach the server quoted exactly once, or
+    // every move and delete there fails (see `copy_uids`).
     copy_uids(session, set, dest).await?;
     flag_deleted_and_expunge(session, set).await
 }
