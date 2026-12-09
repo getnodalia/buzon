@@ -1072,13 +1072,11 @@ fn live_delete_leaves_the_inbox() {
             .collect();
         all.sort_unstable();
         let ours: Vec<u32> = all.split_off(all.len() - 4);
-        println!("inbox uids before {all:?} ours {ours:?}");
 
         // One by one, then the other three in one command.
-        let created = crate::worker::imap::mutate::move_message(&mut sess, "INBOX", ours[0], &trash)
+        crate::worker::imap::mutate::move_message(&mut sess, "INBOX", ours[0], &trash)
             .await
             .expect("move one");
-        println!("created trash: {created}");
         move_messages(&mut sess, "INBOX", &ours[1..], &trash)
             .await
             .expect("move three");
@@ -1088,13 +1086,11 @@ fn live_delete_leaves_the_inbox() {
         let mut other = connect(&account).await.expect("connect again");
         sel(&mut other, "INBOX").await.expect("select");
         let left = search_uids(&mut other, "ALL").await.expect("search");
-        println!("inbox uids after {left:?}");
         assert!(
             ours.iter().all(|u| !left.contains(u)),
-            "deleted mail is still in the Inbox: {left:?}"
+            "deleted mail is still in the Inbox"
         );
         let binned = sel(&mut other, &trash).await.expect("trash").exists;
-        println!("trash holds {binned}");
         assert!(binned >= 4, "and in Trash");
         let all_trash: Vec<u32> = search_uids(&mut other, "ALL")
             .await
