@@ -3,6 +3,10 @@
 Buzón is the email client of the Nodalia suite: native, written in Rust, with no telemetry,
 remote content blocked by default and credentials kept in the system keyring.
 
+## What's new in 0.1.12
+
+- Deleting or moving mail works again on servers without the MOVE command, iCloud among them: the folder name reached the server written twice over, so the move was refused and the mail came back on the next sync
+
 ## What's new in 0.1.11
 
 - Looking for updates no longer fails with GitHub's request limit when several people or programs share a network: Buzón reads GitHub's release pages, which have no hourly limit, and only falls back to its API if those do not answer

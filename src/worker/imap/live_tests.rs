@@ -1019,3 +1019,85 @@ fn live_offline_period_is_kept() {
         delete_box(sess, &folder).await.expect("clean up");
     });
 }
+
+/// Deleting mail (#delete): moved to the Trash by name with a space in it, as
+/// iCloud's "Deleted Messages", the mail has to be gone from the Inbox on the
+/// server and in Trash, with `IMAP_LIVE=host,port,user,password` and
+/// `IMAP_TRASH=Deleted Messages`. Run against a server with MOVE and one
+/// without it.
+#[test]
+#[ignore]
+fn live_delete_leaves_the_inbox() {
+    let (Ok(spec), Ok(trash)) = (std::env::var("IMAP_LIVE"), std::env::var("IMAP_TRASH")) else {
+        return;
+    };
+    let p: Vec<&str> = spec.splitn(4, ',').collect();
+    let account = AccountConfig {
+        imap_host: p[0].into(),
+        imap_port: p[1].parse().expect("port"),
+        username: p[2].into(),
+        password: p[3].into(),
+        security: Some(crate::config::ServerSecurity {
+            imap_starttls: false,
+            imap_accept_invalid_certs: true,
+            ..Default::default()
+        }),
+        ..sample_account()
+    };
+    let pid = std::process::id();
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
+    rt.block_on(async {
+        let mut sess = connect(&account).await.expect("connect");
+        // Dovecot makes its special folders when it first lists them.
+        list_folders(1, &mut sess, &Default::default(), &[])
+            .await
+            .expect("list");
+        for n in 0..4 {
+            let raw = format!(
+                "From: Ann <ann@example.test>\r\nTo: me@example.test\r\nSubject: del-{pid}-{n}\r\n\
+                 Message-ID: <del-{pid}-{n}@example.test>\r\nDate: Sun, 25 Oct 2026 08:00:0{n} +0000\r\n\r\nbye\r\n"
+            );
+            append_dated(&mut sess, "INBOX", None, None, raw.as_bytes())
+                .await
+                .expect("append");
+        }
+        sel(&mut sess, "INBOX").await.expect("select");
+        let mut all: Vec<u32> = search_uids(&mut sess, "ALL")
+            .await
+            .expect("search")
+            .into_iter()
+            .collect();
+        all.sort_unstable();
+        let ours: Vec<u32> = all.split_off(all.len() - 4);
+
+        // One by one, then the other three in one command.
+        crate::worker::imap::mutate::move_message(&mut sess, "INBOX", ours[0], &trash)
+            .await
+            .expect("move one");
+        move_messages(&mut sess, "INBOX", &ours[1..], &trash)
+            .await
+            .expect("move three");
+
+        // A fresh connection sees what the server holds, not what this one
+        // remembers.
+        let mut other = connect(&account).await.expect("connect again");
+        sel(&mut other, "INBOX").await.expect("select");
+        let left = search_uids(&mut other, "ALL").await.expect("search");
+        assert!(
+            ours.iter().all(|u| !left.contains(u)),
+            "deleted mail is still in the Inbox"
+        );
+        let binned = sel(&mut other, &trash).await.expect("trash").exists;
+        assert!(binned >= 4, "and in Trash");
+        let all_trash: Vec<u32> = search_uids(&mut other, "ALL")
+            .await
+            .expect("search")
+            .into_iter()
+            .collect();
+        let _ = purge_messages(&mut other, &trash, &all_trash).await;
+        let _ = other.close().await;
+    });
+}
