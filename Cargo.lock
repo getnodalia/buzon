@@ -357,7 +357,7 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
 name = "buzon"
-version = "0.1.12"
+version = "0.1.13"
 dependencies = [
  "ammonia",
  "async-imap",
@@ -2223,7 +2223,7 @@ dependencies = [
 [[package]]
 name = "nodalia-gtk"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=5cda41eb011afa8eb93c02d8aa7d62c9642ad977#5cda41eb011afa8eb93c02d8aa7d62c9642ad977"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=c0a86d6e384736ccfbe60cb91e254d071ee2baf1#c0a86d6e384736ccfbe60cb91e254d071ee2baf1"
 dependencies = [
  "gtk4",
  "pango",

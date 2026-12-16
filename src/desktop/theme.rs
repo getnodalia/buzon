@@ -219,6 +219,14 @@ fn repaint() {
 /// shadow. Because this string is empty under the stock look, none of it
 /// reaches an unthemed window — stock Nodalia tokens stay in charge.
 ///
+/// Nodalia's status tokens are a pair for text: `-fg` is the color a message,
+/// a star or a file-type glyph is drawn in on an ordinary surface, and `-bg`
+/// the pale tint behind it. They take the palette's own `*_foreground` and
+/// `*_surface`. The solid fill and the text on it, which a destructive button
+/// wears, are the GTK named colors (`error_bg_color` and `error_fg_color`).
+/// Feeding the solid pair to the tokens left every error line and star in a
+/// light theme white, or black in a dark one.
+///
 /// The sidebar's divider keeps the toolkit's own shade values rather than
 /// the palette's `sidebar_border`: every theme's tint is lighter than the
 /// sidebar behind it, which drew a bright line down the window beside the
@@ -249,10 +257,10 @@ fn css(p: &Palette, dark: bool) -> String {
 --ndl-color-border-subtle: {border};\
 --ndl-color-border-strong: {border};\
 --ndl-color-selection-bg: {accent};\
---ndl-color-status-danger-bg: {error};\
---ndl-color-status-danger-fg: {on_error};\
---ndl-color-status-warning-bg: {warning};\
---ndl-color-status-warning-fg: {on_warning};\
+--ndl-color-status-danger-bg: {error_surface};\
+--ndl-color-status-danger-fg: {error_text};\
+--ndl-color-status-warning-bg: {warning_surface};\
+--ndl-color-status-warning-fg: {warning_text};\
 --ndl-color-control-bg: {surface};\
 --ndl-color-control-bg-hover: {raised};\
 }}\
@@ -290,10 +298,13 @@ fn css(p: &Palette, dark: bool) -> String {
 @define-color accent_fg_color {accent_fg};\
 @define-color destructive_bg_color {error};\
 @define-color destructive_fg_color {on_error};\
+@define-color destructive_color {error_text};\
 @define-color error_bg_color {error};\
 @define-color error_fg_color {on_error};\
+@define-color error_color {error_text};\
 @define-color warning_bg_color {warning};\
 @define-color warning_fg_color {on_warning};\
+@define-color warning_color {warning_text};\
 @define-color shade_color {shade};\
 @define-color scrollbar_outline_color {surface};\
 .mail-split > separator {{background-color: transparent;\
@@ -312,6 +323,69 @@ border: none;box-shadow: none;outline: none;}}",
         accent_fg = p.accent_foreground,
         muted = p.text_muted,
         error = p.error,
+        error_text = p.error_foreground,
+        error_surface = p.error_surface,
         warning = p.warning,
+        warning_text = p.warning_foreground,
+        warning_surface = p.warning_surface,
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Status text is read on the theme's own surfaces: every theme, light
+    /// and dark, has to keep it apart from them. 3:1 is WCAG's floor for
+    /// glyphs and large text, which the star and the file-type icons are.
+    #[test]
+    fn status_text_reads_on_every_theme_surface() {
+        for theme in catalog() {
+            for dark in [false, true] {
+                let p = theme.variant(dark);
+                for (role, text) in [
+                    ("error", p.error_foreground),
+                    ("warning", p.warning_foreground),
+                ] {
+                    for (ground_name, ground) in [
+                        ("surface", p.surface),
+                        ("raised", p.surface_raised),
+                        ("chrome", p.chrome),
+                    ] {
+                        let ratio = crate::color::contrast_of(text, ground);
+                        assert!(
+                            ratio.is_some_and(|r| r >= 3.0),
+                            "{} ({}): {role} text {text} on {ground_name} {ground} is {ratio:?}",
+                            theme.id,
+                            if dark { "dark" } else { "light" },
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    /// The tokens the stylesheet colors text with carry the text colors, not
+    /// the text-on-a-solid-fill ones.
+    #[test]
+    fn status_tokens_carry_the_text_colors() {
+        for theme in catalog() {
+            for dark in [false, true] {
+                let p = theme.variant(dark);
+                let sheet = css(p, dark);
+                for (token, value) in [
+                    ("--ndl-color-status-danger-fg", p.error_foreground),
+                    ("--ndl-color-status-danger-bg", p.error_surface),
+                    ("--ndl-color-status-warning-fg", p.warning_foreground),
+                    ("--ndl-color-status-warning-bg", p.warning_surface),
+                ] {
+                    assert!(
+                        sheet.contains(&format!("{token}: {value};")),
+                        "{}: {token} is not {value}",
+                        theme.id
+                    );
+                }
+            }
+        }
+    }
 }

@@ -3,6 +3,14 @@
 Buzón is the email client of the Nodalia suite: native, written in Rust, with no telemetry,
 remote content blocked by default and credentials kept in the system keyring.
 
+## What's new in 0.1.13
+
+- The light theme reads when the system is dark or in high contrast: row titles in Preferences, a contact's details and the composer's "From" field no longer come out white on white
+- In the colour themes, error and warning text, the star of a starred message and the file-type icons wear the theme's error and warning colours instead of white or black
+- The account's Storage row shows its bar
+- The swipe-to-delete icon is red on its pale ground instead of white
+- The attachment viewer's buttons are white on its dark ground in the light theme too
+
 ## What's new in 0.1.12
 
 - Deleting or moving mail works again on servers without the MOVE command, iCloud among them: the folder name reached the server written twice over, so the move was refused and the mail came back on the next sync
