@@ -184,10 +184,10 @@ The full list. The [README](../README.md) carries a shorter one.
   through the Model Context Protocol, as far as you allow it per account, per
   action and per folder. It cannot send, erase mail for good or read encrypted
   mail. See [Configuration](DOCUMENTATION.md#ai-agents).
-- **GNOME-native:** adaptive three-pane layout, per-account colours and
+- **Nodalia Design:** drawn in the Nodalia Design Language, with an adaptive three-pane layout, per-account colours and
   emoji, picture or Gravatar avatars, light and dark following the system.
 - **Appearance themes:** five palettes (Rose, Forest, Tidal, Earth and
-  Midnight), each with its own light and dark version, or the stock GNOME
+  Midnight), each with its own light and dark version, or Nodalia's own
   colours.
 - **Focus Mode:** Ctrl+Shift+F folds the toolbars, sidebar and list down to
   what you are reading, and puts it back afterwards. All of it is set on its

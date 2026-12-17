@@ -122,6 +122,15 @@ pub(super) fn present(
     win.present();
 }
 
+/// Whether there is a GNOME Contacts to open. Nodalix OS and many other
+/// desktops ship none, and a menu entry that opens nothing reads as broken, so
+/// what offers it asks first. Inside a Flatpak the host's programs cannot be
+/// seen: there the answer stays yes, and D-Bus activation finds out.
+pub(crate) fn gnome_contacts_available() -> bool {
+    crate::desktop::platform::is_flatpak()
+        || gtk::glib::find_program_in_path("gnome-contacts").is_some()
+}
+
 /// Open GNOME Contacts showing one contact. Best effort: outside a sandbox
 /// `gnome-contacts -i <uid>` selects the individual; the Flatpak D-Bus path
 /// can only raise the app.

@@ -1,6 +1,6 @@
 [package]
 name = "buzon"
-version = "0.1.13"
+version = "0.2.0"
 edition = "2021"
 description = "The email client of the Nodalia suite"
 license = "AGPL-3.0-or-later"
@@ -19,12 +19,10 @@ beta = []
 # blocking one spins a nested main loop and glib's future executor aborts when
 # re-entered (see MessageViewInput::Print). The GNOME 50 runtime has GTK 4.20.
 gtk = { package = "gtk4", version = "0.11", features = ["v4_20"] }
-# v1_7 for AdwWrapBox: the composer's format bar wraps onto a second row
-# when the composer is narrow (#358). It also carries v1_6's
-# AdwStyleManager:accent-color, which the System theme swatch reads.
-# libadwaita 1.7 is a 2025 release; the GNOME 50 runtime has 1.9.
+# The Nodalia Design Language: the theme and every widget of the interface.
+# Both crates come from one commit of nodalia-design.
 nodalia-gtk = { git = "https://github.com/getnodalia/nodalia-design", rev = "d168ae9a2ad1d8b7183175969e4b7e2c55777b2e", features = ["relm4"] }
-nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00" }
+nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "d168ae9a2ad1d8b7183175969e4b7e2c55777b2e" }
 relm4 = { version = "0.11", default-features = false, features = ["macros"] }
 # v2_44 for WebKitEditorState::changed: the composer's undo (#200) has to know
 # when the body's own text history gains or loses a step, and that signal is

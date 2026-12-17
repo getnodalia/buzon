@@ -539,7 +539,7 @@ impl ContactsPage {
             );
         }
         // GNOME Contacts knows nothing of the Buzón book, nor of groups.
-        if !local && !group {
+        if !local && !group && crate::ui::contacts_browser::gnome_contacts_available() {
             first.push(
                 MenuEntry::new(i18n("Open in GNOME Contacts"), move || {
                     let _ = sg.send(ContactsPageInput::OpenInGnome(idx));

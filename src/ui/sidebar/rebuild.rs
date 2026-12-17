@@ -529,6 +529,11 @@ impl Sidebar {
                     let Some(widget) = gesture.widget() else {
                         return;
                     };
+                    // Without GNOME Contacts the menu would hold an entry
+                    // that opens nothing.
+                    if !crate::ui::contacts_browser::gnome_contacts_available() {
+                        return;
+                    }
                     let s2 = s.clone();
                     show_context_menu(
                         &widget,

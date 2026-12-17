@@ -111,8 +111,8 @@ pub(crate) fn desktop_icon_theme() -> gtk::IconTheme {
     theme
 }
 
-/// Whether every bundled icon is drawn from the bundle: any that resolves
-/// elsewhere is logged with the file that won, so the exported log names
+/// Whether every bundled icon is drawn from the bundle or from Nodalia's
+/// theme: any that resolves elsewhere is logged with the file that won, so the exported log names
 /// the culprit when an icon looks wrong on someone's system.
 fn check_icon_sources(theme: &gtk::IconTheme) {
     let dir = format!("{ICON_RESOURCE}/scalable/actions");
@@ -132,7 +132,11 @@ fn check_icon_sources(theme: &gtk::IconTheme) {
             gtk::IconLookupFlags::empty(),
         );
         let uri = icon.file().map(|f| f.uri().to_string()).unwrap_or_default();
-        if !uri.starts_with(&format!("resource://{ICON_RESOURCE}/")) {
+        // Nodalia's theme answers many of these names with its own drawing,
+        // ahead of the bundle, and that is the one wanted.
+        let ours = uri.starts_with(&format!("resource://{ICON_RESOURCE}/"))
+            || uri.contains(&format!("/{}/", ndl::ICON_THEME));
+        if !ours {
             foreign += 1;
             tracing::warn!("icon {name} is drawn from {uri}, not from Buzón's own icons");
         }

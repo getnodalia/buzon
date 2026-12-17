@@ -15,8 +15,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Un client de correu ràpid i natiu per al GNOME"
+msgid "The email client of the Nodalia suite"
+msgstr "El client de correu de la suite Nodalia"
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs and "
@@ -8619,11 +8619,8 @@ msgid "Email Client"
 msgstr "Client de correu"
 
 msgid ""
-"A fast, GNOME-native email client, built with Rust and libadwaita. Open "
-"source and private by default."
-msgstr ""
-"Un client de correu ràpid i natiu per al GNOME, construït amb Rust i "
-"libadwaita. De codi obert i privat per defecte."
+"The email client of the Nodalia suite. Open source and private by default."
+msgstr "El client de correu de la suite Nodalia. Codi obert i privat per defecte."
 
 msgid "Email;Mail;IMAP;"
 msgstr "Correu;Mail;IMAP;"

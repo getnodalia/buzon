@@ -16,8 +16,8 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 
 #. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Szybki klient poczty stworzony dla środowiska GNOME"
+msgid "The email client of the Nodalia suite"
+msgstr "Klient poczty pakietu Nodalia"
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs and "
@@ -8685,12 +8685,8 @@ msgid "Email Client"
 msgstr "Klient poczty"
 
 msgid ""
-"A fast, GNOME-native email client, built with Rust and libadwaita. Open "
-"source and private by default."
-msgstr ""
-"Szybki klient poczty stworzony dla środowiska GNOME, napisany w języku Rust "
-"z użyciem biblioteki libadwaita. Otwarte oprogramowanie, domyślnie dbające o "
-"prywatność."
+"The email client of the Nodalia suite. Open source and private by default."
+msgstr "Klient poczty pakietu Nodalia. Otwarte oprogramowanie, domyślnie prywatne."
 
 msgid "Email;Mail;IMAP;"
 msgstr "E-mail;Poczta;Mail;Wiadomości;IMAP;"
