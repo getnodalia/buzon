@@ -214,6 +214,7 @@ impl SystemPage {
 
                 // The Files right-click extension (#188).
                 add = &ndl::PreferencesGroup {
+                    set_visible: model.nautilus.offered(),
                     set_title: &i18n("GNOME Files Integration"),
                     set_description: Some(
                         i18n("Adds “Send with Buzón” to the right-click menu in Files. Needs the nautilus-python package and a restart of Files.").as_str()

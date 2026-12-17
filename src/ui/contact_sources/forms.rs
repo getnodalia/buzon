@@ -26,22 +26,24 @@ pub(super) fn source_header(source: &Source) -> gtk::Widget {
     b.upcast()
 }
 
-/// A note with a button to where the thing is changed.
+/// A note, with a button to where the thing is changed when there is such a
+/// place on this desktop.
 pub(super) fn info_group(
     title: &str,
     text: &str,
-    button: &str,
-    open: fn(),
+    button: Option<(&str, fn())>,
 ) -> ndl::PreferencesGroup {
     let group = ndl::PreferencesGroup::new();
     let row = ndl::ActionRow::new();
     row.set_title(&gtk::glib::markup_escape_text(title));
     row.set_subtitle(&gtk::glib::markup_escape_text(text));
     row.set_subtitle_lines(4);
-    let b = gtk::Button::with_label(button);
-    b.set_valign(gtk::Align::Center);
-    b.connect_clicked(move |_| open());
-    row.add_suffix(&b);
+    if let Some((label, open)) = button {
+        let b = gtk::Button::with_label(label);
+        b.set_valign(gtk::Align::Center);
+        b.connect_clicked(move |_| open());
+        row.add_suffix(&b);
+    }
     group.add(&row);
     group
 }

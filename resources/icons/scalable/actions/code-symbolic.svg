@@ -1,7 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- View Source: angle brackets, the universal "code" glyph (#22 — the ghost
-     icon it replaces said nothing about what the button does). -->
-<svg height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
-    <path d="m 5.65 3.35 -4.29 4.29 c -0.2 0.2 -0.2 0.52 0 0.72 l 4.29 4.29 1.41 -1.41 -3.24 -3.24 3.24 -3.24 z"/>
-    <path d="m 10.35 3.35 4.29 4.29 c 0.2 0.2 0.2 0.52 0 0.72 l -4.29 4.29 -1.41 -1.41 3.24 -3.24 -3.24 -3.24 z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path class="transparent-fill foreground-stroke" fill="none" stroke="rgb(0,0,0)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7l-5 5 5 5M15.5 7l5 5-5 5"/></svg>

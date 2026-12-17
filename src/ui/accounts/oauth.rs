@@ -67,14 +67,36 @@ fn sign_in(
     });
 }
 
-/// Open GNOME Settings → Online Accounts. Uses D-Bus app activation so it works
-/// both natively and inside a Flatpak (with `--talk-name=org.gnome.Settings`);
-/// falls back to the CLI on non-GNOME/older setups.
+/// Open the desktop's Online Accounts settings. Nodalix's own Settings come
+/// first: Nodalix OS has no GNOME Settings, so there the other two ways open
+/// nothing. Elsewhere it is GNOME Settings, by D-Bus activation so it works
+/// natively and inside a Flatpak (with `--talk-name=org.gnome.Settings`),
+/// then by its command line on older setups.
 pub(crate) fn open_online_accounts() {
-    if activate_online_accounts_panel().is_err() {
-        let _ = std::process::Command::new("gnome-control-center")
-            .arg("online-accounts")
-            .spawn();
+    if spawn_settings(NODALIX_SETTINGS) || activate_online_accounts_panel().is_ok() {
+        return;
+    }
+    spawn_settings("gnome-control-center");
+}
+
+/// The settings app of Nodalix OS.
+const NODALIX_SETTINGS: &str = "nodalix-settings";
+
+/// Start `program` on its Online Accounts page. False when it is not
+/// installed. The child is reaped on a thread of its own, so it does not
+/// stay behind as a zombie for as long as Buzón runs.
+fn spawn_settings(program: &str) -> bool {
+    match std::process::Command::new(program)
+        .arg("online-accounts")
+        .spawn()
+    {
+        Ok(mut child) => {
+            std::thread::spawn(move || {
+                let _ = child.wait();
+            });
+            true
+        }
+        Err(_) => false,
     }
 }
 

@@ -17,8 +17,8 @@ msgstr ""
 "X-Generator: Gtranslator 51.0\n"
 
 #. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Egy gyors, GNOME-alapú e-mail kliens"
+msgid "The email client of the Nodalia suite"
+msgstr "A Nodalia csomag levelezőprogramja"
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs and "
@@ -8647,12 +8647,8 @@ msgid "Email Client"
 msgstr "E-mail kliens"
 
 msgid ""
-"A fast, GNOME-native email client, built with Rust and libadwaita. Open "
-"source and private by default."
-msgstr ""
-"Egy gyors, GNOME-kompatibilis e-mail kliens, amelyet Rust és a libadwaita "
-"segítségével fejlesztettek ki. Nyílt forráskódú, alapértelmezés szerint "
-"magánjellegű."
+"The email client of the Nodalia suite. Open source and private by default."
+msgstr "A Nodalia csomag levelezőprogramja. Nyílt forráskódú és alapértelmezés szerint privát."
 
 msgid "Email;Mail;IMAP;"
 msgstr "E-mail;Levél;IMAP;"

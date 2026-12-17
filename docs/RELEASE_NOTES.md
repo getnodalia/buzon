@@ -3,6 +3,15 @@
 Buzón is the email client of the Nodalia suite: native, written in Rust, with no telemetry,
 remote content blocked by default and credentials kept in the system keyring.
 
+## What's new in 0.2.0
+
+- Every icon is the Nodalia Design Language's: some fifty that still had a heavier, filled drawing (reply, forward, attach, the format bar, archive, inbox, filter, contacts, the file types) share Nodalia's stroke now
+- On Nodalix OS, "Open Online Accounts" opens Nodalix's Settings instead of doing nothing
+- The entries that open the desktop's contacts app, and the integration with its file manager, show only where those apps are installed
+- Buttons that come in pairs, such as Send and its menu, are drawn as one piece again
+- Rows that state a fact in a contact's or an account's card show the name small and the value prominent
+- About and the launcher describe Buzón as the email client of the Nodalia suite
+
 ## What's new in 0.1.13
 
 - The light theme reads when the system is dark or in high contrast: row titles in Preferences, a contact's details and the composer's "From" field no longer come out white on white

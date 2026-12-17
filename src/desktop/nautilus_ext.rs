@@ -60,6 +60,9 @@ pub(crate) struct State {
     /// cannot be seen from here (inside the Flatpak the host's /usr is not
     /// mounted).
     pub(crate) loader: Option<bool>,
+    /// Whether GNOME Files itself is on the system, `None` inside the Flatpak
+    /// like `loader`.
+    pub(crate) files: Option<bool>,
 }
 
 impl State {
@@ -71,7 +74,15 @@ impl State {
             status,
             loaded,
             loader: loader_present(),
+            files: files_present(),
         }
+    }
+
+    /// Whether Settings has anything to offer: not on a desktop with another
+    /// file manager (Nodalix OS has its own), where the entry would never
+    /// show. A copy installed earlier can still be removed there.
+    pub(crate) fn offered(&self) -> bool {
+        self.files != Some(false) || self.status != Status::NotInstalled
     }
 }
 
@@ -91,15 +102,7 @@ fn loader_present() -> Option<bool> {
     if crate::desktop::platform::is_flatpak() {
         return None;
     }
-    const DIRS: &[&str] = &[
-        "/usr/lib64/nautilus/extensions-4",
-        "/usr/lib/nautilus/extensions-4",
-        "/usr/lib/x86_64-linux-gnu/nautilus/extensions-4",
-        "/usr/lib/aarch64-linux-gnu/nautilus/extensions-4",
-        "/usr/local/lib64/nautilus/extensions-4",
-        "/usr/local/lib/nautilus/extensions-4",
-    ];
-    Some(DIRS.iter().any(|d| {
+    Some(EXTENSION_DIRS.iter().any(|d| {
         std::fs::read_dir(d).is_ok_and(|entries| {
             entries.flatten().any(|e| {
                 e.file_name()
@@ -109,6 +112,33 @@ fn loader_present() -> Option<bool> {
         })
     }))
 }
+
+/// Whether GNOME Files is installed: the extensions folder its package owns
+/// is there, or its program is. On Nodalix OS a `nautilus` command exists
+/// that opens Nodalix's own file manager, which loads no such extension, so
+/// there the program alone does not count. `None` inside the Flatpak.
+fn files_present() -> Option<bool> {
+    if crate::desktop::platform::is_flatpak() {
+        return None;
+    }
+    let found = |program: &str| gtk::glib::find_program_in_path(program).is_some();
+    Some(
+        EXTENSION_DIRS
+            .iter()
+            .any(|d| std::path::Path::new(d).is_dir())
+            || (found("nautilus") && !found("nodalix-archivador")),
+    )
+}
+
+/// Where distributions put the extensions GNOME Files loads.
+const EXTENSION_DIRS: &[&str] = &[
+    "/usr/lib64/nautilus/extensions-4",
+    "/usr/lib/nautilus/extensions-4",
+    "/usr/lib/x86_64-linux-gnu/nautilus/extensions-4",
+    "/usr/lib/aarch64-linux-gnu/nautilus/extensions-4",
+    "/usr/local/lib64/nautilus/extensions-4",
+    "/usr/local/lib/nautilus/extensions-4",
+];
 
 fn status_at(path: &std::path::Path) -> Status {
     match std::fs::read_to_string(path) {

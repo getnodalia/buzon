@@ -15,8 +15,8 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Быстрый почтовый клиент, разработанный для GNOME"
+msgid "The email client of the Nodalia suite"
+msgstr "Почтовый клиент пакета Nodalia"
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs and "
@@ -8690,11 +8690,8 @@ msgid "Email Client"
 msgstr "Почтовый клиент"
 
 msgid ""
-"A fast, GNOME-native email client, built with Rust and libadwaita. Open "
-"source and private by default."
-msgstr ""
-"Быстрый почтовый клиент для GNOME, написанный на Rust и libadwaita. Открытый "
-"исходный код и конфиденциальность по умолчанию."
+"The email client of the Nodalia suite. Open source and private by default."
+msgstr "Почтовый клиент пакета Nodalia. Открытый исходный код и приватность по умолчанию."
 
 msgid "Email;Mail;IMAP;"
 msgstr "Email;Mail;IMAP;Почта;Электронная почта;Письма;"

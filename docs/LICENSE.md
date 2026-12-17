@@ -28,6 +28,17 @@ can fill a sender's avatar: they come from
 [Simple Icons](https://simpleicons.org) (CC0), remain their owners' marks, and
 are listed with their sources in [data/logos/README.md](../data/logos/README.md).
 
+## Icons
+
+The interface's icons are the Nodalia Design Language's, from
+[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT, © 2026
+Nodalia contributors): the ones `nodalia-gtk` draws by name, and the copies in
+`data/icons/hicolor/symbolic/actions/` that stand in for names it does not
+answer yet. The few icons there with no Nodalia drawing so far, and the ones
+GTK draws for its own widgets, are from the
+[Adwaita icon theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme)
+(LGPL-3.0-or-later or CC-BY-SA-3.0).
+
 ## New-mail sounds
 
 The built-in new-mail sounds (Click, Hum, String and Swing) are GNOME's alert
@@ -39,8 +50,8 @@ sounds from [GNOME Settings](https://gitlab.gnome.org/GNOME/gnome-control-center
 
 The appearance themes (Rose, Forest, Tidal, Earth and Midnight) are the theme
 library from [T3 Code](https://github.com/pingdotgg/t3code) (MIT, © 2026 T3
-Tools Inc.), converted to sRGB, renamed, and mapped onto libadwaita's colour
-roles by `tools/gen-themes.py`. Buzón is not affiliated with or endorsed by
+Tools Inc.), converted to sRGB, renamed, and mapped onto the Nodalia Design Language's
+colour roles by `tools/gen-themes.py`. Buzón is not affiliated with or endorsed by
 T3 Tools.
 
 ## SQLCipher

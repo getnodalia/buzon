@@ -2663,3 +2663,31 @@ ndl-overlay-split-view.mail-islands > .ndl-content-pane {
   background-color: transparent;
 }
 
+
+/* Buttons that belong together (the composer's Send and its menu, the
+   gallery's view switch, an account's server and port): one shape, with the
+   corners squared where two of them meet and the shared edge drawn once. */
+.linked:not(.vertical) > button:not(:last-child),
+.linked:not(.vertical) > menubutton:not(:last-child) > button,
+.linked:not(.vertical) > entry:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.linked:not(.vertical) > button:not(:first-child),
+.linked:not(.vertical) > menubutton:not(:first-child) > button,
+.linked:not(.vertical) > entry:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: -1px;
+}
+
+/* A row that states a fact (a contact's phone, an account's address): the
+   label is the small line and the value the one that is read. */
+row.property .title {
+  font-size: 0.85em;
+  color: var(--ndl-color-text-secondary);
+}
+row.property .subtitle {
+  font-size: 1em;
+  color: var(--ndl-color-text-primary);
+}

@@ -179,11 +179,16 @@ impl ContactSources {
             )),
             Kind::Ldap(d) => Some(ldap_form(d.clone(), sender.input_sender().clone())),
             Kind::ThisComputer => {
+                // The button only where there is a GNOME Contacts to open.
+                let gnome_contacts = crate::ui::contacts_browser::gnome_contacts_available()
+                    .then(|| i18n("Open GNOME Contacts"));
                 page.append(&info_group(
                     &i18n("Kept by Evolution Data Server"),
                     &i18n("The address books GNOME Contacts and Evolution keep on this computer."),
-                    &i18n("Open GNOME Contacts"),
-                    crate::ui::contacts_browser::launch_gnome_contacts,
+                    gnome_contacts.as_ref().map(|label| {
+                        let open: fn() = crate::ui::contacts_browser::launch_gnome_contacts;
+                        (label.as_str(), open)
+                    }),
                 ));
                 None
             }
@@ -191,8 +196,10 @@ impl ContactSources {
                 page.append(&info_group(
                     &i18n("Set up in GNOME Online Accounts"),
                     &i18n("Its sign-in and its Contacts switch are in GNOME Settings."),
-                    &i18n("Open Online Accounts"),
-                    crate::ui::accounts::open_online_accounts,
+                    Some((
+                        i18n("Open Online Accounts").as_str(),
+                        crate::ui::accounts::open_online_accounts,
+                    )),
                 ));
                 None
             }
@@ -239,8 +246,10 @@ impl ContactSources {
                 page.append(&info_group(
                     &i18n("Added in GNOME Online Accounts"),
                     &i18n("Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Contacts on, and it will be listed here."),
-                    &i18n("Open Online Accounts"),
-                    crate::ui::accounts::open_online_accounts,
+                    Some((
+                        i18n("Open Online Accounts").as_str(),
+                        crate::ui::accounts::open_online_accounts,
+                    )),
                 ));
                 *self.save_action.borrow_mut() = None;
                 self.save_btn.set_visible(false);
