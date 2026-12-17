@@ -23,7 +23,7 @@ gtk = { package = "gtk4", version = "0.11", features = ["v4_20"] }
 # when the composer is narrow (#358). It also carries v1_6's
 # AdwStyleManager:accent-color, which the System theme swatch reads.
 # libadwaita 1.7 is a 2025 release; the GNOME 50 runtime has 1.9.
-nodalia-gtk = { git = "https://github.com/getnodalia/nodalia-design", rev = "c0a86d6e384736ccfbe60cb91e254d071ee2baf1", features = ["relm4"] }
+nodalia-gtk = { git = "https://github.com/getnodalia/nodalia-design", rev = "d168ae9a2ad1d8b7183175969e4b7e2c55777b2e", features = ["relm4"] }
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00" }
 relm4 = { version = "0.11", default-features = false, features = ["macros"] }
 # v2_44 for WebKitEditorState::changed: the composer's undo (#200) has to know
