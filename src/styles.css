@@ -441,10 +441,21 @@ levelbar block.quota-ok {
   background-color: var(--ndl-color-accent-default);
 }
 levelbar block.quota-warn {
-  background-color: var(--ndl-color-status-warning-bg);
+  background-color: var(--ndl-color-status-warning-fg);
 }
 levelbar block.quota-full {
-  background-color: var(--ndl-color-status-danger-bg);
+  background-color: var(--ndl-color-status-danger-fg);
+}
+/* The bar itself: without a base theme under Nodalia's a level bar has no
+   height of its own, and the storage row showed none at all. */
+levelbar > trough {
+  min-height: 6px;
+  border-radius: 9999px;
+  background-color: var(--ndl-color-control-track);
+}
+levelbar > trough > block {
+  min-height: 6px;
+  border-radius: 9999px;
 }
 
 /* Compose attachment chips. */
@@ -1328,8 +1339,10 @@ flowbox.attach-flow > flowboxchild {
 }
 
 .swipe-indicator.swipe-delete {
+  /* The danger tint with the danger color on it, as Archive wears the
+     success pair: the accent's white foreground did not read on the tint. */
   background: var(--ndl-color-status-danger-bg);
-  color: var(--ndl-color-text-on-accent);
+  color: var(--ndl-color-status-danger-fg);
 }
 
 .swipe-indicator.swipe-archive {
@@ -1945,6 +1958,21 @@ headerbar box.list-tools.compact button {
 }
 .gallery-lightbox-bar .dim-label {
   color: alpha(white, 0.7);
+}
+/* Its buttons too: a button takes the theme's text color for itself, which
+   is near-black in the light theme and vanished on this dark ground. */
+.gallery-lightbox-bar button {
+  color: white;
+}
+.gallery-lightbox-bar button:hover {
+  background-color: alpha(white, 0.14);
+}
+.gallery-lightbox-bar button:active {
+  background-color: alpha(white, 0.24);
+}
+.gallery-lightbox-bar button:disabled {
+  background-color: transparent;
+  color: alpha(white, 0.4);
 }
 /* The page for an item with no picture sits on the dark ground in any theme. */
 .gallery-lightbox-file {

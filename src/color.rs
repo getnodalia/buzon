@@ -58,6 +58,13 @@ fn contrast(a: (u8, u8, u8), b: (u8, u8, u8)) -> f64 {
     (la.max(lb) + 0.05) / (la.min(lb) + 0.05)
 }
 
+/// WCAG contrast ratio of two CSS colors, or `None` when either does not
+/// parse.
+#[cfg(test)]
+pub(crate) fn contrast_of(a: &str, b: &str) -> Option<f64> {
+    Some(contrast(rgb(a)?, rgb(b)?))
+}
+
 /// `a` laid over `b` at `alpha`.
 fn mix(a: (u8, u8, u8), b: (u8, u8, u8), alpha: f64) -> (u8, u8, u8) {
     let m = |x: u8, y: u8| (x as f64 * alpha + y as f64 * (1.0 - alpha)).round() as u8;
