@@ -7,6 +7,7 @@ use crate::cache::Cache;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::{FolderHierarchy, FolderKind};
 use crate::worker::folders::restore_folders;
+use crate::worker::imap::connect::connect_and_list;
 use crate::worker::imap::folders::{cached_folder_kind, refresh_folders};
 use crate::worker::imap::gmail::{
     drop_gmail_label_copies, gmail_erase, gmail_labels_wanted, gmail_trash, store_gmail_labels,
@@ -63,6 +64,40 @@ async fn erase_drafts(
     }
 }
 
+/// Whether the connection itself failed, rather than the server refusing
+/// the command: the kind of failure a fresh login can cure.
+pub(super) fn dropped(e: &async_imap::error::Error) -> bool {
+    matches!(
+        e,
+        async_imap::error::Error::Io(_) | async_imap::error::Error::ConnectionLost
+    )
+}
+
+/// Run `$op` on the session, and once more on a new login if the connection
+/// turned out to be dead. A server that closes idle connections (iCloud) says
+/// nothing until the next command, and that command failed for good: the mail
+/// had already left the list, and came back with the next sync, still on the
+/// server.
+macro_rules! retrying {
+    ($session:ident, ($account_id:expr, $account:expr, $cache:expr, $emit:expr), $sess:ident => $op:expr) => {{
+        let first = {
+            let $sess = ensured($session);
+            $op.await
+        };
+        match first {
+            Err(e) if dropped(&e) => {
+                tracing::info!("connection lost ({e}); logging in again to retry");
+                *$session = connect_and_list($account_id, $account, $cache.as_ref(), $emit).await;
+                match $session.as_mut() {
+                    Some($sess) => $op.await,
+                    None => Err(e),
+                }
+            }
+            other => other,
+        }
+    }};
+}
+
 impl<E: Emit> ImapWorker<E> {
     /// Mark a message read or unread.
     pub(super) async fn on_set_seen(&mut self, path: String, uid: u32, seen: bool) -> After {
@@ -71,8 +106,9 @@ impl<E: Emit> ImapWorker<E> {
         let session = &mut self.session;
         let emit = &self.emit;
         let mut lost = false;
-        let sess = ensured(session);
-        if let Err(e) = store_flag(sess, &path, uid, "\\Seen", seen).await {
+        let account = &self.account;
+        let stored = retrying!(session, (account_id, account, cache, emit), sess => store_flag(sess, &path, uid, "\\Seen", seen));
+        if let Err(e) = stored {
             emit(WorkerEvent::error(i18n_f(
                 "Could not update message: {e}",
                 &[("e", &(e).to_string())],
@@ -92,8 +128,9 @@ impl<E: Emit> ImapWorker<E> {
         let session = &mut self.session;
         let emit = &self.emit;
         let mut lost = false;
-        let sess = ensured(session);
-        if let Err(e) = store_flag(sess, &path, uid, "\\Flagged", flagged).await {
+        let account = &self.account;
+        let stored = retrying!(session, (account_id, account, cache, emit), sess => store_flag(sess, &path, uid, "\\Flagged", flagged));
+        if let Err(e) = stored {
             emit(WorkerEvent::error(i18n_f(
                 "Could not change the star: {e}",
                 &[("e", &(e).to_string())],
@@ -215,15 +252,16 @@ impl<E: Emit> ImapWorker<E> {
         let session = &mut self.session;
         let emit = &self.emit;
         let mut lost = false;
-        let sess = ensured(session);
-        match mark_spam(sess, &path, uid, &dest).await {
+        let reported = retrying!(session, (account_id, account, cache, emit), sess => mark_spam(sess, &path, uid, &dest));
+        match reported {
             Ok(created) => {
                 if let Some(c) = cache.as_ref() {
                     drop_gmail_label_copies(c, account_id, account, &path, &[uid], &dest);
                     c.delete_message(account_id, &path, uid);
                 }
                 if created {
-                    refresh_folders(account_id, account, sess, cache.as_ref(), emit).await;
+                    refresh_folders(account_id, account, ensured(session), cache.as_ref(), emit)
+                        .await;
                 }
             }
             Err(e) => {
@@ -231,6 +269,10 @@ impl<E: Emit> ImapWorker<E> {
                     "Could not mark as spam: {e}",
                     &[("e", &(e).to_string())],
                 )));
+                emit(WorkerEvent::MovesFailed {
+                    path,
+                    uids: vec![uid],
+                });
                 lost = true;
             }
         }
@@ -412,13 +454,14 @@ impl<E: Emit> ImapWorker<E> {
         let session = &mut self.session;
         let emit = &self.emit;
         let mut lost = false;
-        let sess = ensured(session);
-        let moved = match move_message(sess, &path, uid, &dest).await {
-            Err(e) if drafts_to_trash(cache.as_ref(), account_id, &path, &dest, &e) => {
-                erase_drafts(sess, &path, &[uid], e).await
+        let moved = retrying!(session, (account_id, account, cache, emit), sess => async {
+            match move_message(sess, &path, uid, &dest).await {
+                Err(e) if drafts_to_trash(cache.as_ref(), account_id, &path, &dest, &e) => {
+                    erase_drafts(sess, &path, &[uid], e).await
+                }
+                other => other,
             }
-            other => other,
-        };
+        });
         match moved {
             Ok(created) => {
                 if let Some(c) = cache.as_ref() {
@@ -426,14 +469,20 @@ impl<E: Emit> ImapWorker<E> {
                     c.delete_message(account_id, &path, uid);
                 }
                 if created {
-                    refresh_folders(account_id, account, sess, cache.as_ref(), emit).await;
+                    refresh_folders(account_id, account, ensured(session), cache.as_ref(), emit)
+                        .await;
                 }
             }
             Err(e) => {
+                tracing::warn!("move failed: {path:?} -> {dest:?} uid={uid} ({e})");
                 emit(WorkerEvent::error(i18n_f(
                     "Could not move message: {e}",
                     &[("e", &(e).to_string())],
                 )));
+                emit(WorkerEvent::MovesFailed {
+                    path,
+                    uids: vec![uid],
+                });
                 lost = true;
             }
         }
@@ -453,13 +502,14 @@ impl<E: Emit> ImapWorker<E> {
         let session = &mut self.session;
         let emit = &self.emit;
         let mut lost = false;
-        let sess = ensured(session);
-        let moved = match move_messages(sess, &path, &uids, &dest).await {
-            Err(e) if drafts_to_trash(cache.as_ref(), account_id, &path, &dest, &e) => {
-                erase_drafts(sess, &path, &uids, e).await
+        let moved = retrying!(session, (account_id, account, cache, emit), sess => async {
+            match move_messages(sess, &path, &uids, &dest).await {
+                Err(e) if drafts_to_trash(cache.as_ref(), account_id, &path, &dest, &e) => {
+                    erase_drafts(sess, &path, &uids, e).await
+                }
+                other => other,
             }
-            other => other,
-        };
+        });
         match moved {
             Ok(created) => {
                 if let Some(c) = cache.as_ref() {
@@ -469,7 +519,8 @@ impl<E: Emit> ImapWorker<E> {
                     }
                 }
                 if created {
-                    refresh_folders(account_id, account, sess, cache.as_ref(), emit).await;
+                    refresh_folders(account_id, account, ensured(session), cache.as_ref(), emit)
+                        .await;
                 }
             }
             Err(e) => {
@@ -481,6 +532,7 @@ impl<E: Emit> ImapWorker<E> {
                     "Could not move {len} messages: {e}",
                     &[("len", &(uids.len()).to_string()), ("e", &(e).to_string())],
                 )));
+                emit(WorkerEvent::MovesFailed { path, uids });
                 lost = true;
             }
         }
@@ -574,14 +626,15 @@ impl<E: Emit> ImapWorker<E> {
         let session = &mut self.session;
         let emit = &self.emit;
         let mut lost = false;
-        let sess = ensured(session);
         // Gmail only takes a label off mail expunged outside Trash,
         // so the mail would sit on in All Mail (#471).
         let trash = gmail_trash(cache.as_ref(), account_id, account).filter(|t| *t != path);
-        let result = match &trash {
-            Some(trash) => gmail_erase(sess, &path, &uids, trash).await,
-            None => purge_messages(sess, &path, &uids).await,
-        };
+        let result = retrying!(session, (account_id, account, cache, emit), sess => async {
+            match &trash {
+                Some(trash) => gmail_erase(sess, &path, &uids, trash).await,
+                None => purge_messages(sess, &path, &uids).await,
+            }
+        });
         match result {
             Ok(()) => {
                 if let Some(c) = cache.as_ref() {
@@ -598,6 +651,7 @@ impl<E: Emit> ImapWorker<E> {
                     "Could not delete permanently: {e}",
                     &[("e", &(e).to_string())],
                 )));
+                emit(WorkerEvent::MovesFailed { path, uids });
                 lost = true;
             }
         }

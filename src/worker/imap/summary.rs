@@ -11,6 +11,11 @@ use crate::worker::imap::structure::structure_has_attachment;
 use crate::worker::summary::{mp_importance, mp_thread_ids};
 use crate::worker::{clean_display_name, decode_header};
 
+/// Whether the message is flagged `\Deleted`, waiting for an expunge.
+pub(super) fn is_deleted(fetch: &Fetch) -> bool {
+    fetch.flags().any(|f| matches!(f, Flag::Deleted))
+}
+
 /// Build a message summary from a raw header block (mail-parser), for servers
 /// whose structured ENVELOPE our IMAP parser can't handle.
 pub(super) fn summary_from_headers(account_id: u32, fetch: &Fetch, folder_id: u32) -> Message {

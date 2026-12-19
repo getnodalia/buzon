@@ -6,8 +6,8 @@ use futures::TryStreamExt;
 
 use crate::worker::imap::wire::{
     copy_uids, create_box, delete_box, expunge_all, expunge_uids, has_capability, imap_unquote,
-    mv_uids, quote_mailbox, rename_box, sel, select_for_write, store_uids, subscribe_box, uid_set,
-    unsubscribe_box,
+    mv_uids, quote_mailbox, rename_box, search_uids, sel, select_for_write, store_uids,
+    subscribe_box, uid_set, unsubscribe_box,
 };
 use crate::worker::imap::ImapSession;
 
@@ -46,10 +46,22 @@ pub(super) async fn flag_deleted_and_expunge(
         Ok(stream) => stream.try_collect::<Vec<u32>>().await.is_ok(),
         Err(_) => false,
     };
-    if !uid_expunged {
+    // A server may answer UID EXPUNGE with OK and leave the mail where it
+    // was, so what is left is asked for rather than taken on trust.
+    if !uid_expunged || !gone(session, set).await? {
         let _: Vec<u32> = expunge_all(session).await?.try_collect().await?;
+        if !gone(session, set).await? {
+            return Err(async_imap::error::Error::No(
+                "the server kept the messages after EXPUNGE".into(),
+            ));
+        }
     }
     Ok(())
+}
+
+/// Whether none of the UIDs in `set` is in the selected mailbox any longer.
+async fn gone(session: &mut ImapSession, set: &str) -> Result<bool, async_imap::error::Error> {
+    Ok(search_uids(session, format!("UID {set}")).await?.is_empty())
 }
 
 /// The IMAP flags a message moved in from another account (#265) keeps.

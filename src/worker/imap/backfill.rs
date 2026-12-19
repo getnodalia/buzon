@@ -202,7 +202,7 @@ async fn backfill_worklist(
     cache: Option<&Cache>,
 ) -> Result<Vec<u32>, async_imap::error::Error> {
     sel(session, path).await?;
-    let server: std::collections::HashSet<u32> = search_uids(session, "ALL").await?;
+    let server: std::collections::HashSet<u32> = search_uids(session, "UNDELETED").await?;
     let cached = cache
         .map(|c| c.cached_uids(account_id, path))
         .unwrap_or_default();

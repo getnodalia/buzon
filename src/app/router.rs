@@ -401,6 +401,7 @@ impl AppModel {
             | AppMsg::Answered { .. }
             | AppMsg::TagSettled { .. }
             | AppMsg::MovesSettled { .. }
+            | AppMsg::MovesFailed { .. }
             | AppMsg::FolderUnreadByPath { .. }
             | AppMsg::BodyHits { .. }) => self.on_events_folders(msg, sender),
             msg @ (AppMsg::RawExported { .. } | AppMsg::RawImported { .. }) => {
