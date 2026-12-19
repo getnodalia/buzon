@@ -37,6 +37,32 @@ pub(super) fn cmd_head(cmd: &str) -> String {
     cmd.split_whitespace().take(3).collect::<Vec<_>>().join(" ")
 }
 
+/// How long a connection may have been silent before a write is not trusted
+/// to it without a NOOP first.
+pub(super) const PROBE_AFTER: std::time::Duration = std::time::Duration::from_secs(20);
+
+/// How long that NOOP gets: a live server answers at once.
+const PROBE_WITHIN: std::time::Duration = std::time::Duration::from_secs(8);
+
+/// Whether the connection still answers. Servers that close idle
+/// connections (iCloud) do it without a word, and a delete, a move or a
+/// read mark sent down such a connection is lost: the message had already
+/// left the list, and came back with the next sync.
+pub(super) async fn alive(session: &mut ImapSession) -> bool {
+    let cmd = "NOOP";
+    wire(cmd);
+    match tokio::time::timeout(PROBE_WITHIN, session.noop()).await {
+        Ok(r) => {
+            wired(cmd, &r);
+            r.is_ok()
+        }
+        Err(_) => {
+            tracing::info!(target: "buzon::imap", "< no answer ({cmd}); logging in again");
+            false
+        }
+    }
+}
+
 pub(super) async fn sel(
     session: &mut ImapSession,
     path: &str,

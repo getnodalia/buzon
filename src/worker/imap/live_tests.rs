@@ -875,6 +875,174 @@ fn live_snoozed_mail_comes_back_unread() {
     });
 }
 
+/// A worker over `sess`, for the tests that drive its handlers.
+fn test_worker<E: Emit>(account: &AccountConfig, sess: ImapSession, emit: E) -> ImapWorker<E> {
+    let (_tx, rx) = mpsc::unbounded_channel();
+    ImapWorker {
+        account_id: 1,
+        account: account.clone(),
+        rx,
+        emit,
+        cache: None,
+        session: Some(sess),
+        prefetch: VecDeque::new(),
+        body_prefetch: VecDeque::new(),
+        body_emitted: HashSet::new(),
+        backfill: VecDeque::new(),
+        backfill_seen: HashSet::new(),
+        offline: Default::default(),
+        text_search: None,
+        server_searches: Default::default(),
+        refs_repair: VecDeque::new(),
+        label_fill: VecDeque::new(),
+        backlog: VecDeque::new(),
+        push_enabled: false,
+        idle_folder: None,
+        last_unread_sweep: None,
+        last_auto_empty: None,
+        last_list_clean: None,
+        inbox_watch_spawned: true,
+        watchers: HashMap::new(),
+        sweep_baseline: HashMap::new(),
+        sweep_pending: Vec::new(),
+        sweep_due: false,
+        folder_refresh_due: false,
+        pending_resync: false,
+        use_envelope: true,
+        outbox_flushed: true,
+        local_tags_noticed: true,
+    }
+}
+
+/// Mail deleted on a connection the server closed without a word (iCloud
+/// does it to idle ones) still leaves the Inbox, with
+/// `IMAP_LIVE=host,port,user,password`, `IMAP_TRASH=Deleted Messages` and
+/// `IMAP_KICK` a shell command that makes the server hang up on every client
+/// (`doveadm kick user`). The first delete reaches the dead connection
+/// directly; the second waits out the quiet period first, so the NOOP finds
+/// it out before the delete is sent.
+#[test]
+#[ignore]
+fn live_delete_after_the_server_hangs_up() {
+    let (Ok(spec), Ok(trash), Ok(kick)) = (
+        std::env::var("IMAP_LIVE"),
+        std::env::var("IMAP_TRASH"),
+        std::env::var("IMAP_KICK"),
+    ) else {
+        return;
+    };
+    let p: Vec<&str> = spec.splitn(4, ',').collect();
+    let account = AccountConfig {
+        imap_host: p[0].into(),
+        imap_port: p[1].parse().expect("port"),
+        username: p[2].into(),
+        password: p[3].into(),
+        security: Some(crate::config::ServerSecurity {
+            imap_starttls: false,
+            imap_accept_invalid_certs: true,
+            ..Default::default()
+        }),
+        ..sample_account()
+    };
+    let hang_up = || {
+        let ok = std::process::Command::new("sh")
+            .arg("-c")
+            .arg(&kick)
+            .status()
+            .map(|s| s.success())
+            .unwrap_or(false);
+        assert!(ok, "the server did not hang up");
+        std::thread::sleep(Duration::from_millis(500));
+    };
+    let pid = std::process::id();
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
+    rt.block_on(async {
+        let mut sess = connect(&account).await.expect("connect");
+        list_folders(1, &mut sess, &Default::default(), &[])
+            .await
+            .expect("list");
+        let mut ours = Vec::new();
+        for n in 0..4 {
+            let raw = format!(
+                "From: Ann <ann@example.test>\r\nTo: me@example.test\r\nSubject: hup-{pid}-{n}\r\n\
+                 Message-ID: <hup-{pid}-{n}@example.test>\r\nDate: Sun, 25 Oct 2026 08:00:0{n} +0000\r\n\r\nbye\r\n"
+            );
+            append_dated(&mut sess, "INBOX", None, None, raw.as_bytes())
+                .await
+                .expect("append");
+        }
+        sel(&mut sess, "INBOX").await.expect("select");
+        let mut all: Vec<u32> = search_uids(&mut sess, "ALL")
+            .await
+            .expect("search")
+            .into_iter()
+            .collect();
+        all.sort_unstable();
+        ours.extend(all.split_off(all.len() - 4));
+
+        let events = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+        let log = events.clone();
+        let emit = move |ev: WorkerEvent| {
+            let line = match ev {
+                WorkerEvent::Error { text, .. } => format!("error {text}"),
+                WorkerEvent::MovesFailed { uids, .. } => format!("failed {}", uids.len()),
+                _ => return,
+            };
+            log.lock().unwrap().push(line);
+        };
+        let mut worker = test_worker(&account, sess, emit);
+
+        // The connection dies under the worker; the delete is sent down it.
+        hang_up();
+        worker
+            .on_move_messages("INBOX".into(), ours[..2].to_vec(), trash.clone())
+            .await;
+        assert_eq!(
+            events.lock().unwrap().clone(),
+            Vec::<String>::new(),
+            "the delete failed instead of being sent again"
+        );
+        assert!(worker.session.is_some(), "and the new connection stays");
+
+        // Quiet long enough to be doubted: a request finds the connection
+        // dead before it uses it.
+        tokio::time::sleep(super::wire::PROBE_AFTER + Duration::from_secs(1)).await;
+        hang_up();
+        worker
+            .handle(MailRequest::MoveMessages {
+                path: "INBOX".into(),
+                uids: ours[2..].to_vec(),
+                dest: trash.clone(),
+            })
+            .await;
+        assert_eq!(
+            events.lock().unwrap().clone(),
+            Vec::<String>::new(),
+            "the delete after the quiet period failed"
+        );
+
+        let mut other = connect(&account).await.expect("connect again");
+        sel(&mut other, "INBOX").await.expect("select");
+        let left = search_uids(&mut other, "ALL").await.expect("search");
+        assert!(
+            ours.iter().all(|u| !left.contains(u)),
+            "deleted mail is still in the Inbox"
+        );
+        let binned = sel(&mut other, &trash).await.expect("trash").exists;
+        assert!(binned >= 4, "and in Trash");
+        let all_trash: Vec<u32> = search_uids(&mut other, "ALL")
+            .await
+            .expect("search")
+            .into_iter()
+            .collect();
+        let _ = purge_messages(&mut other, &trash, &all_trash).await;
+        let _ = other.close().await;
+    });
+}
+
 /// Mail kept offline (#536), with `IMAP_LIVE=host,port,user,password`: of a
 /// folder holding mail from two days, ten days and two months ago, a
 /// "last week" period downloads the first only, attachment and all, writes

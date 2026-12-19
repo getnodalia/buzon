@@ -143,6 +143,25 @@ impl AppModel {
                 }
             }
 
+            AppMsg::MovesFailed {
+                account_id,
+                path,
+                uids,
+            } => {
+                // The mail never left the folder: take it off the list of
+                // moves under way and read the folder again, which puts it
+                // back where it was instead of at the next sync.
+                {
+                    let mut pending = self.pending_moves.borrow_mut();
+                    for uid in uids {
+                        pending.remove(&(account_id, path.clone(), uid));
+                    }
+                }
+                if let Some(folder_id) = self.folder_by_path(account_id, &path).map(|f| f.id) {
+                    self.send_to(account_id, MailRequest::SyncFolder { folder_id, path });
+                }
+            }
+
             AppMsg::FolderUnreadByPath {
                 account_id,
                 path,

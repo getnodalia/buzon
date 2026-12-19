@@ -163,6 +163,11 @@ fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             path,
             uids,
         },
+        WorkerEvent::MovesFailed { path, uids } => AppMsg::MovesFailed {
+            account_id,
+            path,
+            uids,
+        },
         WorkerEvent::RawExported { token, raw } => AppMsg::RawExported { token, raw },
         WorkerEvent::RawImported { token, result } => AppMsg::RawImported { token, result },
         WorkerEvent::AttachmentDeleted {

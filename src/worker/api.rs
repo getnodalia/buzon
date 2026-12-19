@@ -594,6 +594,13 @@ pub(crate) enum WorkerEvent {
         path: String,
         uids: Vec<u32>,
     },
+    /// A move, delete or spam report of these messages failed on the
+    /// server: they are still in `path`, and the list that took them off
+    /// screen has to show them again.
+    MovesFailed {
+        path: String,
+        uids: Vec<u32>,
+    },
     /// The answer to [`MailRequest::ExportRaw`].
     RawExported {
         token: u64,

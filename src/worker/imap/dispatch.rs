@@ -2,6 +2,7 @@
 //! handler for its kind, then the clean-up its outcome asks for.
 
 use super::connect::connect_and_list;
+use super::wire::{alive, PROBE_AFTER};
 use super::{After, Emit, ImapWorker};
 use crate::i18n::i18n;
 use crate::worker::compose::build::restore_msgid_case;
@@ -9,6 +10,32 @@ use crate::worker::lane::{related_from_cache, serve_cached_body, thread_summarie
 use crate::worker::outbox::{delete_queued, emit_outbox, schedule_send, send_failed};
 use crate::worker::preempt::yield_to_queued_reader;
 use crate::worker::{offline_text, MailRequest, WorkerEvent};
+
+/// Whether the request changes mail on the server.
+fn writes(req: &MailRequest) -> bool {
+    matches!(
+        req,
+        MailRequest::SetSeen { .. }
+            | MailRequest::SetFlagged { .. }
+            | MailRequest::SetKeyword { .. }
+            | MailRequest::MarkAllRead { .. }
+            | MailRequest::MarkSpam { .. }
+            | MailRequest::MarkHam { .. }
+            | MailRequest::MarkHamMany { .. }
+            | MailRequest::ImportRaw { .. }
+            | MailRequest::DeleteAttachment { .. }
+            | MailRequest::MoveMessage { .. }
+            | MailRequest::MoveMessages { .. }
+            | MailRequest::UndoMove { .. }
+            | MailRequest::Unsnooze { .. }
+            | MailRequest::PurgeMessages { .. }
+            | MailRequest::EmptyFolder { .. }
+            | MailRequest::CreateFolder { .. }
+            | MailRequest::RenameFolder { .. }
+            | MailRequest::DeleteFolder { .. }
+            | MailRequest::SaveDraft { .. }
+    )
+}
 
 impl<E: Emit> ImapWorker<E> {
     /// One request, start to finish. The handlers report how the connection
@@ -188,6 +215,13 @@ impl<E: Emit> ImapWorker<E> {
         let session = &mut self.session;
         if session.is_some() && !crate::desktop::power::reaches(&account.imap_host) {
             *session = None;
+        }
+        // A write is not sent down a connection that has gone quiet until it
+        // has answered a NOOP: the server may have closed it without a word.
+        if let Some(s) = session.as_mut() {
+            if writes(&req) && s.as_mut().quiet_for() > PROBE_AFTER && !alive(s).await {
+                *session = None;
+            }
         }
         if session.is_some() {
             return Some(req);
@@ -431,5 +465,46 @@ impl<E: Emit> ImapWorker<E> {
             }
             MailRequest::Reconnect | MailRequest::Settle { .. } => unreachable!("handled above"),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Only requests that change mail wait for a NOOP on a quiet connection;
+    /// a read has its own retry over a new login.
+    #[test]
+    fn only_changes_are_probed_for() {
+        let moved = MailRequest::MoveMessages {
+            path: "INBOX".into(),
+            uids: vec![1],
+            dest: "Trash".into(),
+        };
+        let purged = MailRequest::PurgeMessages {
+            path: "Trash".into(),
+            uids: vec![1],
+        };
+        let sync = MailRequest::SyncFolder {
+            folder_id: 1,
+            path: "INBOX".into(),
+        };
+        assert!(writes(&moved));
+        assert!(writes(&purged));
+        assert!(!writes(&sync));
+        assert!(!writes(&MailRequest::RefreshUnread));
+    }
+
+    /// Only a failed connection is worth a second login; the server saying
+    /// no is not.
+    #[test]
+    fn a_refusal_is_not_a_dropped_connection() {
+        use crate::worker::imap::handle_write::dropped;
+        assert!(dropped(&async_imap::error::Error::ConnectionLost));
+        assert!(dropped(&async_imap::error::Error::Io(
+            std::io::ErrorKind::BrokenPipe.into()
+        )));
+        assert!(!dropped(&async_imap::error::Error::No("full".into())));
+        assert!(!dropped(&async_imap::error::Error::Bad("what".into())));
     }
 }

@@ -5,7 +5,7 @@ use std::future::Future;
 use std::io;
 use std::pin::Pin;
 use std::task::{Context, Poll};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::time::Sleep;
@@ -35,6 +35,10 @@ pub(in crate::worker) struct ImapIo<S> {
     namespace: Option<NamespaceFilter>,
     /// Bytes read and let through, not yet handed to async-imap.
     passing: Vec<u8>,
+    /// When the server last sent anything: how long the connection has been
+    /// silent, which is what a server that closed it without a word looks
+    /// like from here.
+    last_read: Instant,
 }
 
 impl<S> ImapIo<S> {
@@ -51,7 +55,16 @@ impl<S> ImapIo<S> {
             capabilities: None,
             namespace: None,
             passing: Vec::new(),
+            last_read: Instant::now(),
         }
+    }
+
+    /// How long the server has sent nothing. A server that drops idle
+    /// connections (iCloud) says nothing when it does, so a connection quiet
+    /// for a while may be dead and is worth a NOOP before a write is trusted
+    /// to it.
+    pub(in crate::worker) fn quiet_for(&self) -> Duration {
+        self.last_read.elapsed()
     }
 
     /// Keep a `* NAMESPACE` reply back from async-imap, whose parser would
@@ -134,6 +147,7 @@ impl<S: AsyncRead + Unpin> ImapIo<S> {
             Poll::Ready(result) => {
                 if buf.filled().len() > before {
                     self.read_timer = None;
+                    self.last_read = Instant::now();
                 }
                 Poll::Ready(result)
             }

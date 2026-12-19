@@ -11,7 +11,7 @@ use crate::worker::imap::preview_fetch::{
     preview_fetch_items, preview_of, redecode_garbled_previews, retry_missing_previews,
     PREVIEW_REDECODE_ROWS,
 };
-use crate::worker::imap::summary::{build_summary, summary_from_headers};
+use crate::worker::imap::summary::{build_summary, is_deleted, summary_from_headers};
 use crate::worker::imap::wire::{logged_fetch, search_uids, sel};
 use crate::worker::imap::{ImapSession, FIRST_PAGE, PAGE_SIZE, REFS_FETCH_ITEM};
 
@@ -78,7 +78,10 @@ pub(in crate::worker) async fn load_messages(
         // message whose UID the server no longer lists (a plain merge would keep it
         // forever), and prune it from the cache so it doesn't come back. The full
         // UID set is a cheap server-side search even for large mailboxes.
-        let server: std::collections::HashSet<u32> = search_uids(session, "ALL").await?;
+        // UNDELETED: a message another client (or a delete that stopped
+        // half way) flagged `\Deleted` and did not expunge is gone as far as
+        // any mail program is concerned, and listed it would come back.
+        let server: std::collections::HashSet<u32> = search_uids(session, "UNDELETED").await?;
         if let Some(c) = cache {
             for m in merged.iter().filter(|m| !server.contains(&m.uid)) {
                 c.delete_message(account_id, path, m.uid);
@@ -195,6 +198,7 @@ async fn fetch_window(
         let fetches = logged_fetch(session, &range, &query).await?;
         fetches
             .iter()
+            .filter(|f| !is_deleted(f))
             .map(|f| {
                 let mut m = build_summary(account_id, f, folder_id);
                 m.preview = preview_of(f);
@@ -206,6 +210,7 @@ async fn fetch_window(
         let fetches = logged_fetch(session, &range, &query).await?;
         fetches
             .iter()
+            .filter(|f| !is_deleted(f))
             .map(|f| {
                 let mut m = summary_from_headers(account_id, f, folder_id);
                 m.preview = preview_of(f);

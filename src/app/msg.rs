@@ -1412,6 +1412,12 @@ pub(crate) enum AppMsg {
         path: String,
         uids: Vec<u32>,
     },
+    /// The move failed on the server: the mail is still in `path`.
+    MovesFailed {
+        account_id: u32,
+        path: String,
+        uids: Vec<u32>,
+    },
     /// From a per-folder IDLE watcher, which knows its folder only by path —
     /// folder ids are positional and may have shifted since it was spawned.
     FolderUnreadByPath {
