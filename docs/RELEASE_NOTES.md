@@ -3,6 +3,14 @@
 Buzón is the email client of the Nodalia suite: native, written in Rust, with no telemetry,
 remote content blocked by default and credentials kept in the system keyring.
 
+## What's new in 0.2.2
+
+- About follows the rest of the Nodalia suite: what Buzón is and its links on one short page, with the release notes and the credits a click away
+- Settings → Appearance no longer grows wider than a narrow window and hides its close button: the theme gallery takes fewer columns
+- A long choice in a Settings list takes a second line instead of squeezing the row's title into a column of words
+- The second group of the Settings sidebar is called Application, rather than repeating the window's title
+- "IMAP/POP3 Account", the "or" between two shortcuts and the release notes' own titles are translated
+
 ## What's new in 0.2.1
 
 - Deleting, archiving and moving mail reaches the server on iCloud and other servers that close idle connections: a command sent down a connection the server had closed was lost, and the mail came back with the next sync

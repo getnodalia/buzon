@@ -10591,3 +10591,15 @@ msgstr "{label}: error de correo"
 
 msgid "The portal answered with response code {code}."
 msgstr "El portal respondió con el código {code}."
+
+msgid "IMAP/POP3 Account"
+msgstr "Cuenta IMAP/POP3"
+
+msgid "Application"
+msgstr "Aplicación"
+
+msgid "Credits"
+msgstr "Créditos"
+
+msgid "What's new in {version}"
+msgstr "Novedades de la versión {version}"

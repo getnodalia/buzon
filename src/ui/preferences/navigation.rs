@@ -74,7 +74,8 @@ pub(super) const SIDE_PAGES: &[(&str, &[SidePage])] = &[
         ],
     ),
     (
-        i18n_noop("Settings"),
+        // Not "Settings": the window's own title already says that.
+        i18n_noop("Application"),
         &[
             SidePage {
                 id: "general",

@@ -8878,3 +8878,15 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Deixa-ho a la bústia d'entrada per només etiquetar el correu que "
 #~ "coincideixi"
+
+msgid "IMAP/POP3 Account"
+msgstr "Compte IMAP/POP3"
+
+msgid "Application"
+msgstr "Aplicació"
+
+msgid "Credits"
+msgstr "Crèdits"
+
+msgid "What's new in {version}"
+msgstr "Novetats de la versió {version}"

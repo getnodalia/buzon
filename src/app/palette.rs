@@ -54,6 +54,13 @@ pub(super) fn keyed_item(label: &str, action: &str, accel: &str) -> gtk::gio::Me
     item
 }
 
+/// The words between alternative keys, in the interface's language.
+fn localized_keys(keys: &str) -> String {
+    let join = |word: &str| format!("  {}  ", i18n(word).trim());
+    keys.replace("  or  ", &join(" or "))
+        .replace("  and  ", &join(" and "))
+}
+
 /// Every shortcut with its key and description, for the reference window.
 const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
     (
@@ -511,6 +518,7 @@ impl AppModel {
             list.add_css_class("boxed-list");
             list.set_selection_mode(gtk::SelectionMode::None);
             for (key, what) in *keys {
+                let key = &localized_keys(key);
                 let row = ndl::ActionRow::builder().title(i18n(what)).build();
                 let label = gtk::Label::new(Some(key));
                 label.add_css_class("shortcut-key");
