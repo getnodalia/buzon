@@ -226,7 +226,7 @@ fn walk(dir: &Path, prefix: &str, items: &mut Vec<Item>) -> std::io::Result<()> 
 fn folder_name(name: &str) -> String {
     let name = decode_name(name);
     let name = if name.contains('&') {
-        crate::mail::mutf7::decode(&name)
+        buzon_formats::folder_name::decode(&name)
     } else {
         name
     };

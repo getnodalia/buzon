@@ -363,6 +363,7 @@ dependencies = [
  "async-imap",
  "async-native-tls",
  "base64 0.23.1",
+ "buzon-formats",
  "cairo-rs",
  "cfb",
  "chrono",
@@ -410,6 +411,14 @@ dependencies = [
  "whatlang",
  "zbus 4.4.0",
  "zip",
+]
+
+[[package]]
+name = "buzon-formats"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "mail-parser",
 ]
 
 [[package]]

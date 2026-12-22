@@ -45,8 +45,11 @@ WebKitGTK. `CLAUDE.md` imports this file; edit this one only.
 
 ## Code
 
-- Rust stable, edition 2021 for now. `cargo clippy --all-targets -- -D warnings` and
+- Rust stable, edition 2021 for now. `cargo clippy --workspace --all-targets -- -D warnings` and
   `cargo fmt --check` are the bar.
+- Buzón is being rewritten as its own code, part by part, with every feature kept. Read
+  [docs/REWRITE.md](docs/REWRITE.md) before replacing or extending a part; new parts go under
+  `crates/`.
 - Never panic on input: no `unwrap()`/`expect()` outside tests. Mail, headers, MIME parts, server
   replies and attachments are hostile; return errors and show them.
 - Never block the GTK main thread: network, IMAP, SMTP and database work run off it.

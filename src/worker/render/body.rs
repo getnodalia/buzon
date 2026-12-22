@@ -128,8 +128,8 @@ fn display_text<'a>(
     part: &mail_parser::MessagePart<'_>,
     text: &'a str,
 ) -> std::borrow::Cow<'a, str> {
-    match crate::mail::flowed::flowed_params(part) {
-        Some(delsp) => crate::mail::flowed::unflow(text, delsp).into(),
+    match buzon_formats::flowed::flowed_params(part) {
+        Some(delsp) => buzon_formats::flowed::unflow(text, delsp).into(),
         None => text.into(),
     }
 }

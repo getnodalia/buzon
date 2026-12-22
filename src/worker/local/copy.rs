@@ -184,7 +184,7 @@ fn local_name(path: &str, kind: Option<FolderKind>) -> String {
     let names: Vec<String> = parts
         .into_iter()
         .filter(|p| !p.is_empty())
-        .map(crate::mail::mutf7::decode)
+        .map(buzon_formats::folder_name::decode)
         .map(|p| p.replace('/', "∕"))
         .collect();
     if names.is_empty() {

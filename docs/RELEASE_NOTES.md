@@ -10,6 +10,7 @@ remote content blocked by default and credentials kept in the system keyring.
 - A long choice in a Settings list takes a second line instead of squeezing the row's title into a column of words
 - The second group of the Settings sidebar is called Application, rather than repeating the window's title
 - "IMAP/POP3 Account", the "or" between two shortcuts and the release notes' own titles are translated
+- A signature in a message sent as flowed text is no longer glued to the line before it
 
 ## What's new in 0.2.1
 
