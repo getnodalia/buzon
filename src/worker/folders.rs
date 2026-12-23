@@ -127,7 +127,7 @@ pub(super) fn display_name(path: &str, delimiter: Option<&str>) -> String {
     // Split first, decode second: the delimiter is ASCII and modified UTF-7
     // never produces one inside an escaped run (that is why `,` stands in for
     // `/`), so the leaf is always a whole name (issue #1).
-    crate::mail::mutf7::decode(leaf)
+    buzon_formats::folder_name::decode(leaf)
 }
 
 /// Put the app's folder list back as the server last listed it, after a

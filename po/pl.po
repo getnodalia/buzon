@@ -10129,3 +10129,15 @@ msgstr "Hyprlab"
 
 #~ msgid "Could not flag message: {e}"
 #~ msgstr "Nie udało się oznaczyć wiadomości gwiazdką: {e}"
+
+msgid "IMAP/POP3 Account"
+msgstr "Konto IMAP/POP3"
+
+msgid "Application"
+msgstr "Aplikacja"
+
+msgid "Credits"
+msgstr "Autorzy"
+
+msgid "What's new in {version}"
+msgstr "Co nowego w wersji {version}"

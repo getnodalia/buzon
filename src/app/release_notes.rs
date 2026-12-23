@@ -39,7 +39,7 @@ const RELEASE_NOTES_URL: &str =
 /// full history a button away on GitHub.
 pub(super) fn release_notes_page() -> ndl::NavigationPage {
     notes_page(
-        "Release Notes",
+        &i18n("Release Notes"),
         "notes",
         &current_release_notes(),
         Some((i18n("Full Release Notes on GitHub"), RELEASE_NOTES_URL)),

@@ -10449,3 +10449,15 @@ msgstr "Hyprlab"
 
 #~ msgid "Multiple IMAP and POP3 accounts, with a unified All Inboxes view"
 #~ msgstr "Több IMAP- és POP3-fiók egységes Összes beérkezett nézettel"
+
+msgid "IMAP/POP3 Account"
+msgstr "IMAP/POP3-fiók"
+
+msgid "Application"
+msgstr "Alkalmazás"
+
+msgid "Credits"
+msgstr "Készítők"
+
+msgid "What's new in {version}"
+msgstr "A(z) {version} verzió újdonságai"

@@ -357,12 +357,13 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
 name = "buzon"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "ammonia",
  "async-imap",
  "async-native-tls",
  "base64 0.23.1",
+ "buzon-formats",
  "cairo-rs",
  "cfb",
  "chrono",
@@ -410,6 +411,14 @@ dependencies = [
  "whatlang",
  "zbus 4.4.0",
  "zip",
+]
+
+[[package]]
+name = "buzon-formats"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "mail-parser",
 ]
 
 [[package]]

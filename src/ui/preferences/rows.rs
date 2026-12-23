@@ -244,6 +244,9 @@ pub(super) fn no_truncate(row: &ndl::ComboRow) {
         if let Some(item) = item.downcast_ref::<gtk::ListItem>() {
             let label = gtk::Label::new(None);
             label.set_xalign(0.0);
+            // A sentence-length choice takes a second line rather than
+            // squeezing the row's title into a column of single words.
+            label.set_max_width_chars(30);
             item.set_child(Some(&label));
         }
     });
@@ -255,7 +258,13 @@ pub(super) fn no_truncate(row: &ndl::ComboRow) {
             item.child().and_downcast::<gtk::Label>(),
             item.item().and_downcast::<gtk::StringObject>(),
         ) {
-            label.set_label(&s.string());
+            let value = s.string();
+            // Without a floor, a wrapping label shrinks to its longest word.
+            // Short choices keep their own width.
+            let long = value.chars().count() > 30;
+            label.set_width_chars(if long { 22 } else { -1 });
+            label.set_wrap(long);
+            label.set_label(&value);
         }
     });
     row.set_factory(Some(&factory));

@@ -10230,3 +10230,15 @@ msgstr "Hyprlab"
 
 #~ msgid "Could not delete messages: {e}"
 #~ msgstr "Impossibile eliminare i messaggi: {e}"
+
+msgid "IMAP/POP3 Account"
+msgstr "Account IMAP/POP3"
+
+msgid "Application"
+msgstr "Applicazione"
+
+msgid "Credits"
+msgstr "Riconoscimenti"
+
+msgid "What's new in {version}"
+msgstr "Novità della versione {version}"

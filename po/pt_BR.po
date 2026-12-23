@@ -8790,3 +8790,15 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+msgid "IMAP/POP3 Account"
+msgstr "Conta IMAP/POP3"
+
+msgid "Application"
+msgstr "Aplicativo"
+
+msgid "Credits"
+msgstr "Créditos"
+
+msgid "What's new in {version}"
+msgstr "Novidades da versão {version}"

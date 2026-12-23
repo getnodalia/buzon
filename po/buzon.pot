@@ -8181,3 +8181,15 @@ msgstr ""
 
 msgid "The portal answered with response code {code}."
 msgstr ""
+
+msgid "IMAP/POP3 Account"
+msgstr ""
+
+msgid "Application"
+msgstr ""
+
+msgid "Credits"
+msgstr ""
+
+msgid "What's new in {version}"
+msgstr ""
