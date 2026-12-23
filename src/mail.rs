@@ -14,7 +14,6 @@ pub(crate) mod outlook_msg;
 pub(crate) mod pgp;
 pub(crate) mod quote;
 pub(crate) mod reader;
-pub(crate) mod receipt;
 pub(crate) mod sensitivity;
 pub(crate) mod unsubscribe;
 pub(crate) mod verify;

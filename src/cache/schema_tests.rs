@@ -314,7 +314,7 @@ fn a_sender_check_row_as_stored() {
             color: String::new(),
             tooltip: String::new(),
         }),
-        receipt: Some(crate::mail::receipt::ReceiptRequest {
+        receipt: Some(buzon_formats::receipt::ReceiptRequest {
             to: "ada@x".into(),
             matches_return_path: true,
             original_recipient: String::new(),

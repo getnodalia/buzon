@@ -88,9 +88,9 @@ struct Evidence {
     /// The sensitivity label (#411), likewise.
     label: Option<crate::mail::sensitivity::SensitivityLabel>,
     /// The read receipt asked for (#520), likewise.
-    receipt: Option<crate::mail::receipt::ReceiptRequest>,
+    receipt: Option<buzon_formats::receipt::ReceiptRequest>,
     /// The read receipt this message is, likewise.
-    read: Option<crate::mail::receipt::ReadReport>,
+    read: Option<buzon_formats::receipt::ReadReport>,
 }
 
 impl Evidence {
@@ -128,8 +128,8 @@ fn gather(raw: &[u8]) -> Evidence {
     ev.unsubscribe = crate::mail::unsubscribe::detect(&parsed);
     ev.invite = crate::mail::invite::detect(&parsed).map(Box::new);
     ev.label = crate::mail::sensitivity::detect(&parsed);
-    ev.receipt = crate::mail::receipt::detect(&parsed);
-    ev.read = crate::mail::receipt::read_report(&parsed);
+    ev.receipt = buzon_formats::receipt::detect(&parsed);
+    ev.read = buzon_formats::receipt::read_report(&parsed);
 
     let first_addr = |a: Option<&mail_parser::Address>| -> Option<String> {
         a.and_then(|a| a.first())

@@ -66,7 +66,7 @@ mod tests {
         let raw = build_email(&sample_account(), &msg).unwrap().formatted();
         let text = String::from_utf8_lossy(&raw);
         let parsed = mail_parser::MessageParser::default().parse(&raw).unwrap();
-        let request = crate::mail::receipt::detect(&parsed).expect("asks: {text}");
+        let request = buzon_formats::receipt::detect(&parsed).expect("asks: {text}");
         assert_eq!(request.to, sample_account().email, "{text}");
         let plain = OutgoingMessage {
             to: "ann@example.org".into(),
@@ -84,7 +84,7 @@ mod tests {
             body: "This is a read receipt.".into(),
             in_reply_to: "abc@example.org".into(),
             request_receipt: true,
-            receipt_report: Some(crate::mail::receipt::report_fields(
+            receipt_report: Some(buzon_formats::receipt::report_fields(
                 "me@example.com",
                 &Default::default(),
                 "abc@example.org",

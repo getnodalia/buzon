@@ -6,12 +6,12 @@ use relm4::prelude::*;
 
 use crate::config::{self, ReturnedReceipts};
 use crate::i18n::{i18n, i18n_f};
-use crate::mail::receipt::ReadReport;
 use crate::models::{FolderKind, Message, ReceiptMarks, SenderCheck};
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::message_window::MessageWindowInput;
 use crate::worker::MailRequest;
+use buzon_formats::receipt::ReadReport;
 
 use super::conversation::{body_key, BodyKey};
 use super::model::AppModel;

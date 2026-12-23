@@ -9,4 +9,5 @@ pub mod folder_name;
 pub mod html;
 pub mod mime_base64;
 pub mod percent;
+pub mod receipt;
 pub mod text_value;
