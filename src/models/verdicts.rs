@@ -538,11 +538,11 @@ pub(crate) struct SenderCheck {
     /// the same pass.
     pub(crate) label: Option<crate::mail::sensitivity::SensitivityLabel>,
     /// The read receipt the sender asked for (#520), read in the same pass.
-    pub(crate) receipt: Option<crate::mail::receipt::ReceiptRequest>,
+    pub(crate) receipt: Option<buzon_formats::receipt::ReceiptRequest>,
     /// The read receipt this message is (#520), if it is one: which
     /// message it says was read, and by whom. Not cached: it is acted on
     /// as it arrives.
-    pub(crate) read: Option<crate::mail::receipt::ReadReport>,
+    pub(crate) read: Option<buzon_formats::receipt::ReadReport>,
     /// Whose `Authentication-Results` the verdict was read from: the
     /// topmost header's authserv-id, empty when it names none, `None` when
     /// the message has no such header. The reader believes the verdict

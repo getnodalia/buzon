@@ -259,7 +259,7 @@ pub(crate) fn editable_from_raw(raw: &[u8], envelope_rcpts: &[String]) -> Editab
         attachments,
         receipt: parsed
             .as_ref()
-            .and_then(crate::mail::receipt::detect)
+            .and_then(buzon_formats::receipt::detect)
             .is_some(),
         importance: crate::models::Importance::from_headers(|name| {
             parsed.as_ref().and_then(|p| p.header_raw(name))

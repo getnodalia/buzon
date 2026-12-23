@@ -343,7 +343,7 @@ impl AppModel {
             let stored = self.sender_cache.get(&body_key(&m)).cloned();
             let staged = receipts.then(|| {
                 Box::new(crate::models::SenderCheck {
-                    receipt: Some(crate::mail::receipt::ReceiptRequest {
+                    receipt: Some(buzon_formats::receipt::ReceiptRequest {
                         to: m.from_addr.clone(),
                         ..Default::default()
                     }),

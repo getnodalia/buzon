@@ -69,7 +69,7 @@ pub(in crate::worker) fn attachment_parts(
             continue;
         }
         // A read receipt's report (#520) is for the mail app, not a file.
-        if crate::mail::receipt::is_report_part(part) {
+        if buzon_formats::receipt::is_report_part(part) {
             continue;
         }
         // Decoration referenced from the body (a `cid:` logo) is rendered in

@@ -5,10 +5,10 @@ use relm4::prelude::*;
 
 use crate::config::{self, ReceiptPolicy};
 use crate::i18n::{i18n, i18n_f};
-use crate::mail::receipt::ReceiptRequest;
 use crate::models::{FolderKind, Message, SenderCheck};
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::message_window::MessageWindowInput;
+use buzon_formats::receipt::ReceiptRequest;
 
 use super::conversation::{body_key, BodyKey};
 use super::model::AppModel;
@@ -190,7 +190,7 @@ impl AppModel {
             body,
             m.message_id.clone(),
         );
-        out.receipt_report = Some(crate::mail::receipt::report_fields(
+        out.receipt_report = Some(buzon_formats::receipt::report_fields(
             &from,
             request,
             &m.message_id,

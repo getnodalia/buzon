@@ -60,6 +60,7 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Percent-encoding | `buzon-formats::percent` | RFC 3986 |
 | iCalendar and vCard TEXT values | `buzon-formats::text_value` | RFC 5545, RFC 6350 |
 | Plain text into HTML, character references | `buzon-formats::html` | HTML |
+| Read receipts | `buzon-formats::receipt` | RFC 8098 |
 
 ## Parity checklist
 

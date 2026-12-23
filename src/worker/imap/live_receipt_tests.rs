@@ -70,7 +70,7 @@ fn live_receipt_is_asked_for_and_answered() {
         };
         let (m, raw) = arrived(asking.subject.clone()).await;
         let parsed = mail_parser::MessageParser::default().parse(&raw).unwrap();
-        let request = crate::mail::receipt::detect(&parsed).expect("it asks");
+        let request = buzon_formats::receipt::detect(&parsed).expect("it asks");
         assert_eq!(request.to, account.email);
         println!("request: {request:?}");
 
@@ -79,7 +79,7 @@ fn live_receipt_is_asked_for_and_answered() {
             subject: format!("Read: {}", m.subject),
             body: "This is a read receipt.".into(),
             in_reply_to: m.message_id.clone(),
-            receipt_report: Some(crate::mail::receipt::report_fields(
+            receipt_report: Some(buzon_formats::receipt::report_fields(
                 &account.email,
                 &request,
                 &m.message_id,
@@ -102,7 +102,7 @@ fn live_receipt_is_asked_for_and_answered() {
         assert!(extract_body(&rraw).contains("This is a read receipt."));
         let rparsed = mail_parser::MessageParser::default().parse(&rraw).unwrap();
         assert!(
-            crate::mail::receipt::detect(&rparsed).is_none(),
+            buzon_formats::receipt::detect(&rparsed).is_none(),
             "a receipt asks nothing"
         );
 
