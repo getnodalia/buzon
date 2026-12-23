@@ -4,18 +4,18 @@
 letter anywhere in the country, paid in advance with a stamp, and the Penny Post of 1840 made it
 so: the post as something everyone could send.
 
-**Style:** the figure drawn in four flat tones, head and shoulders, in front of a
-postage stamp. Pure vector: no
+**Style:** the figure in flat colours, head and shoulders, with skin, hair and clothes each in
+their own tones and the features in a layer of ink, in front of a postage stamp. Pure vector: no
 raster, no gradients. Nodalia icon family: one historical figure per app, one treatment per suite.
 
-**Tile:** Buzón red `#EE4A3E`; 512 × 512 viewBox, rounded square `rx=112`, clipped; no border or
+**Tile:** Buzón red `#F0402F`; 512 × 512 viewBox, rounded square `rx=112`, clipped; no border or
 roundel.
 
 **Provenance:** the portrait is a photograph of Hill taken before 1879 by an uncredited
 photographer, printed as the frontispiece of the *Account of the Celebration of the Jubilee of
 Uniform Inland Penny Postage* (London, General Post Office, 1891), on
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rowland_Hill_photo_cleaned.jpg)
-(public domain: anonymous work, `PD-UK-unknown`). It was redrawn as flat tone planes with
+(public domain: anonymous work, `PD-UK-unknown`). It was redrawn in flat pieces with
 nodalia-design's `tools/app-icon`.
 
 **Licence:** the icon made from it is licensed like the rest of Buzón, AGPL-3.0-or-later.
