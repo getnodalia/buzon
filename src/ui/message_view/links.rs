@@ -150,7 +150,7 @@ pub(super) fn remote_image_name(url: &str, content_type: &str) -> String {
     let path = url.split(['?', '#']).next().unwrap_or(url);
     let path = path.split_once("://").map_or(path, |(_, rest)| rest);
     let last = path.split_once('/').map_or("", |(_, p)| p);
-    let last = crate::encoding::percent::decode(last.rsplit('/').next().unwrap_or(""), false);
+    let last = buzon_formats::percent::decode(last.rsplit('/').next().unwrap_or(""), false);
     let named = last.rsplit_once('.').is_some_and(|(stem, ext)| {
         !stem.is_empty()
             && (1..=5).contains(&ext.len())

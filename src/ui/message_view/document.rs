@@ -19,9 +19,9 @@ use super::snippets::{
     tag_chips_html, template_row_html, unsub_row_html,
 };
 use super::MessageView;
-use crate::encoding::escape_html;
 use crate::i18n::{i18n, ni18n_f};
 use crate::models::Message;
+use buzon_formats::html::escape as escape_html;
 use relm4::prelude::*;
 
 /// The wrapper's Content-Security-Policy and its one script (the frame

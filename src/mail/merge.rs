@@ -72,7 +72,7 @@ fn field_text(raw: &str) -> String {
             _ => {}
         }
     }
-    crate::encoding::unescape_html(&plain)
+    buzon_formats::html::unescape(&plain)
         .split(|c: char| c.is_whitespace() || c == '\u{a0}')
         .filter(|w| !w.is_empty())
         .collect::<Vec<_>>()
@@ -184,7 +184,7 @@ impl Table {
             };
             out.push_str(&text[last..range.start]);
             if html {
-                out.push_str(&crate::encoding::escape_html(value));
+                out.push_str(&buzon_formats::html::escape(value));
             } else {
                 out.push_str(value);
             }

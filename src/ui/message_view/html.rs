@@ -1,7 +1,7 @@
 //! Escaping for the documents the reader builds, and the wrapper that
 //! makes a tag-less body readable.
 
-use crate::encoding::escape_html;
+use buzon_formats::html::escape as escape_html;
 
 /// Escape a string for use inside a double-quoted HTML **attribute** value
 /// (e.g. `srcdoc`), and nothing else.
@@ -9,7 +9,7 @@ use crate::encoding::escape_html;
 /// This deliberately leaves `<` and `>` alone — inside a quoted attribute they
 /// are ordinary characters, and the `srcdoc` payload is a whole HTML document
 /// that must survive intact. It is therefore **not** safe for element text
-/// content: use [`crate::encoding::escape_html`] there.
+/// content: use [`buzon_formats::html::escape`] there.
 pub(super) fn attr_escape(s: &str) -> String {
     s.replace('&', "&amp;").replace('"', "&quot;")
 }

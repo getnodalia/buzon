@@ -3,9 +3,9 @@
 
 use super::html::attr_escape;
 use super::types::CardAttachment;
-use crate::encoding::escape_html;
 use crate::i18n::i18n;
 use crate::models::Message;
+use buzon_formats::html::escape as escape_html;
 use relm4::prelude::*;
 
 /// A template card's banner (#360): what the message is, and its two uses.

@@ -1,11 +1,11 @@
 //! Taking a queued or saved message apart again for editing, and putting
 //! back the Bcc a sent copy or a retry needs.
 
-use crate::encoding::text_lines_html;
 use crate::worker::compose::recipients::mailbox;
 use crate::worker::render::attachments::attachment_parts;
 use crate::worker::render::body::inline_cid_images;
 use crate::worker::{format_recipient, parse_recipients};
+use buzon_formats::html::from_plain_text as text_lines_html;
 
 /// Render an address header back into the form the composer's fields use —
 /// `Ada Lovelace <ada@example.com>, bob@example.com` — keeping display names so

@@ -174,7 +174,7 @@ pub(super) fn graph_post_mime(
     url: &str,
     raw: &[u8],
 ) -> Result<serde_json::Value, String> {
-    let b64 = crate::encoding::base64_encode(raw);
+    let b64 = buzon_formats::mime_base64::encode(raw);
     graph_wire("POST(mime)", url);
     let resp = agent()
         .post(url)

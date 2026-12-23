@@ -2,7 +2,7 @@
 
 use super::emoji::emoji;
 use super::linkify::{find_urls, UrlKind};
-use crate::encoding::escape_html;
+use buzon_formats::html::escape as escape_html;
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
 /// The dialect. Deliberately without smart punctuation (it would change the

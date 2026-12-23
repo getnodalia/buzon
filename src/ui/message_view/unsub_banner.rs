@@ -3,9 +3,9 @@
 use super::html::attr_escape;
 use super::types::UnsubState;
 use super::MessageView;
-use crate::encoding::escape_html;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::Message;
+use buzon_formats::html::escape as escape_html;
 
 /// How long a list has to act on an unsubscribe request before its mail
 /// stops counting as already on its way: the two days Gmail and Yahoo

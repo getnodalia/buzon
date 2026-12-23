@@ -16,7 +16,7 @@
 
 use self::tidy::tidy;
 use self::walk::walk;
-use crate::encoding::escape_html;
+use buzon_formats::html::escape as escape_html;
 
 use html5ever::tendril::TendrilSink;
 use markup5ever_rcdom::RcDom;

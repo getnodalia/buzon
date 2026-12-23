@@ -77,7 +77,7 @@ fn quoted(text: &str) -> String {
 fn people_url(typed: &str) -> String {
     format!(
         "{GRAPH_BASE}/me/people?$search={}&$top={TOP}&$select=displayName,scoredEmailAddresses",
-        crate::encoding::percent::encode(&quoted(typed))
+        buzon_formats::percent::encode(&quoted(typed))
     )
 }
 
@@ -91,7 +91,7 @@ fn users_url(typed: &str) -> String {
     );
     format!(
         "{GRAPH_BASE}/users?$search={}&$select=displayName,mail&$top={TOP}",
-        crate::encoding::percent::encode(&term)
+        buzon_formats::percent::encode(&term)
     )
 }
 
@@ -458,7 +458,7 @@ mod tests {
             .next()
             .unwrap();
         assert_eq!(
-            crate::encoding::percent::decode(term, false),
+            buzon_formats::percent::decode(term, false),
             r#""displayName:o'br&en" OR "mail:o'br&en""#
         );
         assert!(url.ends_with("&$select=displayName,mail&$top=10"), "{url}");

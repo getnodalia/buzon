@@ -9,7 +9,7 @@
 //! Outlook Safe Links stay wrapped: Microsoft Defender checks the target
 //! when the link is clicked, and a work account may depend on that check.
 
-use crate::encoding::percent;
+use buzon_formats::percent;
 
 /// Query parameters that only track, compared without case. A name ending
 /// in `*` is a prefix.

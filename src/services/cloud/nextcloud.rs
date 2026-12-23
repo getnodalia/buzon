@@ -42,14 +42,17 @@ pub(crate) fn detect_product(base: &str) -> Option<String> {
 
 fn auth(account: &CloudAccount, password: &str) -> String {
     let raw = format!("{}:{}", account.user.trim(), password);
-    format!("Basic {}", crate::encoding::base64_encode(raw.as_bytes()))
+    format!(
+        "Basic {}",
+        buzon_formats::mime_base64::encode(raw.as_bytes())
+    )
 }
 
 fn dav_root(account: &CloudAccount) -> String {
     format!(
         "{}/remote.php/dav/files/{}",
         account.base(),
-        crate::encoding::percent::encode(account.user.trim())
+        buzon_formats::percent::encode(account.user.trim())
     )
 }
 
@@ -98,7 +101,7 @@ pub(super) fn nextcloud_upload_and_share(
     let exists = |n: &str| {
         ureq::head(&format!(
             "{root}{dir}/{}",
-            crate::encoding::percent::encode(n)
+            buzon_formats::percent::encode(n)
         ))
         .set("Authorization", &authz)
         .call()
@@ -108,7 +111,7 @@ pub(super) fn nextcloud_upload_and_share(
         remote = stamped_name(&name);
     }
 
-    let target = format!("{root}{dir}/{}", crate::encoding::percent::encode(&remote));
+    let target = format!("{root}{dir}/{}", buzon_formats::percent::encode(&remote));
     if account.cloudflare && size > CLOUDFLARE_CHUNK {
         chunked_upload(account, &authz, path, &name, size, &target, timeout)?;
     } else {
@@ -150,7 +153,7 @@ fn make_folders(root: &str, folder: &str, authz: &str) -> Result<String, String>
     let mut dir = String::new();
     for part in folder.split('/').filter(|p| !p.is_empty()) {
         dir.push('/');
-        dir.push_str(&crate::encoding::percent::encode(part));
+        dir.push_str(&buzon_formats::percent::encode(part));
         let r = ureq::request("MKCOL", &format!("{root}{dir}"))
             .set("Authorization", authz)
             .call();
@@ -179,7 +182,7 @@ fn chunked_upload(
     let upload = format!(
         "{}/remote.php/dav/uploads/{}/buzon-{}",
         account.base(),
-        crate::encoding::percent::encode(account.user.trim()),
+        buzon_formats::percent::encode(account.user.trim()),
         crate::rng::token(12).map_err(|e| e.to_string())?
     );
     ureq::request("MKCOL", &upload)

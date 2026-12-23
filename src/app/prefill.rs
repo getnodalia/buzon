@@ -220,7 +220,7 @@ pub(super) fn unsent_prefill(m: crate::worker::OutgoingMessage) -> ComposePrefil
         if text.is_empty() {
             String::new()
         } else {
-            format!("<div>{}</div>", crate::encoding::text_lines_html(text))
+            format!("<div>{}</div>", buzon_formats::html::from_plain_text(text))
         }
     } else {
         m.html

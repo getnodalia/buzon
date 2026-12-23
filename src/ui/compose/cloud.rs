@@ -5,11 +5,11 @@ use super::attachments::pick_files;
 use super::messages::ComposeInput;
 use super::types::CloudLink;
 use super::{Compose, ComposeWidgets};
-use crate::encoding::escape_html;
 use crate::i18n::i18n;
 use crate::i18n::i18n_f;
 use crate::ui::dialog::alert;
 use crate::ui::rich_editor::{js_escape, SourceKind};
+use buzon_formats::html::escape as escape_html;
 use ndl::prelude::*;
 use relm4::prelude::*;
 

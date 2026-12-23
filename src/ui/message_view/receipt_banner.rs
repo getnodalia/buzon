@@ -4,9 +4,9 @@
 use super::html::attr_escape;
 use super::snippets::inline_icon_svg;
 use super::MessageView;
-use crate::encoding::escape_html;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::{Message, ReceiptMark, ReceiptMarks};
+use buzon_formats::html::escape as escape_html;
 
 /// The class a card's checkmarks wear: grey while the receipt is awaited,
 /// green once it came back, none (hidden) on mail that asked for nothing.

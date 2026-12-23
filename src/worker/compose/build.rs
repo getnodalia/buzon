@@ -334,7 +334,7 @@ fn extract_data_images(html: &str) -> (String, Vec<InlineImage>) {
             let uri = &html[start..start + len];
             let (meta, payload) = uri.split_once(',')?;
             let mime = meta.strip_prefix("data:")?.strip_suffix(";base64")?;
-            let data = crate::encoding::base64_decode(payload)?;
+            let data = buzon_formats::mime_base64::decode(payload)?;
             Some((len, mime.to_string(), data))
         });
         match lifted {

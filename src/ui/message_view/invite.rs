@@ -4,9 +4,9 @@
 use super::html::attr_escape;
 use super::snippets::inline_icon_svg;
 use super::MessageView;
-use crate::encoding::escape_html;
 use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::models::Message;
+use buzon_formats::html::escape as escape_html;
 
 /// A card's invitation banner (#223): the container, always emitted so a
 /// meeting read after the paint can be patched into it (empty, it is hidden

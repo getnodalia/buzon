@@ -88,7 +88,7 @@ fn canonical(url: &str) -> String {
     // A routed URL's scheme is not one WebKit knows, so it percent-encodes
     // a non-ASCII host instead of leaving it for IDNA: decoded back here, or
     // an image on such a host could not be fetched.
-    let authority = crate::encoding::percent::decode(authority, false);
+    let authority = buzon_formats::percent::decode(authority, false);
     let mut out = format!(
         "{}://{}",
         scheme.to_ascii_lowercase(),
@@ -110,7 +110,7 @@ fn canonical(url: &str) -> String {
 /// A URL as the markup writes it, made absolute and canonical. Entities
 /// decoded first: the HTML parser decodes `&amp;` before WebKit asks.
 fn markup_url(raw: &str) -> Option<String> {
-    let decoded = crate::encoding::unescape_html(raw.trim());
+    let decoded = buzon_formats::html::unescape(raw.trim());
     let absolute = if decoded.starts_with("//") {
         format!("https:{decoded}")
     } else {
