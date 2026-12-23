@@ -56,6 +56,10 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 |---|---|---|
 | IMAP folder names | `buzon-formats::folder_name` | RFC 3501 §5.1.3 |
 | Flowed plain text | `buzon-formats::flowed` | RFC 3676 |
+| Base64 as mail carries it | `buzon-formats::mime_base64` | RFC 4648, RFC 2045 |
+| Percent-encoding | `buzon-formats::percent` | RFC 3986 |
+| iCalendar and vCard TEXT values | `buzon-formats::text_value` | RFC 5545, RFC 6350 |
+| Plain text into HTML, character references | `buzon-formats::html` | HTML |
 
 ## Parity checklist
 
