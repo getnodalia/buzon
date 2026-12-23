@@ -3,9 +3,9 @@
 
 use super::types::TrState;
 use super::MessageView;
-use crate::encoding::escape_html;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::Message;
+use buzon_formats::html::escape as escape_html;
 
 impl MessageView {
     /// A message's subject as shown: translated while its translation is

@@ -169,7 +169,7 @@ pub(crate) fn unwrap_message(raw: &[u8], gpg: &Gpg) -> Option<Unwrapped> {
     let mut unwrapped = unwrap_shape(shape, raw, gpg);
     unwrapped.status.sender_addr = from_address(raw);
     check_signer(&mut unwrapped.status, gpg);
-    unwrapped.status.autocrypt = autocrypt_key(raw).map(|k| crate::encoding::base64_encode(&k));
+    unwrapped.status.autocrypt = autocrypt_key(raw).map(|k| buzon_formats::mime_base64::encode(&k));
     Some(unwrapped)
 }
 
@@ -444,5 +444,5 @@ pub(super) fn autocrypt_key(raw: &[u8]) -> Option<Vec<u8>> {
         }
     }
     let keydata = keydata?;
-    crate::encoding::base64_decode(&keydata).filter(|b| !b.is_empty())
+    buzon_formats::mime_base64::decode(&keydata).filter(|b| !b.is_empty())
 }

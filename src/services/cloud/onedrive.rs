@@ -112,7 +112,7 @@ pub(super) fn onedrive_item(path: &str) -> String {
     } else {
         format!(
             "{GRAPH_BASE}/me/drive/root:/{}",
-            crate::encoding::percent::encode_path(path)
+            buzon_formats::percent::encode_path(path)
         )
     }
 }

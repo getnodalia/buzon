@@ -5,9 +5,9 @@ use super::html::body_html;
 use super::remote::{route_remote, strip_remote};
 use super::style::{inject_csp, inject_reader_style, reader_style_css};
 use super::MessageView;
-use crate::encoding::escape_html;
 use crate::i18n::i18n;
 use crate::models::Message;
+use buzon_formats::html::escape as escape_html;
 
 /// Remove a document's structural tags, keeping everything inside them.
 ///

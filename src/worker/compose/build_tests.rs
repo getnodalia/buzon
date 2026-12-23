@@ -514,7 +514,7 @@ fn pasted_images_go_out_as_inline_cid_parts() {
     ];
     let uri = format!(
         "data:image/png;base64,{}",
-        crate::encoding::base64_encode(&png)
+        buzon_formats::mime_base64::encode(&png)
     );
     let msg = OutgoingMessage {
         to: "ada@example.com".into(),
@@ -539,7 +539,7 @@ fn an_images_own_filename_reaches_the_inline_part() {
     let png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00];
     let uri = format!(
         "data:image/png;base64,{}",
-        crate::encoding::base64_encode(&png)
+        buzon_formats::mime_base64::encode(&png)
     );
     let raw_for = |img: String| {
         let msg = OutgoingMessage {

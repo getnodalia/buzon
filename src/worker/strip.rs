@@ -9,9 +9,10 @@
 use mail_parser::{MessageParser, MessagePart, MimeHeaders};
 
 use crate::cache::Cache;
-use crate::encoding::{base64_encode, base64_lines};
 use crate::worker::render::attachments::{attachment_parts, extract_attachments, guess_mime};
 use crate::worker::WorkerEvent;
+use buzon_formats::mime_base64::encode as base64_encode;
+use buzon_formats::mime_base64::encode_lines as base64_lines;
 
 /// Whether a part is the note left where an attachment was removed.
 pub(super) fn is_placeholder(part: &MessagePart<'_>) -> bool {

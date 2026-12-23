@@ -55,7 +55,7 @@ pub(super) fn index_text(html: &str) -> String {
         }
     }
     out.push_str(rest);
-    let mut text = crate::encoding::unescape_html(&out);
+    let mut text = buzon_formats::html::unescape(&out);
     if text.len() > MAX_TEXT {
         let mut cut = MAX_TEXT;
         while !text.is_char_boundary(cut) {

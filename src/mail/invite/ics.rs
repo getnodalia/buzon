@@ -2,9 +2,9 @@
 //! splitting a line into name, parameters and value, TEXT escapes, and
 //! folding on the way out.
 
-// iCalendar's TEXT escapes are vCard's (crate::encoding).
-pub(super) use crate::encoding::escape_text_value as escape;
-use crate::encoding::unescape_text_value as unescape;
+// iCalendar's TEXT escapes are vCard's (buzon_formats::text_value).
+pub(super) use buzon_formats::text_value::escape;
+use buzon_formats::text_value::unescape;
 
 /// One unfolded content line: `NAME;PARAM=VALUE:value`.
 #[derive(Debug, Default)]

@@ -1,7 +1,7 @@
 //! A raw message as the HTML the reader shows: every display part in order,
 //! inline and cid: images as data: URIs, plain text escaped and linkified.
 
-use crate::encoding::escape_html;
+use buzon_formats::html::escape as escape_html;
 
 /// Extract a renderable HTML body from a raw RFC 822 message. A lone HTML part is
 /// used directly; anything else is composed part by part.
@@ -95,7 +95,7 @@ pub(crate) fn extract_body(raw: &[u8]) -> String {
                         budget = left;
                         inner.push_str(&format!(
                             "<img class=\"buzon-inline\" src=\"data:{mime};base64,{}\">",
-                            crate::encoding::base64_encode(bytes)
+                            buzon_formats::mime_base64::encode(bytes)
                         ));
                     }
                 }
@@ -199,7 +199,7 @@ pub(in crate::worker) fn inline_cid_images(
             .map_or(html.len(), |n| start + n);
         // `cid:` values are percent-encoded when they contain URI-reserved
         // characters (Gmail's ids embed an `@`, which some senders write as `%40`).
-        let key = normalize(&crate::encoding::percent::decode(&html[start..end], false));
+        let key = normalize(&buzon_formats::percent::decode(&html[start..end], false));
         if key.is_empty() {
             i = end.max(i + 1);
             continue;
@@ -218,7 +218,7 @@ pub(in crate::worker) fn inline_cid_images(
             embedded.push(part.content_id()?.to_string());
             Some(format!(
                 "data:{mime};base64,{}",
-                crate::encoding::base64_encode(data)
+                buzon_formats::mime_base64::encode(data)
             ))
         });
 

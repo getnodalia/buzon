@@ -3,7 +3,7 @@
 
 use super::action::parse_mailto;
 use super::body::{has_strong, link_score, squash, BodyFindings};
-use crate::encoding::unescape_html;
+use buzon_formats::html::unescape as unescape_html;
 
 /// Every anchor in an HTML body, scored.
 pub(super) fn scan_html(html: &str) -> BodyFindings {

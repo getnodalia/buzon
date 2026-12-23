@@ -77,7 +77,7 @@ pub(super) fn jmap_auth(account: &AccountConfig) -> String {
     } else {
         &account.username
     };
-    let b64 = crate::encoding::base64_encode(format!("{user}:{}", account.password).as_bytes());
+    let b64 = buzon_formats::mime_base64::encode(format!("{user}:{}", account.password).as_bytes());
     format!("Basic {b64}")
 }
 

@@ -15,7 +15,6 @@ mod config;
 mod contacts;
 mod datefmt;
 mod desktop;
-mod encoding;
 mod i18n;
 mod mail;
 mod mcp;

@@ -4,8 +4,8 @@ use chrono::{Duration, NaiveDate};
 use gtk::glib;
 
 use super::{Item, ItemKind, When};
-use crate::encoding::escape_text_value as escape;
 use crate::mail::invite::fold;
+use buzon_formats::text_value::escape;
 
 /// A UID no other calendar item has.
 pub(crate) fn new_uid() -> String {

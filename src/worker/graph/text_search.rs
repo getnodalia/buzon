@@ -21,7 +21,7 @@ pub(super) fn search_param(terms: &[String]) -> String {
             }
         })
         .collect();
-    crate::encoding::percent::encode(&format!("\"{}\"", kql.join(" ")))
+    buzon_formats::percent::encode(&format!("\"{}\"", kql.join(" ")))
 }
 
 impl<E: Fn(crate::worker::WorkerEvent)> GraphWorker<E> {

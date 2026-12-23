@@ -5,9 +5,9 @@ use std::path::PathBuf;
 
 use super::read::{cache_dir, data_dir};
 
-// vCard's TEXT escapes are iCalendar's (crate::encoding).
-pub(super) use crate::encoding::escape_text_value as escape_vcard_value;
-pub(crate) use crate::encoding::unescape_text_value as unescape_vcard_text;
+// vCard's TEXT escapes are iCalendar's (buzon_formats::text_value).
+pub(super) use buzon_formats::text_value::escape as escape_vcard_value;
+pub(crate) use buzon_formats::text_value::unescape as unescape_vcard_text;
 
 /// Extract the display name (`FN`) from a vCard, preserving its capitalisation.
 /// Handles line folding (a CRLF/LF followed by a space or tab continues the
