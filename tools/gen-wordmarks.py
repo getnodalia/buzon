@@ -7,11 +7,10 @@
 The lettering is converted to outlines, so the app needs no font to show it.
 Writes data/welcome/wordmark-{black,white}.png (1024 x 293, lettering alone)
 and data/about/wordmark-{black,white}.svg (128 x 42, the app icon beside the
-lettering). Needs fontTools, Pillow and cairosvg.
+lettering). Needs fontTools and cairosvg.
 """
 
-import base64
-import io
+import re
 import sys
 from pathlib import Path
 
@@ -20,10 +19,9 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-ICON = ROOT / "data/icons/hicolor/256x256/apps/dev.danielmiguelt.Buzon.png"
+ICON = ROOT / "assets/app-icon/buzon.svg"
 TEXT = "Buzón"
 INK = {"black": "#1b1b1f", "white": "#ffffff"}
 
@@ -51,10 +49,7 @@ def svg(d, bounds, width, height, ink, icon=None):
     parts = []
     if icon is not None:
         side = height
-        parts.append(
-            f'<image width="{side}" height="{side}" '
-            f'href="data:image/png;base64,{icon}"/>'
-        )
+        parts.append(f'<g transform="scale({side / 512:.6f})">{icon}</g>')
         left = side + height * 0.18
     scale = min((height - 2 * pad) / (y1 - y0), (width - left - pad) / (x1 - x0))
     ty = (height - (y1 - y0) * scale) / 2 - y0 * scale
@@ -74,9 +69,9 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     d, bounds = outline(sys.argv[1])
-    buf = io.BytesIO()
-    Image.open(ICON).resize((84, 84), Image.LANCZOS).save(buf, "PNG", optimize=True)
-    icon = base64.b64encode(buf.getvalue()).decode()
+    # The drawing inside the icon's own 512 px <svg>, so it stays sharp at any scale.
+    icon = re.search(r"<svg[^>]*>(.*)</svg>", ICON.read_text("utf-8"), re.S).group(1)
+    icon = re.sub(r"<!--.*?-->", "", icon, flags=re.S).strip()
     for name, ink in INK.items():
         (ROOT / f"data/about/wordmark-{name}.svg").write_text(svg(d, bounds, 128, 42, ink, icon))
         plain = svg(d, bounds, 1024, 293, ink)
