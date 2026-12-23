@@ -688,7 +688,10 @@ mod tests {
         // A failed attempt to load the linked file would fall back to the original
         // HTML and lose the inlined color.
         assert!(clean.contains("color:red;"), "{clean}");
-        assert!(!clean.contains("<link") && !clean.contains("<style"), "{clean}");
+        assert!(
+            !clean.contains("<link") && !clean.contains("<style"),
+            "{clean}"
+        );
     }
 
     #[test]
