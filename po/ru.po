@@ -10493,3 +10493,15 @@ msgstr "Hyprlab"
 
 #~ msgid "Inside All Inboxes"
 #~ msgstr "Внутри «Все входящие»"
+
+msgid "IMAP/POP3 Account"
+msgstr "Учётная запись IMAP/POP3"
+
+msgid "Application"
+msgstr "Приложение"
+
+msgid "Credits"
+msgstr "Благодарности"
+
+msgid "What's new in {version}"
+msgstr "Что нового в версии {version}"

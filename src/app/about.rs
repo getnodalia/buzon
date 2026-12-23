@@ -4,7 +4,7 @@ use ndl::prelude::*;
 use relm4::prelude::*;
 
 use crate::config;
-use crate::i18n::i18n;
+use crate::i18n::{i18n, i18n_f};
 
 use super::model::AppModel;
 use super::msg::AppMsg;
@@ -103,10 +103,9 @@ fn about_identity(page: &gtk::Box) {
     }
 }
 
-/// Release Notes (a sub-page of the window) and, on Linux Mint, the
-/// keyring setup tip again.
+/// Release Notes and Credits (sub-pages of the window) and, on Linux Mint,
+/// the keyring setup tip again.
 fn about_info_rows(page: &gtk::Box, nav: &ndl::NavigationView, sender: &ComponentSender<AppModel>) {
-    // Release notes: slide in as a sub-page of this window.
     let info = gtk::ListBox::new();
     info.add_css_class("boxed-list");
     info.set_selection_mode(gtk::SelectionMode::None);
@@ -114,7 +113,10 @@ fn about_info_rows(page: &gtk::Box, nav: &ndl::NavigationView, sender: &Componen
 
     let notes_row = ndl::ActionRow::builder()
         .title(i18n("Release Notes"))
-        .subtitle(format!("What's new in {}", crate::VERSION))
+        .subtitle(i18n_f(
+            "What's new in {version}",
+            &[("version", crate::VERSION)],
+        ))
         .activatable(true)
         .build();
     notes_row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
@@ -123,6 +125,17 @@ fn about_info_rows(page: &gtk::Box, nav: &ndl::NavigationView, sender: &Componen
         notes_row.connect_activated(move |_| nav.push_by_tag("notes"));
     }
     info.append(&notes_row);
+
+    let credits_row = ndl::ActionRow::builder()
+        .title(i18n("Credits"))
+        .activatable(true)
+        .build();
+    credits_row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+    {
+        let nav = nav.clone();
+        credits_row.connect_activated(move |_| nav.push_by_tag("credits"));
+    }
+    info.append(&credits_row);
 
     // Linux Mint (Cinnamon): re-open the one-time keyring setup tip. Shown only
     // where that tip applies, so Mint users who dismissed it can find it again.
@@ -143,79 +156,40 @@ fn about_info_rows(page: &gtk::Box, nav: &ndl::NavigationView, sender: &Componen
     page.append(&info);
 }
 
-/// The project's links.
-fn about_links(page: &gtk::Box) {
-    // Project links. Each row shows its URL as a hover tooltip.
-    page.append(&section_heading(&i18n("Project")));
+/// A row that opens a web address, shown as its tooltip.
+fn link_row(title: &str, url: String) -> ndl::ActionRow {
+    let row = ndl::ActionRow::builder()
+        .title(title)
+        .activatable(true)
+        .build();
+    row.set_tooltip_text(Some(&url));
+    row.add_suffix(&gtk::Image::from_icon_name("ndl-external-link-symbolic"));
+    row.connect_activated(move |_| crate::services::oauth::open_uri(&url));
+    row
+}
 
+/// The project's links, and the footer with the licence and copyright.
+fn about_links(page: &gtk::Box) {
     let links = gtk::ListBox::new();
     links.add_css_class("boxed-list");
     links.set_selection_mode(gtk::SelectionMode::None);
-    let mk_row = |title: &str, url: &str| -> ndl::ActionRow {
-        let row = ndl::ActionRow::builder()
-            .title(title)
-            .activatable(true)
-            .build();
-        row.set_tooltip_text(Some(url));
-        row.add_suffix(&gtk::Image::from_icon_name("ndl-external-link-symbolic"));
-        let u = url.to_string();
-        row.connect_activated(move |_| crate::services::oauth::open_uri(&u));
-        row
-    };
-    links.append(&mk_row(&i18n("Website"), "https://getnodalia.com"));
-    links.append(&mk_row(
-        &i18n("Report an issue or feature request"),
-        "https://github.com/getnodalia/buzon/issues",
-    ));
-    links.append(&mk_row(
-        &i18n("Source Code"),
-        "https://github.com/getnodalia/buzon",
-    ));
-    links.append(&mk_row(
-        &i18n("License (GNU AGPL v3)"),
-        "https://www.gnu.org/licenses/agpl-3.0.html",
-    ));
-
+    links.set_margin_top(12);
+    for (title, url) in [
+        (i18n("Website"), "https://getnodalia.com"),
+        (i18n("Source Code"), "https://github.com/getnodalia/buzon"),
+        (
+            i18n("Report an issue or feature request"),
+            "https://github.com/getnodalia/buzon/issues",
+        ),
+        (
+            i18n("License (GNU AGPL v3)"),
+            "https://www.gnu.org/licenses/agpl-3.0.html",
+        ),
+    ] {
+        links.append(&link_row(&title, url.to_string()));
+    }
     page.append(&links);
-}
 
-/// The contributors and translators, and the footer.
-fn about_thanks(page: &gtk::Box) {
-    // Contributors whose patches are in the app.
-    page.append(&section_heading(&i18n(
-        "Special thanks to these contributors",
-    )));
-
-    let people = |rows: Vec<(&'static str, &'static str, &'static str)>| {
-        let list = gtk::ListBox::new();
-        list.add_css_class("boxed-list");
-        list.set_selection_mode(gtk::SelectionMode::None);
-        for (name, handle, note) in rows {
-            let subtitle = if note.is_empty() {
-                format!("@{handle}")
-            } else {
-                format!("{note} · @{handle}")
-            };
-            let row = ndl::ActionRow::builder()
-                .title(name)
-                .subtitle(subtitle)
-                .activatable(true)
-                .build();
-            let url = format!("https://github.com/{handle}");
-            row.set_tooltip_text(Some(&url));
-            row.add_suffix(&gtk::Image::from_icon_name("ndl-external-link-symbolic"));
-            row.connect_activated(move |_| crate::services::oauth::open_uri(&url));
-            list.append(&row);
-        }
-        list
-    };
-    page.append(&people(credits(CONTRIBUTORS)));
-
-    // Translators — the same list, with the languages each one carried.
-    page.append(&section_heading(&i18n("Translated by")));
-    page.append(&people(credits(TRANSLATORS)));
-
-    // Footer.
     let footer = gtk::Label::new(Some(
         "© 2026 Daniel Miguel Tejedor\n© 2026 Hyprlab and contributors",
     ));
@@ -225,6 +199,50 @@ fn about_thanks(page: &gtk::Box) {
     footer.set_justify(gtk::Justification::Center);
     footer.set_margin_top(20);
     page.append(&footer);
+}
+
+/// The Credits sub-page: the contributors whose patches are in the app and
+/// the translators, with the languages each one carried.
+fn credits_page() -> ndl::NavigationPage {
+    let page = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    page.set_margin_bottom(24);
+    let people = |rows: Vec<(&'static str, &'static str, &'static str)>| {
+        let list = gtk::ListBox::new();
+        list.add_css_class("boxed-list");
+        list.set_selection_mode(gtk::SelectionMode::None);
+        for (name, handle, note) in rows {
+            let row = link_row(name, format!("https://github.com/{handle}"));
+            row.set_subtitle(&if note.is_empty() {
+                format!("@{handle}")
+            } else {
+                format!("{note} · @{handle}")
+            });
+            list.append(&row);
+        }
+        list
+    };
+    page.append(&section_heading(&i18n(
+        "Special thanks to these contributors",
+    )));
+    page.append(&people(credits(CONTRIBUTORS)));
+    page.append(&section_heading(&i18n("Translated by")));
+    page.append(&people(credits(TRANSLATORS)));
+
+    let clamp = ndl::Clamp::builder().maximum_size(420).build();
+    clamp.set_child(Some(&page));
+    let scroller = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .child(&clamp)
+        .build();
+    let view = ndl::ToolbarView::new();
+    view.add_top_bar(&ndl::HeaderBar::new());
+    view.set_content(Some(&scroller));
+    ndl::NavigationPage::builder()
+        .title(i18n("Credits").as_str())
+        .tag("credits")
+        .child(&view)
+        .build()
 }
 
 impl AppModel {
@@ -262,7 +280,6 @@ impl AppModel {
         about_identity(&page);
         about_info_rows(&page, &nav, sender);
         about_links(&page);
-        about_thanks(&page);
 
         clamp.set_child(Some(&page));
         scroller.set_child(Some(&clamp));
@@ -282,9 +299,16 @@ impl AppModel {
                 .build(),
         );
         nav.add(&release_notes_page());
+        nav.add(&credits_page());
 
         win.set_content(Some(&nav));
         win.present();
+
+        // Screenshot hook: BUZON_SHOWCASE_ABOUT=credits (or notes) opens
+        // that sub-page.
+        if let Ok(tag @ ("credits" | "notes")) = std::env::var("BUZON_SHOWCASE_ABOUT").as_deref() {
+            nav.push_by_tag(tag);
+        }
 
         // Screenshot hook: BUZON_SHOWCASE_SCROLL runs the page down by that
         // fraction once it has been laid out, so a capture can show the

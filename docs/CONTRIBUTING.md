@@ -22,7 +22,7 @@ About window.
 - Branch from `main` and keep the change to one subject.
 - Build and run it before opening the pull request. [BUILDING.md](BUILDING.md)
   has the dependencies. `cargo fmt --check` and
-  `cargo clippy --all-targets -- -D warnings` must pass.
+  `cargo clippy --workspace --all-targets -- -D warnings` must pass.
 - Match the surrounding code: comments say *why*, not *what*, and user-facing
   strings go through `i18n()`. New or changed strings mean the template needs
   a refresh: `tools/update-pot.sh`.

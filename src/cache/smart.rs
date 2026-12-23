@@ -101,7 +101,7 @@ impl Cache {
         let label = |s: &str| {
             format!(
                 "{sep}{}{sep}",
-                crate::mail::mutf7::encode(s).to_lowercase(),
+                buzon_formats::folder_name::encode(s).to_lowercase(),
                 sep = LABEL_SEP
             )
         };

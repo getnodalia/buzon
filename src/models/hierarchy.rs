@@ -199,7 +199,7 @@ impl FolderHierarchy {
             _ => {}
         }
         Ok(match self.names {
-            NameStyle::Mutf7 => crate::mail::mutf7::encode(name),
+            NameStyle::Mutf7 => buzon_formats::folder_name::encode(name),
             NameStyle::Utf8 | NameStyle::Utf8StandIn(_) => name.to_string(),
         })
     }
@@ -207,7 +207,7 @@ impl FolderHierarchy {
     /// The name a path's last level is shown by.
     pub(crate) fn name_of(&self, leaf: &str) -> String {
         match self.names {
-            NameStyle::Mutf7 => crate::mail::mutf7::decode(leaf),
+            NameStyle::Mutf7 => buzon_formats::folder_name::decode(leaf),
             NameStyle::Utf8 | NameStyle::Utf8StandIn(_) => leaf.to_string(),
         }
     }

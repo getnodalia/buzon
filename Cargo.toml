@@ -1,11 +1,15 @@
 [package]
 name = "buzon"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 description = "The email client of the Nodalia suite"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/getnodalia/buzon"
 homepage = "https://getnodalia.com"
+
+# Buzón's own crates, written here (docs/REWRITE.md), sit under crates/.
+[workspace]
+members = ["crates/*"]
 
 [features]
 # The community beta channel: "Buzón (beta)" branding, app ID
@@ -15,6 +19,7 @@ homepage = "https://getnodalia.com"
 beta = []
 
 [dependencies]
+buzon-formats = { path = "crates/buzon-formats" }
 # v4_14 for GtkPrintDialog: printing needs an async dialog, because the older
 # blocking one spins a nested main loop and glib's future executor aborts when
 # re-entered (see MessageViewInput::Print). The GNOME 50 runtime has GTK 4.20.

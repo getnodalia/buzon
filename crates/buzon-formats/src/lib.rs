@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Daniel Miguel Tejedor
+
+//! Mail formats, written from the public standards. Nothing here touches the
+//! network, the disk or the interface. See `docs/REWRITE.md`.
+
+pub mod flowed;
+pub mod folder_name;

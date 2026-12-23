@@ -10612,3 +10612,15 @@ msgstr "Hyprlab"
 
 #~ msgid "Contact — hyprlab@proton.me"
 #~ msgstr "Επικοινωνία — hyprlab@proton.me"
+
+msgid "IMAP/POP3 Account"
+msgstr "Λογαριασμός IMAP/POP3"
+
+msgid "Application"
+msgstr "Εφαρμογή"
+
+msgid "Credits"
+msgstr "Συντελεστές"
+
+msgid "What's new in {version}"
+msgstr "Τι νέο υπάρχει στην έκδοση {version}"

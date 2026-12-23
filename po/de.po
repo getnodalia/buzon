@@ -10542,3 +10542,15 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Das Buzón-Symbol oder ein einfacher Umschlag in Weiß oder Schwarz, um zum "
 #~ "Panel zu passen."
+
+msgid "IMAP/POP3 Account"
+msgstr "IMAP/POP3-Konto"
+
+msgid "Application"
+msgstr "Anwendung"
+
+msgid "Credits"
+msgstr "Mitwirkende"
+
+msgid "What's new in {version}"
+msgstr "Neu in {version}"

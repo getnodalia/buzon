@@ -42,6 +42,6 @@ jobs:
       - name: Format
         run: cargo fmt --all -- --check
       - name: Clippy
-        run: cargo clippy --all-targets --locked -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Tests
-        run: dbus-run-session -- xvfb-run -a cargo test --locked
+        run: dbus-run-session -- xvfb-run -a cargo test --workspace --locked
