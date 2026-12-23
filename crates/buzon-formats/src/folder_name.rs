@@ -57,9 +57,8 @@ fn decode_run(run: &str) -> Option<String> {
     if bytes.len() % 2 != 0 {
         return None;
     }
-    let units = bytes
-        .chunks_exact(2)
-        .map(|pair| u16::from_be_bytes([pair[0], pair[1]]));
+    let (pairs, _) = bytes.as_chunks::<2>();
+    let units = pairs.iter().map(|&pair| u16::from_be_bytes(pair));
     char::decode_utf16(units)
         .collect::<Result<String, _>>()
         .ok()
