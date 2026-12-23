@@ -61,6 +61,7 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | iCalendar and vCard TEXT values | `buzon-formats::text_value` | RFC 5545, RFC 6350 |
 | Plain text into HTML, character references | `buzon-formats::html` | HTML |
 | Read receipts | `buzon-formats::receipt` | RFC 8098 |
+| iCalendar content lines | `buzon-formats::content_line` | RFC 5545 §3.1 |
 
 ## Parity checklist
 
