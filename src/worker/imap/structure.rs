@@ -129,7 +129,7 @@ pub(super) fn structure_attachments(
                 // it, by its subject, with `.eml`.
                 let carried = match bs {
                     Bs::Message { envelope, .. }
-                        if crate::mail::message_file::is_message_type(
+                        if buzon_formats::message_file::is_message_type(
                             &common.ty.ty,
                             &common.ty.subtype,
                         ) =>
@@ -139,7 +139,7 @@ pub(super) fn structure_attachments(
                     _ => None,
                 };
                 let name = match carried {
-                    Some(subject) => crate::mail::message_file::attached_message_name(
+                    Some(subject) => buzon_formats::message_file::attached_message_name(
                         given.as_deref(),
                         subject.as_deref(),
                         out.len() + 1,

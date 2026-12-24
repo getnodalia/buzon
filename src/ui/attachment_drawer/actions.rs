@@ -271,7 +271,7 @@ impl AttachmentDrawer {
         };
         // An attached message reads best in a window of Buzón's own (#622).
         if previewable(att)
-            || crate::mail::message_file::is_message(&att.name, &att.data)
+            || buzon_formats::message_file::is_message(&att.name, &att.data)
             || !crate::desktop::previewer::available()
         {
             self.activate(i, sender);

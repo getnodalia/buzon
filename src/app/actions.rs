@@ -1,6 +1,7 @@
 //! Message actions from the toolbar, the cards and the list rows: star,
 //! archive, delete, spam and bulk actions.
 
+use buzon_formats::message_file::eml_file_name;
 use relm4::prelude::*;
 
 use crate::config;
@@ -15,7 +16,6 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::prefill::{reply_all_prefill, reply_prefill};
 use super::undo::FlagKind;
-use crate::mail::message_file::eml_file_name;
 
 impl AppModel {
     /// The messages the router sends here (see `AppModel::route`).

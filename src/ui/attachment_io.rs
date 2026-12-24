@@ -116,7 +116,7 @@ fn is_risky_attachment(name: &str, data: &[u8]) -> bool {
 pub(crate) fn open_bytes(name: &str, data: &[u8], parent: Option<&gtk::Window>) {
     // An attached message is read here, in a window of its own (#622).
     // Handed to the desktop, it came back to Buzón as a file to attach.
-    if crate::mail::message_file::is_message(name, data) {
+    if buzon_formats::message_file::is_message(name, data) {
         if let Some(path) = stage(name, data) {
             crate::app::queue_message_file(path);
         }
