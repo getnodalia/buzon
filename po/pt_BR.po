@@ -8665,7 +8665,8 @@ msgstr "Cliente de email"
 
 msgid ""
 "The email client of the Nodalia suite. Open source and private by default."
-msgstr "O cliente de e-mail da suíte Nodalia. Código aberto e privado por padrão."
+msgstr ""
+"O cliente de e-mail da suíte Nodalia. Código aberto e privado por padrão."
 
 msgid "Email;Mail;IMAP;"
 msgstr "Email;Email;IMAP;"
@@ -8802,3 +8803,53 @@ msgstr "Créditos"
 
 msgid "What's new in {version}"
 msgstr "Novidades da versão {version}"
+
+msgid "Help"
+msgstr "Ajuda"
+
+msgid "Desktop window controls"
+msgstr "Controles de janela da área de trabalho"
+
+msgid "Check for Updates…"
+msgstr "Verificar atualizações…"
+
+msgid ""
+"Use your desktop's buttons instead of Buzón's round ones. Applies after a "
+"restart."
+msgstr ""
+"Use os botões da área de trabalho em vez dos botões redondos do Buzón. Vale "
+"após reiniciar."
+
+msgid "The check for updates stopped."
+msgstr "A verificação de atualizações foi interrompida."
+
+msgid "Buzón {version} is the latest version"
+msgstr "O Buzón {version} é a versão mais recente"
+
+msgid "Buzón {version} is available"
+msgstr "O Buzón {version} está disponível"
+
+msgid "Install and Restart"
+msgstr "Instalar e reiniciar"
+
+msgid "Open Download Page"
+msgstr "Abrir página de download"
+
+msgid "Downloading Buzón {version}…"
+msgstr "Baixando o Buzón {version}…"
+
+msgid "The update stopped."
+msgstr "A atualização foi interrompida."
+
+msgid ""
+"Update Buzón the way you installed it: with your software center, your "
+"package manager or the new release's package."
+msgstr ""
+"Atualize o Buzón da mesma forma que você o instalou: pela central de "
+"software, pelo gerenciador de pacotes ou pelo pacote da nova versão."
+
+msgid "{label}: mail error"
+msgstr "{label}: erro de e-mail"
+
+msgid "The portal answered with response code {code}."
+msgstr "O portal respondeu com o código {code}."
