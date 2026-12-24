@@ -62,6 +62,7 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Plain text into HTML, character references | `buzon-formats::html` | HTML |
 | Read receipts | `buzon-formats::receipt` | RFC 8098 |
 | iCalendar content lines | `buzon-formats::content_line` | RFC 5545 §3.1 |
+| Messages kept as files: telling and naming them | `buzon-formats::message_file` | RFC 5322, RFC 2046 |
 
 ## Parity checklist
 

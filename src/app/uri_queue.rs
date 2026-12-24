@@ -188,7 +188,7 @@ static FILE_PENDING: std::sync::Mutex<Vec<std::path::PathBuf>> = std::sync::Mute
 
 /// Whether a file handed in is a message to read rather than one to attach
 /// (#398): a `.eml` or an Outlook `.msg`, or a file with no suffix that
-/// starts like a message (#622), see `message_file::is_message`.
+/// starts like a message (#622), see `buzon_formats::message_file`.
 pub(crate) fn is_message_file(path: &std::path::Path) -> bool {
     use std::io::Read;
     let name = path
@@ -199,7 +199,7 @@ pub(crate) fn is_message_file(path: &std::path::Path) -> bool {
     if let Ok(f) = std::fs::File::open(path) {
         let _ = f.take(16 * 1024).read_to_end(&mut head);
     }
-    crate::mail::message_file::is_message(&name, &head)
+    buzon_formats::message_file::is_message(&name, &head)
 }
 
 /// The folder id a message read from a file carries (#398): no folder has

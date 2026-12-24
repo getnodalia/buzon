@@ -98,14 +98,14 @@ pub(in crate::worker) fn attachment_parts(
         };
         let carried = inner.is_some()
             || part.content_type().is_some_and(|c| {
-                crate::mail::message_file::is_message_type(
+                buzon_formats::message_file::is_message_type(
                     c.ctype(),
                     c.subtype().unwrap_or_default(),
                 )
             });
         let name = if carried {
             // A message carried whole (#622): read in the app, so `.eml`.
-            crate::mail::message_file::attached_message_name(
+            buzon_formats::message_file::attached_message_name(
                 given.as_deref(),
                 inner.and_then(|m| m.subject()),
                 i + 1,

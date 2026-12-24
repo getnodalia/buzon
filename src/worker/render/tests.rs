@@ -569,7 +569,7 @@ fn an_attached_message_is_named_eml() {
     let found = extract_attachments(raw.as_bytes());
     assert_eq!(found.len(), 1);
     assert_eq!(found[0].name, "Q3 - plan.eml");
-    assert!(crate::mail::message_file::is_message(
+    assert!(buzon_formats::message_file::is_message(
         &found[0].name,
         &found[0].data
     ));
