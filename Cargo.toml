@@ -1,6 +1,6 @@
 [package]
 name = "buzon"
-version = "0.2.2"
+version = "0.3.0"
 edition = "2021"
 description = "The email client of the Nodalia suite"
 license = "AGPL-3.0-or-later"
@@ -25,6 +25,8 @@ buzon-net = { path = "crates/buzon-net" }
 # blocking one spins a nested main loop and glib's future executor aborts when
 # re-entered (see MessageViewInput::Print). The GNOME 50 runtime has GTK 4.20.
 gtk = { package = "gtk4", version = "0.11", features = ["v4_20"] }
+# The app's icon in its three drawings, for the gallery in Settings.
+nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "39bd314b7a2cb09b6634251e7f200e9ddbad7ec3" }
 # The Nodalia Design Language: the theme and every widget of the interface.
 # Both crates come from one commit of nodalia-design.
 nodalia-gtk = { git = "https://github.com/getnodalia/nodalia-design", rev = "d168ae9a2ad1d8b7183175969e4b7e2c55777b2e", features = ["relm4"] }

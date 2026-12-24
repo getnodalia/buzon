@@ -30,6 +30,15 @@ pub(crate) fn locale_env(with_language: bool) -> impl Iterator<Item = String> {
         .filter_map(|k| std::env::var(k).ok())
 }
 
+/// The language in use, as `es` or `pt_BR.UTF-8`, for the few texts that come
+/// from outside the catalogues. Empty when the session names none.
+pub(crate) fn language_code() -> String {
+    locale_env(true)
+        .find(|v| !v.is_empty())
+        .and_then(|v| v.split(':').next().map(str::to_owned))
+        .unwrap_or_default()
+}
+
 /// Bind the text domain. Called once, first thing in `main`, before GTK
 /// (which would otherwise set the locale without our domain in place).
 pub(crate) fn init() {

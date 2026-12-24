@@ -9,8 +9,8 @@ Contributions ship under the same licence; there is no CLA
 
 ## App icon and wordmark
 
-The app icon is Nodalia's drawing of Sir Rowland Hill, after a public-domain
-photograph ([assets/app-icon/](../assets/app-icon/README.md)).
+The app icon is Nodalia's drawing of Sir Rowland Hill, written in
+code ([assets/app-icon/](../assets/app-icon/README.md)).
 The wordmarks in `data/about/` and `data/welcome/` are the word "Buzón" set in
 [Sora](https://github.com/sora-xor/sora-font) ExtraBold (SIL Open Font License
 1.1) and converted to outlines by `tools/gen-wordmarks.py`; no font file is

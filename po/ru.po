@@ -8691,7 +8691,9 @@ msgstr "Почтовый клиент"
 
 msgid ""
 "The email client of the Nodalia suite. Open source and private by default."
-msgstr "Почтовый клиент пакета Nodalia. Открытый исходный код и приватность по умолчанию."
+msgstr ""
+"Почтовый клиент пакета Nodalia. Открытый исходный код и приватность по "
+"умолчанию."
 
 msgid "Email;Mail;IMAP;"
 msgstr "Email;Mail;IMAP;Почта;Электронная почта;Письма;"
@@ -8817,6 +8819,68 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+msgid "IMAP/POP3 Account"
+msgstr "Учётная запись IMAP/POP3"
+
+msgid "Application"
+msgstr "Приложение"
+
+msgid "Credits"
+msgstr "Благодарности"
+
+msgid "What's new in {version}"
+msgstr "Что нового в версии {version}"
+
+msgid "Help"
+msgstr "Справка"
+
+msgid "Desktop window controls"
+msgstr "Кнопки окна рабочего стола"
+
+msgid "Check for Updates…"
+msgstr "Проверить обновления…"
+
+msgid ""
+"Use your desktop's buttons instead of Buzón's round ones. Applies after a "
+"restart."
+msgstr ""
+"Использовать кнопки окна рабочего стола вместо круглых кнопок Buzón. "
+"Применится после перезапуска."
+
+msgid "The check for updates stopped."
+msgstr "Проверка обновлений прервана."
+
+msgid "Buzón {version} is the latest version"
+msgstr "Buzón {version} — последняя версия"
+
+msgid "Buzón {version} is available"
+msgstr "Доступна Buzón {version}"
+
+msgid "Install and Restart"
+msgstr "Установить и перезапустить"
+
+msgid "Open Download Page"
+msgstr "Открыть страницу загрузки"
+
+msgid "Downloading Buzón {version}…"
+msgstr "Загрузка Buzón {version}…"
+
+msgid "The update stopped."
+msgstr "Обновление прервано."
+
+msgid ""
+"Update Buzón the way you installed it: with your software center, your "
+"package manager or the new release's package."
+msgstr ""
+"Обновите Buzón так же, как вы его установили: через центр приложений, "
+"менеджер пакетов или пакет новой версии."
+
+msgid "{label}: mail error"
+msgstr "{label}: ошибка почты"
+
+msgid "The portal answered with response code {code}."
+msgstr "Портал ответил кодом {code}."
 
 #~ msgid "Remote content can tell a sender when and where you read."
 #~ msgstr ""
@@ -10493,15 +10557,3 @@ msgstr "Hyprlab"
 
 #~ msgid "Inside All Inboxes"
 #~ msgstr "Внутри «Все входящие»"
-
-msgid "IMAP/POP3 Account"
-msgstr "Учётная запись IMAP/POP3"
-
-msgid "Application"
-msgstr "Приложение"
-
-msgid "Credits"
-msgstr "Благодарности"
-
-msgid "What's new in {version}"
-msgstr "Что нового в версии {version}"

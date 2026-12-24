@@ -8686,7 +8686,8 @@ msgstr "Klient poczty"
 
 msgid ""
 "The email client of the Nodalia suite. Open source and private by default."
-msgstr "Klient poczty pakietu Nodalia. Otwarte oprogramowanie, domyślnie prywatne."
+msgstr ""
+"Klient poczty pakietu Nodalia. Otwarte oprogramowanie, domyślnie prywatne."
 
 msgid "Email;Mail;IMAP;"
 msgstr "E-mail;Poczta;Mail;Wiadomości;IMAP;"
@@ -8812,6 +8813,68 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+msgid "IMAP/POP3 Account"
+msgstr "Konto IMAP/POP3"
+
+msgid "Application"
+msgstr "Aplikacja"
+
+msgid "Credits"
+msgstr "Autorzy"
+
+msgid "What's new in {version}"
+msgstr "Co nowego w wersji {version}"
+
+msgid "Help"
+msgstr "Pomoc"
+
+msgid "Desktop window controls"
+msgstr "Przyciski okna z pulpitu"
+
+msgid "Check for Updates…"
+msgstr "Sprawdź aktualizacje…"
+
+msgid ""
+"Use your desktop's buttons instead of Buzón's round ones. Applies after a "
+"restart."
+msgstr ""
+"Używaj przycisków pulpitu zamiast okrągłych przycisków Buzón. Zmiana "
+"obowiązuje po ponownym uruchomieniu."
+
+msgid "The check for updates stopped."
+msgstr "Sprawdzanie aktualizacji zostało przerwane."
+
+msgid "Buzón {version} is the latest version"
+msgstr "Buzón {version} jest najnowszą wersją"
+
+msgid "Buzón {version} is available"
+msgstr "Dostępna jest wersja Buzón {version}"
+
+msgid "Install and Restart"
+msgstr "Zainstaluj i uruchom ponownie"
+
+msgid "Open Download Page"
+msgstr "Otwórz stronę pobierania"
+
+msgid "Downloading Buzón {version}…"
+msgstr "Pobieranie Buzón {version}…"
+
+msgid "The update stopped."
+msgstr "Aktualizacja została przerwana."
+
+msgid ""
+"Update Buzón the way you installed it: with your software center, your "
+"package manager or the new release's package."
+msgstr ""
+"Zaktualizuj Buzón tak, jak go zainstalowano: za pomocą centrum "
+"oprogramowania, menedżera pakietów lub pakietu nowego wydania."
+
+msgid "{label}: mail error"
+msgstr "{label}: błąd poczty"
+
+msgid "The portal answered with response code {code}."
+msgstr "Portal odpowiedział kodem {code}."
 
 #~ msgid "Hide the preview text"
 #~ msgstr "Ukrywanie podglądu treści"
@@ -10129,15 +10192,3 @@ msgstr "Hyprlab"
 
 #~ msgid "Could not flag message: {e}"
 #~ msgstr "Nie udało się oznaczyć wiadomości gwiazdką: {e}"
-
-msgid "IMAP/POP3 Account"
-msgstr "Konto IMAP/POP3"
-
-msgid "Application"
-msgstr "Aplikacja"
-
-msgid "Credits"
-msgstr "Autorzy"
-
-msgid "What's new in {version}"
-msgstr "Co nowego w wersji {version}"

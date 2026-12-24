@@ -113,11 +113,11 @@ pub(super) struct WordmarkParts {
 /// the spacer and the clipped Picture simply fills whatever the
 /// overlay was given.
 pub(super) fn build_wordmark() -> WordmarkParts {
-    let wordmark_pic = wordmark_picture_of(Wordmark::WithIconWhite, 300);
+    let wordmark_pic = wordmark_picture_of(Wordmark::WithIcon, 300);
     let wordmark_frame = gtk::Box::new(gtk::Orientation::Vertical, 0);
     wordmark_frame.set_size_request(
         HERO_SIZE as i32,
-        wordmark_height_of(Wordmark::WithIconWhite, HERO_SIZE),
+        wordmark_height_of(Wordmark::WithIcon, HERO_SIZE),
     );
     let wordmark_overlay = gtk::Overlay::new();
     wordmark_overlay.set_child(Some(&wordmark_frame));

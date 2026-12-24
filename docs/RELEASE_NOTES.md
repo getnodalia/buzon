@@ -3,6 +3,12 @@
 Buzón is the email client of the Nodalia suite: native, written in Rust, with no telemetry,
 remote content blocked by default and credentials kept in the system keyring.
 
+## What's new in 0.3.0
+
+- Buzón now speaks every language of the suite: 30, with 21 new ones. The translations are automated drafts without native review
+- A new icon, drawn by Nodalia; Preferences lets you switch to two other drawings
+- The app's name can be read in the light theme on the welcome screen, where it was white on light grey
+
 ## What's new in 0.2.2
 
 - About follows the rest of the Nodalia suite: what Buzón is and its links on one short page, with the release notes and the credits a click away

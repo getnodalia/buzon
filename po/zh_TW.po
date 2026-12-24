@@ -1,0 +1,8325 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Release Notes"
+msgstr "發行備註"
+
+#. Project links. Each row shows its URL as a hover tooltip.
+msgid "Project"
+msgstr "專案"
+
+msgid "Website"
+msgstr "網站"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Off"
+msgstr "關"
+
+msgid "Show"
+msgstr "顯示"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Below"
+msgstr "下方"
+
+msgid "Fullscreen"
+msgstr "全螢幕"
+
+msgid "Quit"
+msgstr "結束"
+
+msgid "Reply"
+msgstr "回覆"
+
+msgid "Forward"
+msgstr "下一頁"
+
+msgid "Star"
+msgstr "星形"
+
+msgid "Tags"
+msgstr "標籤"
+
+msgid "Print Preview"
+msgstr "列印預覽"
+
+msgid "Print…"
+msgstr "列印…"
+
+msgid "Templates"
+msgstr "範本"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Create"
+msgstr "創作"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Sort by"
+msgstr "排序依據"
+
+msgid "From"
+msgstr "從"
+
+msgid "To"
+msgstr "至"
+
+msgid "Filter"
+msgstr "篩選"
+
+msgid "Sort"
+msgstr "排序"
+
+msgid "Stop"
+msgstr "停止"
+
+#. Rightmost, beside the window controls, as in the main window.
+msgid "Actions"
+msgstr "動作"
+
+msgid "Sending…"
+msgstr "傳送中…"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Attach files"
+msgstr "附加檔案"
+
+msgid "Action"
+msgstr "動作"
+
+msgid "Print"
+msgstr "列印"
+
+msgid "Undo"
+msgstr "還原"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Keyboard Shortcuts"
+msgstr "鍵盤快速鍵"
+
+msgid "View"
+msgstr "檢視"
+
+msgid "Tag"
+msgstr "標記"
+
+msgid "Later"
+msgstr "稍後"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Main Menu"
+msgstr "主選單"
+
+msgid "Subject"
+msgstr "主旨"
+
+msgid "Attachment"
+msgstr "附件"
+
+msgid "Account"
+msgstr "帳戶"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Last week"
+msgstr "上週"
+
+msgid "Last month"
+msgstr "上個月"
+
+msgid "Find"
+msgstr "尋找"
+
+msgid "Default"
+msgstr "預設"
+
+msgid "Classic"
+msgstr "經典"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "First Name"
+msgstr "名字"
+
+msgid "Last Name"
+msgstr "姓氏"
+
+msgid "Email"
+msgstr "電子郵件"
+
+msgid "Personal"
+msgstr "個人"
+
+msgid "Private"
+msgstr "私人"
+
+msgid "Signed"
+msgstr "含正負號"
+
+msgid "Mail"
+msgstr "郵件"
+
+msgid "Move to"
+msgstr "移動到"
+
+msgid "Folder"
+msgstr "資料夾"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Automatic"
+msgstr "自動"
+
+#. "Disabled", not "Automatic": the rows around it auto-detect a folder
+#. from the server's markings, and this one detects nothing. It is an
+#. override that is either set or not, and unset means the Sent folder
+#. above keeps taking the copies as it always has.
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Images"
+msgstr "影像檔"
+
+msgid "contains"
+msgstr "包含"
+
+msgid "None"
+msgstr "無"
+
+msgid "Never"
+msgstr "永不"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Add Tag"
+msgstr "加入標籤"
+
+msgid "Color"
+msgstr "顏色"
+
+msgid "On"
+msgstr "開"
+
+msgid "Preview"
+msgstr "預覽"
+
+msgid "Sent"
+msgstr "已傳送"
+
+msgid "Read"
+msgstr "已讀"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "File"
+msgstr "檔案"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Table"
+msgstr "表格"
+
+msgid "Audio & Video"
+msgstr "影音"
+
+msgid "Previous"
+msgstr "上一個"
+
+msgid "Next"
+msgstr "下一個"
+
+msgid "Reset"
+msgstr "重設"
+
+msgid "Title"
+msgstr "標題"
+
+msgid "Calendar"
+msgstr "行事曆"
+
+msgid "Notes"
+msgstr "備忘稿"
+
+msgid "At the start"
+msgstr "在開頭"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "Library"
+msgstr "程式庫"
+
+msgid "Command Palette"
+msgstr "命令選擇區"
+
+msgid "Reject"
+msgstr "拒絕"
+
+msgid "Accept"
+msgstr "接受"
+
+msgid "To:"
+msgstr "到："
+
+msgid "Switch"
+msgstr "切換"
+
+msgid "Discard"
+msgstr "捨棄"
+
+msgid "More"
+msgstr "更多"
+
+msgid "High"
+msgstr "高"
+
+msgid "Normal"
+msgstr "一般"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Send"
+msgstr "傳送"
+
+msgid "Server"
+msgstr "伺服器"
+
+msgid "Encryption"
+msgstr "加密"
+
+msgid "Layout"
+msgstr "版面配置"
+
+msgid "Show or hide"
+msgstr "顯示或隱藏"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Phone"
+msgstr "電話"
+
+msgid "Address"
+msgstr "位址"
+
+#. ---- note ----
+msgid "Note"
+msgstr "附註"
+
+msgid "Details"
+msgstr "詳細資訊"
+
+msgid "Members"
+msgstr "成員"
+
+msgid "Group"
+msgstr "群組"
+
+msgid "Organization"
+msgstr "組織"
+
+msgid "Home"
+msgstr "首頁"
+
+msgid "Work"
+msgstr "工作"
+
+msgid "Mobile"
+msgstr "行動裝置"
+
+msgid "Label"
+msgstr "標籤"
+
+msgid "Street"
+msgstr "街道"
+
+msgid "City"
+msgstr "城市"
+
+msgid "Country"
+msgstr "國家"
+
+msgid "Year"
+msgstr "年"
+
+msgid "Delete…"
+msgstr "刪除…"
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "Selected"
+msgstr "已選取"
+
+msgid "Groups"
+msgstr "群組"
+
+msgid "All files"
+msgstr "所有檔案"
+
+msgid "Attach"
+msgstr "附加"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Choose…"
+msgstr "選擇…"
+
+msgid "Fields"
+msgstr "場"
+
+msgid "Messages"
+msgstr "訊息"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "Load"
+msgstr "載入"
+
+msgid "No matches"
+msgstr "沒有符合的項目"
+
+msgid "Previous match"
+msgstr "上一個符合項目"
+
+msgid "Next match"
+msgstr "下一個符合項目"
+
+#. Dimming comes from the cover's own foreground, which
+#. is picked for the message theme — `dim-label` would
+#. fade it against the app's instead.
+msgid "Loading…"
+msgstr "正在載入…"
+
+msgid "Repeats"
+msgstr "重複"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Open Link"
+msgstr "開啟連結"
+
+msgid "Copy Image"
+msgstr "複製圖片"
+
+msgid "Translate"
+msgstr "翻譯"
+
+msgid "Message"
+msgstr "訊息"
+
+msgid "Ignore"
+msgstr "忽略"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "System"
+msgstr "系統"
+
+#. GNOME Settings' own names for its alert sounds.
+msgid "Click"
+msgstr "點擊"
+
+#. GNOME Settings' own names for its alert sounds.
+msgid "Swing"
+msgstr "擺動"
+
+msgid "Check"
+msgstr "檢查"
+
+msgid "Checking…"
+msgstr "檢查中…"
+
+msgid "A new message"
+msgstr "新訊息"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Theme"
+msgstr "主題"
+
+msgid "Always"
+msgstr "總是"
+
+msgid "30 days"
+msgstr "30 天"
+
+msgid "Filters"
+msgstr "過濾器"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Appearance"
+msgstr "外觀"
+
+msgid "Privacy"
+msgstr "隱私"
+
+msgid "Date and Time"
+msgstr "日期和時間"
+
+msgid "Reset to Defaults"
+msgstr "重設為預設值"
+
+msgid "Date format"
+msgstr "日期格式"
+
+msgid "Clock"
+msgstr "時鐘"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Sound"
+msgstr "音效"
+
+msgid "Play"
+msgstr "遊玩"
+
+msgid "Sound file"
+msgstr "聲音檔案"
+
+msgid "Columns"
+msgstr "欄"
+
+msgid "Search settings"
+msgstr "搜尋設定"
+
+msgid "Serif"
+msgstr "有襯線"
+
+msgid "Heading 1"
+msgstr "標題 1"
+
+msgid "Heading 2"
+msgstr "標題 2"
+
+msgid "Heading 3"
+msgstr "標題 3"
+
+msgid "Bold"
+msgstr "粗體"
+
+msgid "Italic"
+msgstr "斜體"
+
+msgid "Underline"
+msgstr "底線"
+
+msgid "Strikethrough"
+msgstr "刪除線"
+
+msgid "Quote"
+msgstr "引用"
+
+msgid "Font"
+msgstr "字型"
+
+msgid "Font size"
+msgstr "字型大小"
+
+msgid "Pictures"
+msgstr "圖片"
+
+msgid "Insert Picture"
+msgstr "插入圖片"
+
+msgid "Insert Link"
+msgstr "插入超連結"
+
+msgid "Insert"
+msgstr "插入"
+
+msgid "Labels"
+msgstr "標籤"
+
+msgid "Refresh"
+msgstr "重新整理"
+
+msgid "Key"
+msgstr "鍵"
+
+msgid "Sign In"
+msgstr "登入"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Continue"
+msgstr "繼續"
+
+msgid "Finish"
+msgstr "完成"
+
+msgid "Skip"
+msgstr "略過"
+
+msgid "Storage"
+msgstr "儲存空間"
+
+msgid "Email Address"
+msgstr "電子郵件地址"
+
+msgid "Username"
+msgstr "使用者名稱"
+
+msgid "Advanced"
+msgstr "進階"
+
+msgid "Picture"
+msgstr "圖片"
+
+msgid "Style"
+msgstr "樣式"
+
+msgid "Text size"
+msgstr "文字大小"
+
+msgid "Spelling"
+msgstr "拼字"
+
+msgid "Languages"
+msgstr "語言"
+
+msgid "Remove…"
+msgstr "移除…"
+
+msgid "Links"
+msgstr "連結"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Install"
+msgstr "安裝"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Cut"
+msgstr "剪下"
+
+msgid "Select All"
+msgstr "全選"
+
+msgid "Help"
+msgstr "說明"
+
+msgid "Desktop window controls"
+msgstr "桌面視窗控制項"
+
+msgid "Check for Updates…"
+msgstr "檢查更新…"
+
+msgid "Mark the conversation as read"
+msgstr "將對話標示為已讀"
+
+msgid "Mark the conversation as unread and close it"
+msgstr "將對話標示為未讀並關閉"
+
+msgid "Mark as unread from this message on and close it"
+msgstr "從此郵件起標示為未讀並關閉"
+
+msgid "Select this row without opening it"
+msgstr "選取此列但不開啟"
+
+msgid "Select every row, or none"
+msgstr "全選或全不選"
+
+msgid "Select the read or the unread conversations"
+msgstr "選取已讀或未讀對話"
+
+msgid "Select the starred or the unstarred conversations"
+msgstr "選取加星號或未加星號的對話"
+
+msgid "Move to a folder"
+msgstr "移至資料夾"
+
+msgid "Undo the last action"
+msgstr "復原上一個動作"
+
+msgid "Reply, or reply to all, in a window"
+msgstr "在視窗中回覆或全部回覆"
+
+msgid "Forward in a window"
+msgstr "在視窗中轉寄"
+
+msgid "Compose in a window"
+msgstr "在視窗中撰寫"
+
+msgid "Check for new mail"
+msgstr "檢查新郵件"
+
+msgid "Reply to All"
+msgstr "全部回覆"
+
+msgid "Find in Message"
+msgstr "在郵件中尋找"
+
+msgid "Delete Permanently"
+msgstr "永久刪除"
+
+msgid "Star or Remove Star"
+msgstr "加上或取消星號"
+
+msgid "Mark as Read or Unread"
+msgstr "標示為已讀或未讀"
+
+msgid "Move to Folder"
+msgstr "移至資料夾"
+
+msgid "Open Message File…"
+msgstr "開啟郵件檔案…"
+
+msgid "Check for New Mail"
+msgstr "檢查新郵件"
+
+msgid "Search Messages"
+msgstr "搜尋郵件"
+
+msgid "Show or Hide the Sidebar"
+msgstr "顯示或隱藏側邊欄"
+
+msgid "Reading Pane Right"
+msgstr "閱讀窗格：右側"
+
+msgid "Reading Pane Below"
+msgstr "閱讀窗格：下方"
+
+msgid "Reading Pane Off"
+msgstr "閱讀窗格：關閉"
+
+msgid "Mail Accounts"
+msgstr "郵件帳號"
+
+msgid "New Smart Folder…"
+msgstr "新增智慧型資料夾…"
+
+msgid "About Buzón"
+msgstr "關於 Buzón"
+
+msgid "Turn Focus Mode On"
+msgstr "開啟專注模式"
+
+msgid "Turn Focus Mode Off"
+msgstr "關閉專注模式"
+
+msgid "All accounts"
+msgstr "所有帳號"
+
+msgid "Contacts"
+msgstr "聯絡人"
+
+msgid "Outbox"
+msgstr "寄件匣"
+
+msgid "Smart Folder"
+msgstr "智慧型資料夾"
+
+msgid ""
+"Single-key shortcuts are switched off, and Gmail keys with them. Turn them "
+"on in Settings → System."
+msgstr "單鍵快速鍵已關閉，Gmail 快速鍵也一併關閉。請在「設定 → 系統」中開啟。"
+
+msgid ""
+"Single-key shortcuts are switched off. Turn them on in Settings → System."
+msgstr "單鍵快速鍵已關閉。請在「設定 → 系統」中開啟。"
+
+msgid "Your tags"
+msgstr "您的標籤"
+
+msgid "Hide Status Bar"
+msgstr "隱藏狀態列"
+
+msgid "Reveal Status Bar"
+msgstr "顯示狀態列"
+
+msgid "Console"
+msgstr "主控台"
+
+msgid "New Message Instead"
+msgstr "改為新郵件"
+
+msgid "Search by sender, subject or account"
+msgstr "依寄件者、主旨或帳號搜尋"
+
+msgid "(no subject)"
+msgstr "（無主旨）"
+
+msgid "Message Source"
+msgstr "郵件原始碼"
+
+msgid "Forwarded message"
+msgstr "轉寄的郵件"
+
+msgid "Subject: {subject}"
+msgstr "主旨：{subject}"
+
+msgid "From: {from}"
+msgstr "寄件者：{from}"
+
+msgid "Date: {date}"
+msgstr "日期：{date}"
+
+msgid "Export failed: {e}"
+msgstr "匯出失敗：{e}"
+
+msgid "Export Contacts"
+msgstr "匯出聯絡人"
+
+msgid "{n} contact exported to {path}"
+msgid_plural "{n} contacts exported to {path}"
+msgstr[0] "已將 {n} 位聯絡人匯出至 {path}"
+
+msgid "Could not export contacts: {e}"
+msgstr "無法匯出聯絡人：{e}"
+
+msgid "Delete All Contacts?"
+msgstr "要刪除所有聯絡人嗎？"
+
+msgid ""
+"The {n} contact in the Buzón address book is deleted. This cannot be undone; "
+"export the book first to keep a copy."
+msgid_plural ""
+"The {n} contacts in the Buzón address book are deleted. This cannot be "
+"undone; export the book first to keep a copy."
+msgstr[0] ""
+"Buzón 通訊錄中的 {n} 位聯絡人將被刪除。此操作無法復原；如要保留副本，請先匯出"
+"通訊錄。"
+
+msgid "Delete All"
+msgstr "全部刪除"
+
+msgid "Export Settings"
+msgstr "匯出設定"
+
+msgid "Settings exported to {display}"
+msgstr "設定已匯出至 {display}"
+
+msgid "Export Log"
+msgstr "匯出記錄"
+
+msgid "Log exported to {display}"
+msgstr "記錄已匯出至 {display}"
+
+msgid "Import Settings"
+msgstr "匯入設定"
+
+msgid "Settings Imported"
+msgstr "已匯入設定"
+
+msgid ""
+"{n} mail account(s), the cloud storage accounts and all preferences were "
+"imported. Restart Buzón to apply them. Passwords and sign-ins are not part "
+"of a backup; re-enter them on first use if this is a new machine."
+msgstr ""
+"已匯入 {n} 個郵件帳號、雲端儲存空間帳號與所有偏好設定。請重新啟動 Buzón 以套"
+"用。密碼與登入資訊不包含在備份中；若這是新電腦，請在首次使用時重新輸入。"
+
+msgid "Restart Buzón"
+msgstr "重新啟動 Buzón"
+
+msgid "Import failed: {e}"
+msgstr "匯入失敗：{e}"
+
+msgid "The renderer applies the next time Buzón starts."
+msgstr "渲染器會在下次啟動 Buzón 時套用。"
+
+msgid "The language applies the next time Buzón starts."
+msgstr "語言會在下次啟動 Buzón 時套用。"
+
+msgid "Edit this message"
+msgstr "編輯此郵件"
+
+msgid "Try to send this message now"
+msgstr "立即嘗試寄送此郵件"
+
+msgid "Send all"
+msgstr "全部寄送"
+
+msgid "Delete {n} messages"
+msgstr "刪除 {n} 封郵件"
+
+msgid "Customize Toolbar…"
+msgstr "自訂工具列…"
+
+msgid "Read receipt"
+msgstr "讀取回條"
+
+msgid "Read: {subject}"
+msgstr "已讀：{subject}"
+
+msgid ""
+"This is a read receipt for the message sent to {to} on {date} with the "
+"subject \"{subject}\"."
+msgstr "這是寄給 {to}、於 {date} 寄出、主旨為「{subject}」之郵件的讀取回條。"
+
+msgid ""
+"It means the message was shown on the recipient's screen, not that it was "
+"read or understood."
+msgstr "這表示郵件已顯示在收件者的螢幕上，但不代表已被閱讀或理解。"
+
+msgid "Read by {reader}"
+msgstr "已由 {reader} 閱讀"
+
+msgid "Full Release Notes on GitHub"
+msgstr "在 GitHub 上查看完整版本說明"
+
+msgid "Delete this conversation?"
+msgstr "要刪除此對話嗎？"
+
+msgid ""
+"The message in this conversation will be deleted. You can turn this warning "
+"off in Settings."
+msgid_plural ""
+"All {n} messages in this conversation will be deleted. You can turn this "
+"warning off in Settings."
+msgstr[0] "將刪除此對話中的 {n} 封郵件。您可以在設定中關閉此警告。"
+
+msgid "Delete Conversation"
+msgstr "刪除對話"
+
+msgid "Delete this message permanently?"
+msgid_plural "Delete {n} messages permanently?"
+msgstr[0] "要永久刪除 {n} 封郵件嗎？"
+
+msgid ""
+"It is already in Trash, so it will be erased from the server. This can’t be "
+"undone."
+msgstr "這封郵件已在垃圾桶中，因此將從伺服器刪除。此操作無法復原。"
+
+msgid ""
+"They are already in Trash, so they will be erased from the server. This "
+"can’t be undone."
+msgstr "這些郵件已在垃圾桶中，因此將從伺服器刪除。此操作無法復原。"
+
+msgid ""
+"It will be erased from the server instead of going to Trash. This can’t be "
+"undone."
+msgstr "郵件將從伺服器刪除，而不會移至垃圾桶。此操作無法復原。"
+
+msgid ""
+"They will be erased from the server instead of going to Trash. This can’t be "
+"undone."
+msgstr "這些郵件將從伺服器刪除，而不會移至垃圾桶。此操作無法復原。"
+
+msgid "No {v1} folder available"
+msgstr "找不到可用的 {v1} 資料夾"
+
+msgid "No Junk folder available for this account"
+msgstr "此帳號沒有可用的垃圾郵件資料夾"
+
+msgid "No Inbox folder available for this account"
+msgstr "此帳號沒有可用的收件匣資料夾"
+
+msgid "No {v1} folder available for some messages"
+msgstr "部分郵件沒有可用的 {v1} 資料夾"
+
+msgid "Remove Account?"
+msgstr "要移除帳號嗎？"
+
+msgid "Select a conversation first."
+msgstr "請先選取一個對話。"
+
+msgid "Remove Tags"
+msgstr "移除標籤"
+
+msgid "Open a message first, then print it."
+msgstr "請先開啟郵件，再列印。"
+
+msgid "Delete “{name}”?"
+msgstr "要刪除「{name}」嗎？"
+
+msgid ""
+"The smart folder goes from the sidebar. The mail it shows stays where it is."
+msgstr "此智慧型資料夾會從側邊欄移除。它所顯示的郵件會留在原處。"
+
+msgid "Snooze until"
+msgstr "稍後提醒至"
+
+msgid "Could not add the event: {e}"
+msgstr "無法新增活動：{e}"
+
+msgid "Could not add the task: {e}"
+msgstr "無法新增工作：{e}"
+
+msgid "One message could not be copied to {account}: {error}"
+msgid_plural "{n} messages could not be copied to {account}: {error}"
+msgstr[0] "有 {n} 封郵件無法複製到 {account}：{error}"
+
+msgid "One message could not be moved to {account}: {error}"
+msgid_plural "{n} messages could not be moved to {account}: {error}"
+msgstr[0] "有 {n} 封郵件無法移至 {account}：{error}"
+
+msgid "Copying one message to {account}…"
+msgid_plural "Copying {n} messages to {account}…"
+msgstr[0] "正在將 {n} 封郵件複製到 {account}…"
+
+msgid "Moving one message to {account}…"
+msgid_plural "Moving {n} messages to {account}…"
+msgstr[0] "正在將 {n} 封郵件移至 {account}…"
+
+msgid "One message stayed put: this account can't take mail from another"
+msgstr "有一封郵件留在原處：此帳號無法接收來自其他帳號的郵件"
+
+msgid ""
+"{foreign} messages stayed put: this account can't take mail from another"
+msgstr "有 {foreign} 封郵件留在原處：此帳號無法接收來自其他帳號的郵件"
+
+msgid "Could not save the message: {e}"
+msgstr "無法儲存郵件：{e}"
+
+msgid "Open Buzón"
+msgstr "開啟 Buzón"
+
+msgid "View all {n} unread in Inboxes…"
+msgstr "在收件匣中檢視全部 {n} 封未讀郵件…"
+
+msgid "Accounts"
+msgstr "帳號"
+
+msgid "No unread mail in Inboxes"
+msgstr "收件匣中沒有未讀郵件"
+
+msgid "{n} unread in Inboxes"
+msgid_plural "{n} unread in Inboxes"
+msgstr[0] "收件匣中有 {n} 封未讀郵件"
+
+msgid "Restarting Buzón"
+msgstr "正在重新啟動 Buzón"
+
+msgid "Applying your new app icon. Buzón will close and reopen in a moment."
+msgstr "正在套用您的新應用程式圖示。Buzón 將稍後關閉並重新開啟。"
+
+msgid "Restart to finish switching icons?"
+msgstr "要重新啟動以完成圖示切換嗎？"
+
+msgid ""
+"The dock and Buzón's own windows keep the old icon until Buzón restarts."
+msgstr "Dock 與 Buzón 自己的視窗會保留舊圖示，直到 Buzón 重新啟動為止。"
+
+msgid "Restart Now"
+msgstr "立即重新啟動"
+
+msgid ""
+"Couldn't restart automatically — quit and reopen Buzón to finish switching "
+"the icon."
+msgstr "無法自動重新啟動，請結束並重新開啟 Buzón 以完成圖示切換。"
+
+msgid "Move to {name}"
+msgstr "移至 {name}"
+
+msgid "Add Tag {name}"
+msgstr "新增標籤 {name}"
+
+msgid "Remove Tag {name}"
+msgstr "移除標籤 {name}"
+
+msgid "Unsubscribe from {name}?"
+msgstr "要取消訂閱 {name} 嗎？"
+
+msgid ""
+"Buzón will ask the list to stop sending you mail. A list can take a few days "
+"to act on the request."
+msgstr ""
+"Buzón 會要求此郵寄清單停止寄信給您。郵寄清單可能需要幾天才會處理此要求。"
+
+msgid ""
+"An unsubscribe request will be sent to {addr} from {from}. A list can take a "
+"few days to act on it."
+msgstr "取消訂閱要求將從 {from} 寄送至 {addr}。郵寄清單可能需要幾天才會處理。"
+
+msgid ""
+"This list offers no direct way to unsubscribe. Its unsubscribe page will "
+"open in your browser."
+msgstr "此郵寄清單沒有直接取消訂閱的方式。其取消訂閱頁面將在瀏覽器中開啟。"
+
+msgid ""
+"This message carries no unsubscribe header, so Buzón is going by the link in "
+"it."
+msgstr "此郵件沒有取消訂閱標頭，因此 Buzón 將依照郵件中的連結處理。"
+
+msgid "Unsubscribe"
+msgstr "取消訂閱"
+
+msgid "Also delete the message from {addr}"
+msgid_plural "Also delete the {n} messages from {addr}"
+msgstr[0] "同時刪除來自 {addr} 的 {n} 封郵件"
+
+msgid "the message offers no way to unsubscribe"
+msgstr "此郵件未提供取消訂閱的方式"
+
+msgid "the list's mail address could not be read"
+msgstr "無法讀取郵寄清單的郵件地址"
+
+msgid "Unsubscribed from {name}."
+msgstr "已取消訂閱 {name}。"
+
+msgid "The list's unsubscribe page is open in your browser."
+msgstr "郵寄清單的取消訂閱頁面已在瀏覽器中開啟。"
+
+msgid "Save Message"
+msgstr "儲存郵件"
+
+msgid "Open Message File"
+msgstr "開啟郵件檔案"
+
+msgid "Email messages"
+msgstr "電子郵件"
+
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "這不是 Outlook 郵件"
+
+msgid "Could not open {file}: {e}"
+msgstr "無法開啟 {file}：{e}"
+
+msgid "No message with the ID {id} was found"
+msgstr "找不到 ID 為 {id} 的郵件"
+
+msgid "Expand sidebar"
+msgstr "展開側邊欄"
+
+msgid "Collapse sidebar"
+msgstr "收合側邊欄"
+
+msgid "Search messages (Ctrl+F)"
+msgstr "搜尋郵件（Ctrl+F）"
+
+msgid "Search, filters and sort"
+msgstr "搜尋、篩選與排序"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "列印預覽（Ctrl+Shift+P）"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "在郵件中尋找（Ctrl+F）"
+
+msgid "Downloading attachments…"
+msgstr "正在下載附件…"
+
+msgid "Signature"
+msgstr "簽名"
+
+msgid "Replied"
+msgstr "已回覆"
+
+msgid "Sender"
+msgstr "寄件者"
+
+msgid "Recipients"
+msgstr "收件者"
+
+msgid "Correspondents"
+msgstr "往來對象"
+
+msgid "Importance"
+msgstr "重要性"
+
+msgid "Due Date"
+msgstr "到期日"
+
+msgid "Newest messages"
+msgstr "最新郵件"
+
+msgid "Last year"
+msgstr "去年"
+
+msgid "All mail"
+msgstr "所有郵件"
+
+msgid "With sent mail"
+msgstr "含寄件備份"
+
+msgid "Folder of the original"
+msgstr "原始資料夾"
+
+msgid "Folder of the original, not the Inbox"
+msgstr "原始資料夾，而非收件匣"
+
+msgid "Custom Order"
+msgstr "自訂順序"
+
+msgid "Name (A to Z)"
+msgstr "名稱（A 至 Z）"
+
+msgid "Name (Z to A)"
+msgstr "名稱（Z 至 A）"
+
+msgid "Full Path"
+msgstr "完整路徑"
+
+msgid "Spam"
+msgstr "垃圾郵件"
+
+msgid "Read/Unread"
+msgstr "已讀／未讀"
+
+msgid "Move To"
+msgstr "移至"
+
+msgid "{date} at {time}"
+msgstr "{date} {time}"
+
+msgid "Blue square"
+msgstr "藍色方塊"
+
+msgid "Navy square"
+msgstr "海軍藍方塊"
+
+msgid "Yellow square"
+msgstr "黃色方塊"
+
+msgid ""
+"Buzón checks for new mail and shows notifications while its window is closed."
+msgstr "Buzón 會在視窗關閉時檢查新郵件並顯示通知。"
+
+msgid "Checking for new mail"
+msgstr "正在檢查新郵件"
+
+msgid "{n} unread message"
+msgid_plural "{n} unread messages"
+msgstr[0] "{n} 封未讀郵件"
+
+msgid "New message"
+msgstr "新郵件"
+
+msgid "Message ready to send"
+msgstr "郵件已準備好寄送"
+
+msgid "A new message is open in Buzón."
+msgstr "Buzón 中已開啟一封新郵件。"
+
+msgid "A new message with {n} file attached is open in Buzón."
+msgid_plural "A new message with {n} files attached is open in Buzón."
+msgstr[0] "Buzón 中已開啟一封新郵件，附有 {n} 個檔案。"
+
+msgid "Message ready"
+msgstr "郵件已準備好"
+
+msgid "An AI agent prepared a message. Check it, then send it."
+msgstr "AI 代理程式已準備好一封郵件。請檢查後寄送。"
+
+msgid "On {date} at {time}, {name} wrote:"
+msgstr "{date} {time}，{name} 寫道："
+
+msgid "Column {n}"
+msgstr "第 {n} 欄"
+
+msgid "The file is empty."
+msgstr "檔案是空的。"
+
+msgid "The file has no rows below its first."
+msgstr "檔案第一列以下沒有任何資料列。"
+
+msgid ""
+"The signing key is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr "簽署金鑰並非為寄件地址 {addr} 所建立，因此簽章無法證明寄件者身分。"
+
+msgid "GnuPG (gpg) is not installed, so this message cannot be read."
+msgstr "未安裝 GnuPG (gpg)，因此無法讀取此郵件。"
+
+msgid "Decrypted with your key."
+msgstr "已使用您的金鑰解密。"
+
+msgid "Encrypted to key {id}, which is not in your keyring."
+msgstr "已加密給金鑰 {id}，該金鑰不在您的金鑰圈中。"
+
+msgid "The encrypted block is damaged or not OpenPGP data."
+msgstr "加密區塊已損壞，或不是 OpenPGP 資料。"
+
+msgid "Revoked"
+msgstr "已撤銷"
+
+msgid "Expired"
+msgstr "已過期"
+
+msgid "Not trusted yet"
+msgstr "尚未信任"
+
+msgid "Marked as not trusted"
+msgstr "已標示為不信任"
+
+msgid "Marginally trusted"
+msgstr "部分信任"
+
+msgid "Trusted"
+msgstr "已信任"
+
+msgid "Your own key"
+msgstr "您自己的金鑰"
+
+msgid "No key was found in that file."
+msgstr "該檔案中找不到金鑰。"
+
+msgid "Nothing to export."
+msgstr "沒有可匯出的內容。"
+
+msgid "gpg did not create the key."
+msgstr "gpg 未能建立金鑰。"
+
+msgid "No key was found for that address."
+msgstr "找不到此地址的金鑰。"
+
+msgid "gpg could not sign the key."
+msgstr "gpg 無法簽署金鑰。"
+
+msgid "gpg could not delete the key."
+msgstr "gpg 無法刪除金鑰。"
+
+msgid "gpg did not sign the message."
+msgstr "gpg 未能簽署郵件。"
+
+msgid "gpg did not encrypt the message."
+msgstr "gpg 未能加密郵件。"
+
+msgid "Signing key {id} is trusted in your keyring."
+msgstr "簽署金鑰 {id} 在您的金鑰圈中已受信任。"
+
+msgid "Signing key {id} is only marginally trusted in your keyring."
+msgstr "簽署金鑰 {id} 在您的金鑰圈中僅部分受信任。"
+
+msgid "Signing key {id} is marked as not trusted in your keyring."
+msgstr "簽署金鑰 {id} 在您的金鑰圈中已標示為不信任。"
+
+msgid ""
+"Signing key {id} is in your keyring but not marked as trusted; check its "
+"fingerprint with the sender."
+msgstr "簽署金鑰 {id} 在您的金鑰圈中，但未標示為受信任；請與寄件者核對其指紋。"
+
+msgid "Signed with key {id}."
+msgstr "已使用金鑰 {id} 簽署。"
+
+msgid "Import the sender's public key to verify it."
+msgstr "請匯入寄件者的公開金鑰以進行驗證。"
+
+msgid "Labeled"
+msgstr "已標示"
+
+msgid "Confidential"
+msgstr "機密"
+
+msgid "The sender marked this message “{label}”."
+msgstr "寄件者已將此郵件標示為「{label}」。"
+
+msgid ""
+"The sender's organization labeled this message without naming the label in "
+"it. For a Microsoft 365 account, turning on “Show sensitivity label names” "
+"in its settings shows the name. Buzón shows the label but does not apply its "
+"rules."
+msgstr ""
+"寄件者的組織已標示此郵件，但未在郵件中說明標籤名稱。若為 Microsoft 365 帳號，"
+"請在其設定中開啟「顯示敏感度標籤名稱」即可看到名稱。Buzón 會顯示此標籤，但不"
+"套用其規則。"
+
+msgid ""
+"The sender's organization labeled this message “{label}”. Buzón shows the "
+"label but does not apply its rules."
+msgstr ""
+"寄件者的組織已將此郵件標示為「{label}」。Buzón 會顯示此標籤，但不套用其規則。"
+
+msgid "Nothing here proves this came from {from} — or that it didn't."
+msgstr "無法證明此郵件來自 {from}，也無法證明它不是。"
+
+msgid "These checks aren't known to come from your mail provider"
+msgstr "這些檢查無法確認來自您的郵件服務商"
+
+msgid ""
+"{from} checks out, but the addressing doesn't match the name on the message."
+msgstr "{from} 通過檢查，但地址與郵件上顯示的名稱不相符。"
+
+msgid "Your mail provider confirmed this really came from {from}."
+msgstr "您的郵件服務商已確認此郵件確實來自 {from}。"
+
+msgid ""
+"This message failed the checks that prove it came from {from}. Treat it as a "
+"forgery."
+msgstr "此郵件未通過可證明來自 {from} 的檢查。請將其視為偽造郵件。"
+
+msgid "This message carries a valid signature from {from}."
+msgstr "此郵件帶有來自 {from} 的有效簽章。"
+
+msgid ""
+"This message couldn't be confirmed as coming from {from}, and the checks "
+"that ran on it failed."
+msgstr "無法確認此郵件來自 {from}，且對它進行的檢查未通過。"
+
+msgid "Your mail provider didn't report any sender checks for this message."
+msgstr "您的郵件服務商未回報此郵件的任何寄件者檢查結果。"
+
+msgid "{name}: passed"
+msgstr "{name}：通過"
+
+msgid "{name}: FAILED"
+msgstr "{name}：未通過"
+
+msgid "{name}: inconclusive"
+msgstr "{name}：無法判定"
+
+msgid "DMARC (is the From: address genuine)"
+msgstr "DMARC（From: 地址是否可信）"
+
+msgid "DKIM (signature)"
+msgstr "DKIM（簽章）"
+
+msgid "SPF (sending server)"
+msgstr "SPF（寄送伺服器）"
+
+msgid "Signed by: {d}"
+msgstr "簽署網域：{d}"
+
+msgid "Checked by: {who}"
+msgstr "檢查者：{who}"
+
+msgid "Replies would go to {reply}, not {from}"
+msgstr "回覆將寄至 {reply}，而非 {from}"
+
+msgid "Bounces would go to {rp}"
+msgstr "退信將寄至 {rp}"
+
+msgid "The sender's name says \"{claimed}\" but the address is {from}"
+msgstr "寄件者名稱為「{claimed}」，但地址為 {from}"
+
+msgid "{used} of {limit} used"
+msgstr "已使用 {used}／{limit}"
+
+msgid "{free} free ({pct}%)"
+msgstr "可用 {free}（{pct}%）"
+
+msgid "A folder needs a name."
+msgstr "資料夾需要名稱。"
+
+msgid "A folder name can't contain “{c}” on this account."
+msgstr "此帳號的資料夾名稱不能包含「{c}」。"
+
+msgid "Encrypted message"
+msgstr "加密郵件"
+
+msgid "Today, {time}"
+msgstr "今天 {time}"
+
+msgid "just now"
+msgstr "剛剛"
+
+msgid "{n} minutes ago"
+msgstr "{n} 分鐘前"
+
+msgid "an hour ago"
+msgstr "一小時前"
+
+msgid "{n} hours ago"
+msgstr "{n} 小時前"
+
+msgid "yesterday"
+msgstr "昨天"
+
+msgid "{n} days ago"
+msgstr "{n} 天前"
+
+msgid "Waiting since {ago}"
+msgstr "等待中，自 {ago} 起"
+
+msgid "Scheduled for {when}"
+msgstr "已排定於 {when} 寄送"
+
+msgid "No read receipt yet"
+msgstr "尚無讀取回條"
+
+msgid "{who}, {when}"
+msgstr "{who}，{when}"
+
+msgid "Read by {count} of {total}"
+msgstr "已由 {count}／{total} 位讀取"
+
+msgid "Verified sender"
+msgstr "已驗證的寄件者"
+
+msgid "Sender not verified"
+msgstr "寄件者未驗證"
+
+msgid "Check this sender"
+msgstr "檢查此寄件者"
+
+msgid "Possible forgery"
+msgstr "可能是偽造郵件"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "以 OpenPGP 加密；無法解密"
+
+msgid "Encrypted with OpenPGP"
+msgstr "以 OpenPGP 加密"
+
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender's address "
+"{addr}"
+msgstr "已加密，並由 {signer} 簽署，但該金鑰不屬於寄件者地址 {addr}"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "已加密，並由 {signer} 簽署"
+
+msgid ""
+"Encrypted; the signature does not match, the message may have been altered"
+msgstr "已加密；簽章不符，郵件可能已遭竄改"
+
+msgid "Encrypted; signed with a key you don't have ({id})"
+msgstr "已加密；使用您沒有的金鑰簽署（{id}）"
+
+msgid "Encrypted, and signed by {signer} with an expired key"
+msgstr "已加密，並由 {signer} 以已過期的金鑰簽署"
+
+msgid "Encrypted, and signed by {signer} with a revoked key"
+msgstr "已加密，並由 {signer} 以已撤銷的金鑰簽署"
+
+msgid "Encrypted, and signed by {signer}; the signature has expired"
+msgstr "已加密，並由 {signer} 簽署；簽章已過期"
+
+msgid "OpenPGP-signed; the signature could not be checked"
+msgstr "已以 OpenPGP 簽署；無法檢查簽章"
+
+msgid "Signed by {signer}, whose key is not for the sender's address {addr}"
+msgstr "由 {signer} 簽署，但該金鑰不屬於寄件者地址 {addr}"
+
+msgid "Signed by {signer}"
+msgstr "由 {signer} 簽署"
+
+msgid "The OpenPGP signature does not match; the message may have been altered"
+msgstr "OpenPGP 簽章不符；郵件可能已遭竄改"
+
+msgid "Signed with a key you don't have ({id})"
+msgstr "使用您沒有的金鑰簽署（{id}）"
+
+msgid "Signed by {signer} with an expired key"
+msgstr "由 {signer} 以已過期的金鑰簽署"
+
+msgid "Signed by {signer} with a revoked key"
+msgstr "由 {signer} 以已撤銷的金鑰簽署"
+
+msgid "Signed by {signer}; the signature has expired"
+msgstr "由 {signer} 簽署；簽章已過期"
+
+msgid "Not decrypted"
+msgstr "未解密"
+
+msgid "Encrypted"
+msgstr "已加密"
+
+msgid "Signature not checked"
+msgstr "未檢查簽章"
+
+msgid "Signed by another address"
+msgstr "由其他地址簽署"
+
+msgid "Encrypted and signed"
+msgstr "已加密並簽署"
+
+msgid "Signed, key not trusted"
+msgstr "已簽署，金鑰未受信任"
+
+msgid "Bad signature"
+msgstr "簽章無效"
+
+msgid "Signed, unknown key"
+msgstr "已簽署，金鑰未知"
+
+msgid "Signed, key expired"
+msgstr "已簽署，金鑰已過期"
+
+msgid "Signed, key revoked"
+msgstr "已簽署，金鑰已撤銷"
+
+msgid "Signature expired"
+msgstr "簽章已過期"
+
+msgid "This message hasn't been checked."
+msgstr "此郵件尚未檢查。"
+
+msgid "Harper is not available for this computer."
+msgstr "此電腦無法使用 Harper。"
+
+msgid "Harper is not downloaded. Download it in Settings → Composing."
+msgstr "尚未下載 Harper。請在「設定 → 撰寫」中下載。"
+
+msgid "Harper could not be started: {e}"
+msgstr "無法啟動 Harper：{e}"
+
+msgid "Harper's answer could not be read."
+msgstr "無法讀取 Harper 的回應。"
+
+msgid "There is no folder to install to."
+msgstr "沒有可安裝的資料夾。"
+
+msgid "There is not enough free space: {size} is needed."
+msgstr "可用空間不足：需要 {size}。"
+
+msgid "The download could not start: {e}"
+msgstr "無法開始下載：{e}"
+
+msgid "The download was cancelled."
+msgstr "已取消下載。"
+
+msgid "The download stopped: {e}"
+msgstr "下載已停止：{e}"
+
+msgid "The downloaded file is not the one expected, so it was not installed."
+msgstr "下載的檔案不是預期的檔案，因此未安裝。"
+
+msgid "The download could not be unpacked: {e}"
+msgstr "無法解壓縮下載的檔案：{e}"
+
+msgid "The files could not be written: {e}"
+msgstr "無法寫入檔案：{e}"
+
+msgid "{n} MB"
+msgstr "{n} MB"
+
+msgid "The server's answer could not be read."
+msgstr "無法讀取伺服器的回應。"
+
+msgid "Nothing answers at that address. Check that the server is running."
+msgstr "該地址沒有回應。請確認伺服器正在執行。"
+
+msgid "The server's name could not be found."
+msgstr "找不到伺服器名稱。"
+
+msgid "The server's address is not valid."
+msgstr "伺服器地址無效。"
+
+msgid "The server could not be reached: {e}"
+msgstr "無法連上伺服器：{e}"
+
+msgid "The server did not accept the username and key."
+msgstr "伺服器不接受此使用者名稱與金鑰。"
+
+msgid "Also in the right-click menu of its Folders heading."
+msgstr "也可在「資料夾」標題的右鍵選單中找到。"
+
+msgid "Special Folders"
+msgstr "特殊資料夾"
+
+msgid ""
+"Follows the server's own markings unless you pick a folder. Nothing already "
+"on the server moves."
+msgstr ""
+"除非您選擇資料夾，否則會依伺服器自身的標記。伺服器上既有的郵件不會移動。"
+
+msgid "Save a copy of sent mail in"
+msgstr "將寄件備份保存於"
+
+msgid "Save a copy of replies in"
+msgstr "將回覆副本保存於"
+
+msgid "For Gmail and others that file sent mail themselves."
+msgstr "適用於 Gmail 等會自行歸檔寄件郵件的服務。"
+
+msgid "Hidden Folders"
+msgstr "隱藏的資料夾"
+
+msgid ""
+"Hidden folders are not synced. Hide one from its right-click menu in the "
+"sidebar."
+msgstr "隱藏的資料夾不會同步。請在側邊欄中以右鍵選單隱藏資料夾。"
+
+msgid "No hidden folders."
+msgstr "沒有隱藏的資料夾。"
+
+msgid "Keys are managed under OpenPGP in the sidebar."
+msgstr "金鑰在側邊欄的 OpenPGP 下管理。"
+
+msgid "Automatic uses the key whose address matches."
+msgstr "「自動」會使用地址相符的金鑰。"
+
+msgid "Sign messages by default"
+msgstr "預設簽署郵件"
+
+msgid "Hide the subject of encrypted mail"
+msgstr "隱藏加密郵件的主旨"
+
+msgid "Only the recipients see the subject. Others see \"...\"."
+msgstr "只有收件者能看到主旨，其他人只會看到「...」。"
+
+msgid "Your password is kept in the system keyring, never in plain text."
+msgstr "您的密碼保存在系統金鑰圈中，絕不以明文儲存。"
+
+msgid "Search senders"
+msgstr "搜尋寄件者"
+
+msgid "Allowed Senders"
+msgstr "允許的寄件者"
+
+msgid "Messages from these senders load remote content automatically."
+msgstr "來自這些寄件者的郵件會自動載入遠端內容。"
+
+msgid "Allow this sender"
+msgstr "允許此寄件者"
+
+msgid "Blocked Senders"
+msgstr "已封鎖的寄件者"
+
+msgid ""
+"Their mail is moved to Trash on arrival. Enter an address, or a domain like "
+"\"example.com\" to apply to all senders from that domain."
+msgstr ""
+"這些寄件者的郵件一抵達就會被移至垃圾桶。請輸入地址，或輸入如 \"example.com\" "
+"的網域，以套用到該網域的所有寄件者。"
+
+msgid "Address or domain"
+msgstr "地址或網域"
+
+msgid "Block this sender"
+msgstr "封鎖此寄件者"
+
+msgid ""
+"Tags are stored on the server as IMAP keywords, so Thunderbird and other "
+"clients show them too.\n"
+"\n"
+"Drag to reorder. The first nine are mapped to the 1–9 keys."
+msgstr ""
+"標籤會以 IMAP 關鍵字的形式保存在伺服器上，因此 Thunderbird 與其他用戶端也會顯"
+"示它們。\n"
+"\n"
+"拖曳即可重新排序。前九個會對應到 1–9 按鍵。"
+
+msgid "Add Tag…"
+msgstr "新增標籤…"
+
+msgid "Look through every mailbox for tags other clients have set"
+msgstr "在所有信箱中尋找其他用戶端設定的標籤"
+
+msgid "Messages have their own setting under Reading."
+msgstr "郵件有各自的設定，位於「閱讀」中。"
+
+msgid "Adjusts the interface and message text size."
+msgstr "調整介面與郵件文字的大小。"
+
+msgid "Use your desktop environment's icon set"
+msgstr "使用您桌面環境的圖示組"
+
+msgid "This window opens to"
+msgstr "此視窗開啟時顯示"
+
+msgid "Toolbar"
+msgstr "工具列"
+
+msgid ""
+"Drag buttons between the groups. The right group folds into ⋯ when the pane "
+"is narrow."
+msgstr "將按鈕拖曳於各群組之間。窗格較窄時，右側群組會收合至 ⋯。"
+
+msgid "Always fold the right group into ⋯"
+msgstr "一律將右側群組收合至 ⋯"
+
+msgid "Compose in the main window"
+msgstr "在主視窗中撰寫"
+
+msgid "Off opens new messages in their own window."
+msgstr "關閉時，新郵件會在各自的視窗中開啟。"
+
+msgid "Reply and forward in the main window"
+msgstr "在主視窗中回覆與轉寄"
+
+msgid "Show From, To and Subject in the reply panel"
+msgstr "在回覆面板中顯示寄件者、收件者與主旨"
+
+msgid "Off folds them behind a button."
+msgstr "關閉時，這些欄位會收在按鈕後面。"
+
+msgid "Send new messages from"
+msgstr "寄出新郵件所用的地址"
+
+msgid "Replies answer from the address they were sent to."
+msgstr "回覆會以郵件寄達的地址寄出。"
+
+msgid "Paste as plain text"
+msgstr "貼上為純文字"
+
+msgid "Right-clicking the editor offers both either way."
+msgstr "無論此選項如何，在編輯器上按右鍵都會提供兩種選項。"
+
+msgid "Return starts a new paragraph"
+msgstr "Return 開始新段落"
+
+msgid "Shift+Return does the other."
+msgstr "Shift+Return 則執行另一個動作。"
+
+msgid "Formatting toolbar"
+msgstr "格式工具列"
+
+msgid "For new messages. The toolbar's chevron toggles it."
+msgstr "適用於新郵件。工具列的箭頭可切換其顯示。"
+
+msgid "Always collapsed"
+msgstr "一律收合"
+
+msgid "Always expanded"
+msgstr "一律展開"
+
+msgid "Start new messages in"
+msgstr "撰寫新郵件時使用"
+
+msgid "For rich text. Default leaves it to the recipient's own font."
+msgstr "適用於富文字。「預設」會由收件者自己的字型決定。"
+
+msgid "For rich text, in points."
+msgstr "適用於富文字，單位為點（pt）。"
+
+msgid "Default zoom"
+msgstr "預設縮放"
+
+msgid "Reply in the original's format"
+msgstr "以原始郵件的格式回覆"
+
+msgid "Plain-text mail is answered in plain text."
+msgstr "純文字郵件會以純文字回覆。"
+
+msgid "Ask before switching to plain text"
+msgstr "切換為純文字前詢問"
+
+msgid "Only when formatting, images or links would be removed."
+msgstr "只有在格式、圖片或連結會被移除時才詢問。"
+
+msgid "Signature in replies"
+msgstr "回覆中的簽名"
+
+msgid "Separator line above the signature"
+msgstr "簽名上方的分隔線"
+
+msgid "The standard “-- ” line, which other mail apps recognize."
+msgstr "標準的「-- 」分隔行，其他郵件應用程式也能辨識。"
+
+msgid "Fold quoted text"
+msgstr "收合引用文字"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr "回覆與轉寄時，原始郵件會收在 ••• 之後。"
+
+msgid "Undo Send"
+msgstr "復原寄送"
+
+msgid "How long Undo is offered after sending."
+msgstr "寄出後可以復原的時間長度。"
+
+msgid "Request read receipts"
+msgstr "要求讀取回條"
+
+msgid "Returned receipts"
+msgstr "回傳的回條"
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr "寄件備份會顯示誰讀過郵件；回條會在此顯示。"
+
+msgid "Keep in Inbox"
+msgstr "保留在收件匣"
+
+msgid "Reply Header"
+msgstr "回覆標頭"
+
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr "{name}、{address}、{date} 與 {time} 會從原始郵件自動填入。"
+
+msgid "Line above the quoted message"
+msgstr "引用郵件上方的分隔行"
+
+msgid "Restore Default"
+msgstr "還原預設值"
+
+msgid "Attachment Reminder"
+msgstr "附件提醒"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr "當郵件提到以下某個字詞但未附加任何檔案時，寄送前會先詢問。"
+
+msgid "Words, separated by commas"
+msgstr "字詞，以逗號分隔"
+
+msgid "Check spelling as you type"
+msgstr "輸入時檢查拼字"
+
+msgid "Right-click a word for corrections."
+msgstr "在字詞上按右鍵即可取得更正建議。"
+
+msgid "Added words"
+msgstr "已新增的字詞"
+
+msgid "Changes apply after a restart."
+msgstr "變更會在重新啟動後生效。"
+
+msgid "Mark as read"
+msgstr "標示為已讀"
+
+msgid "Conversations mark each message as it comes into view."
+msgstr "對話中，每封郵件進入可見範圍時即會標示。"
+
+msgid "Message appearance"
+msgstr "郵件外觀"
+
+msgid "Light / Dark Mode switch"
+msgstr "淺色／深色模式切換"
+
+msgid "Displays in the message header for each message."
+msgstr "顯示於每封郵件的郵件標頭中。"
+
+msgid "Show account in message header"
+msgstr "在郵件標頭中顯示帳號"
+
+msgid "The account a message is in, above its subject."
+msgstr "郵件所屬的帳號，顯示在主旨上方。"
+
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 可還原為預設值。"
+
+msgid "Use my own font"
+msgstr "使用我自己的字型"
+
+msgid "The font below replaces the sender's."
+msgstr "下方的字型會取代寄件者的字型。"
+
+msgid "Message font"
+msgstr "郵件字型"
+
+msgid "The interface font unless another is chosen."
+msgstr "除非另外選擇，否則使用介面字型。"
+
+msgid "Use my own colors"
+msgstr "使用我自己的顏色"
+
+msgid "Ignores the sender's colors. Pictures stay; links use the accent color."
+msgstr "忽略寄件者的顏色。圖片保留；連結使用強調色。"
+
+msgid "Plain-text messages in monospace"
+msgstr "純文字郵件使用等寬字型"
+
+msgid "Formatted messages are not affected."
+msgstr "已格式化的郵件不受影響。"
+
+msgid "Monospace font"
+msgstr "等寬字型"
+
+msgid "The system's monospace font unless another is chosen."
+msgstr "除非另外選擇，否則使用系統的等寬字型。"
+
+msgid "Single messages as cards"
+msgstr "將單封郵件顯示為卡片"
+
+msgid "Off fills the pane edge to edge."
+msgstr "關閉時，窗格會填滿邊緣到邊緣。"
+
+msgid "Always show recipients"
+msgstr "一律顯示收件者"
+
+msgid "Name the OpenPGP result"
+msgstr "標示 OpenPGP 結果"
+
+msgid "Off shows the icons alone."
+msgstr "關閉時只顯示圖示。"
+
+msgid "Find bar position"
+msgstr "尋找列位置"
+
+msgid "A message's text alone, without the sender's layout, colors and fonts."
+msgstr "只顯示郵件的文字，不含寄件者的版面、顏色與字型。"
+
+msgid "Show Reader View switch in message header"
+msgstr "在郵件標頭中顯示閱讀器檢視開關"
+
+msgid "When a message is opened"
+msgstr "開啟郵件時"
+
+msgid "The header's switch still changes the open message."
+msgstr "標頭中的開關仍會變更目前開啟的郵件。"
+
+msgid "Printing"
+msgstr "列印"
+
+msgid "Page numbers"
+msgstr "頁碼"
+
+msgid "Date printed"
+msgstr "列印日期"
+
+msgid "Wider left margin"
+msgstr "較寬的左邊界"
+
+msgid "25 mm, so punched holes miss the text."
+msgstr "25 mm，使打孔位置不會壓到文字。"
+
+msgid "Applies after a restart."
+msgstr "重新啟動後生效。"
+
+msgid "Renderer"
+msgstr "渲染器"
+
+msgid "Try OpenGL or Software on older graphics. Applies after a restart."
+msgstr "在較舊的顯示卡上可嘗試 OpenGL 或軟體。重新啟動後生效。"
+
+msgid "Keep running in the background"
+msgstr "在背景中持續執行"
+
+msgid "Closing the window hides it. Quit from Background Apps."
+msgstr "關閉視窗會將其隱藏。請從「背景應用程式」結束。"
+
+msgid "Start at login"
+msgstr "登入時啟動"
+
+msgid "Starts hidden."
+msgstr "啟動時保持隱藏。"
+
+msgid "Start fullscreen"
+msgstr "啟動時全螢幕"
+
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 可開啟或關閉全螢幕。"
+
+msgid "Show a tray icon"
+msgstr "顯示通知區圖示"
+
+msgid "To use on GNOME, install an AppIndicator extension."
+msgstr "在 GNOME 上使用時，請安裝 AppIndicator 擴充功能。"
+
+msgid "Tray icon"
+msgstr "通知區圖示"
+
+msgid "Unread mail in the tray menu"
+msgstr "通知區選單中顯示未讀郵件"
+
+msgid "Unread count on the app icon"
+msgstr "應用程式圖示上顯示未讀數量"
+
+msgid "To use on GNOME, install a dock extension such as Dash to Dock."
+msgstr "在 GNOME 上使用時，請安裝停靠列擴充功能，例如 Dash to Dock。"
+
+msgid "Single-key shortcuts"
+msgstr "單鍵快速鍵"
+
+msgid "Press Ctrl+? to list all shortcuts."
+msgstr "按 Ctrl+? 可列出所有快速鍵。"
+
+msgid "Gmail keys"
+msgstr "Gmail 快速鍵"
+
+msgid "Swaps the single-key shortcuts for Gmail equivalents."
+msgstr "將單鍵快速鍵換成 Gmail 的對應按鍵。"
+
+msgid "Status bar"
+msgstr "狀態列"
+
+msgid "Console mode"
+msgstr "主控台模式"
+
+msgid "Shows a console in the status bar."
+msgstr "在狀態列中顯示主控台。"
+
+msgid "For bug reports. Addresses are cut to their domain for privacy."
+msgstr "供錯誤回報使用。為保護隱私，地址只會保留網域。"
+
+msgid "Downloaded mail"
+msgstr "已下載的郵件"
+
+msgid "Keep downloaded mail"
+msgstr "保留已下載的郵件"
+
+msgid "Mail inside an account's offline period is kept."
+msgstr "帳號離線期間的郵件會被保留。"
+
+msgid "GNOME Files Integration"
+msgstr "GNOME 檔案整合"
+
+msgid ""
+"Adds “Send with Buzón” to the right-click menu in Files. Needs the nautilus-"
+"python package and a restart of Files."
+msgstr ""
+"在「檔案」的右鍵選單中加入「以 Buzón 寄送」。需要 nautilus-python 套件，並重"
+"新啟動「檔案」。"
+
+msgid "Right-click menu entry"
+msgstr "右鍵選單項目"
+
+msgid "Install nautilus-python first"
+msgstr "請先安裝 nautilus-python"
+
+msgid "Restart Files"
+msgstr "重新啟動「檔案」"
+
+msgid "Closes every Files window, like “nautilus -q”."
+msgstr "關閉所有「檔案」視窗，等同於 \"nautilus -q\"。"
+
+msgid "Restart"
+msgstr "重新啟動"
+
+msgid "Default Send with Buzón behavior"
+msgstr "預設的「以 Buzón 寄送」行為"
+
+msgid "Default large attachments behavior"
+msgstr "預設的大型附件行為"
+
+msgid "Without a cloud storage account, files are attached."
+msgstr "沒有雲端儲存帳號時，檔案會以附件方式寄出。"
+
+msgid "Size limit"
+msgstr "大小上限"
+
+msgid "In MB, for all the files together."
+msgstr "以 MB 為單位，適用於所有檔案的總和。"
+
+msgid "Open links in"
+msgstr "連結開啟方式"
+
+msgid "Send as Attachment Instead"
+msgstr "改為以附件寄送"
+
+msgid "Original Size"
+msgstr "原始大小"
+
+msgid "Will be recompressed to the size shown when this is sent"
+msgstr "寄出時會重新壓縮至所示大小"
+
+msgid "Recompress to This Size on Send"
+msgstr "寄送時重新壓縮至此大小"
+
+msgid "Paste with Formatting"
+msgstr "保留格式貼上"
+
+msgid "Paste as Plain Text"
+msgstr "貼上為純文字"
+
+msgid "Insert Emoji"
+msgstr "插入表情符號"
+
+msgid "Email Client"
+msgstr "電子郵件用戶端"
+
+msgid ""
+"The email client of the Nodalia suite. Open source and private by default."
+msgstr "Nodalia 套件的電子郵件用戶端。開源，預設即保護隱私。"
+
+msgid "Email;Mail;IMAP;"
+msgstr "電子郵件;郵件;IMAP;"
+
+msgid ""
+"Buzón is a desktop email client for GNOME on Wayland, written in Rust with "
+"libadwaita. Your mail and credentials stay on your machine, remote content "
+"is blocked until you allow it, and there is no telemetry. It works with "
+"IMAP, POP3, JMAP and Microsoft 365, and with any server from iCloud to "
+"Proton Bridge to a Stalwart of your own."
+msgstr ""
+"Buzón 是適用於 Wayland 上 GNOME 的桌面電子郵件用戶端，以 Rust 與 libadwaita "
+"撰寫。您的郵件與認證資訊留在您的電腦上，遠端內容在您允許前會被封鎖，且沒有任"
+"何遙測。它支援 IMAP、POP3、JMAP 與 Microsoft 365，也可使用從 iCloud、Proton "
+"Bridge 到您自行架設的 Stalwart 等任何伺服器。"
+
+msgid "Accounts and mail:"
+msgstr "帳號與郵件："
+
+msgid ""
+"Multiple accounts with a unified Inboxes view; Google, Microsoft and custom "
+"OAuth sign-in, or an account imported from GNOME Online Accounts"
+msgstr ""
+"多個帳號，並提供統一收件匣檢視；支援 Google、Microsoft 與自訂 OAuth 登入，或"
+"從 GNOME 線上帳號匯入的帳號"
+
+msgid ""
+"Whole-mailbox sync and search, conversation threading, and changes made on "
+"other devices synced back"
+msgstr "整個信箱的同步與搜尋、對話串接，以及在其他裝置上所做的變更會同步回來"
+
+msgid ""
+"Folder management, filters, tags, unified and filtered folders, and Trash "
+"and Junk emptied by hand or on a schedule"
+msgstr ""
+"資料夾管理、篩選器、標籤、統一與篩選後的資料夾，以及可手動或排程清空的垃圾桶"
+"與垃圾郵件"
+
+msgid "An attachment gallery, an Outbox for sends that fail, and Send Later"
+msgstr "附件圖庫、寄送失敗時使用的寄件匣，以及稍後寄出"
+
+msgid "Writing:"
+msgstr "撰寫："
+
+msgid ""
+"Rich text, Markdown, HTML or plain text, with HTML signatures, inline "
+"images, spell check and undo"
+msgstr ""
+"富文字、Markdown、HTML 或純文字，並支援 HTML 簽名、內嵌圖片、拼字檢查與復原"
+
+msgid ""
+"Drafts, quote folding, split replies, and forwarding that keeps the "
+"attachments"
+msgstr "草稿、引用折疊、分割回覆，以及保留附件的轉寄"
+
+msgid ""
+"Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a "
+"Send with Buzón entry in GNOME Files"
+msgstr ""
+"大型檔案可上傳至您自己的 Nextcloud、OneDrive、Dropbox 或 Seafile；GNOME 檔案"
+"中有「以 Buzón 寄送」項目"
+
+msgid "Reading:"
+msgstr "閱讀："
+
+msgid ""
+"Reader View, your own font and colors, and per-message light or dark "
+"rendering"
+msgstr "閱讀器檢視、您自己的字型與顏色，以及逐封郵件的淺色或深色顯示"
+
+msgid ""
+"OpenPGP signing, encryption and reading; DKIM, SPF and DMARC checked on "
+"arrival"
+msgstr "OpenPGP 簽署、加密與閱讀；抵達時檢查 DKIM、SPF 與 DMARC"
+
+msgid ""
+"Meeting invitations answered in place, and one-click unsubscribe from list "
+"mail"
+msgstr "可直接回覆會議邀請，並可一鍵取消訂閱郵寄清單郵件"
+
+msgid "The app:"
+msgstr "應用程式："
+
+msgid ""
+"Adaptive three-pane layout, five appearance themes, Focus Mode, a "
+"customizable toolbar and swipe actions"
+msgstr "自適應三欄版面、五種外觀主題、專注模式、可自訂的工具列與滑動動作"
+
+msgid ""
+"Gmail-style single-key shortcuts, notifications with actions, an optional "
+"tray icon and background running"
+msgstr "Gmail 風格的單鍵快速鍵、可操作的通知、選用的通知區圖示與背景執行"
+
+msgid ""
+"GNOME Contacts integration, your choice of language and clock, and passwords "
+"kept in the system keyring"
+msgstr "整合 GNOME 聯絡人，可自選語言與時鐘，密碼保存在系統金鑰圈中"
+
+msgid "The unified inbox in light mode"
+msgstr "淺色模式下的統一收件匣"
+
+msgid "Hyprlab"
+msgstr "Hyprlab"
+
+msgid ""
+"Use your desktop's buttons instead of Buzón's round ones. Applies after a "
+"restart."
+msgstr "使用桌面的按鈕，而非 Buzón 的圓形按鈕。重新啟動後生效。"
+
+msgid "The check for updates stopped."
+msgstr "檢查更新已停止。"
+
+msgid "Buzón {version} is the latest version"
+msgstr "Buzón {version} 已是最新版本"
+
+msgid "Buzón {version} is available"
+msgstr "Buzón {version} 可供下載"
+
+msgid "Install and Restart"
+msgstr "安裝並重新啟動"
+
+msgid "Open Download Page"
+msgstr "開啟下載頁面"
+
+msgid "Downloading Buzón {version}…"
+msgstr "正在下載 Buzón {version}…"
+
+msgid "The update stopped."
+msgstr "更新已停止。"
+
+msgid ""
+"Update Buzón the way you installed it: with your software center, your "
+"package manager or the new release's package."
+msgstr "請以您安裝的方式更新 Buzón：使用軟體中心、套件管理員或新版本的套件。"
+
+msgid "{label}: mail error"
+msgstr "{label}：郵件錯誤"
+
+msgid "The portal answered with response code {code}."
+msgstr "入口回應了回應代碼 {code}。"
+
+msgid ""
+"Your accounts, settings and cached mail were carried over from {old}. There "
+"is nothing to set up again, and nothing in {old} was changed or removed. "
+"Once everything is here, you can remove {old}."
+msgstr ""
+"你的帳號、設定與快取郵件已從 {old} 移轉過來。無需重新設定，{old} 中的任何內容"
+"也未被變更或移除。確認一切都已移轉後，您可以移除 {old}。"
+
+msgid ""
+"{old} is still the app your desktop opens email links with. To hand that to "
+"Buzón, choose it under Default Apps in Settings."
+msgstr ""
+"{old} 仍是您桌面用來開啟電子郵件連結的應用程式。若要改由 Buzón 處理，請在「設"
+"定」的「預設應用程式」中選擇它。"
+
+msgid "To remove {old}, run:"
+msgstr "若要移除 {old}，請執行："
+
+msgid "Service"
+msgstr "服務"
+
+msgid "Nickname (optional)"
+msgstr "暱稱（選填）"
+
+msgid "Server URL"
+msgstr "伺服器 URL"
+
+msgid "Two-step verification code (if used)"
+msgstr "兩步驟驗證碼（若有使用）"
+
+msgid ""
+"Your Seafile password, and the current code if two-step verification is on. "
+"They are swapped once for an API token, which is kept instead. A token can "
+"also be pasted as the password."
+msgstr ""
+"您的 Seafile 密碼，若已開啟兩步驟驗證，則需加上目前的驗證碼。兩者會換成 API "
+"權杖一次，之後保留該權杖。也可以將權杖貼上作為密碼。"
+
+msgid "Dropbox app key"
+msgstr "Dropbox 應用程式金鑰"
+
+msgid "Upload folder"
+msgstr "上傳資料夾"
+
+msgid "Server is behind Cloudflare"
+msgstr "伺服器位於 Cloudflare 之後"
+
+msgid ""
+"For a self-hosted server behind Cloudflare: files over 100 MB go up in 90 MB "
+"pieces."
+msgstr ""
+"適用於位於 Cloudflare 之後的自架伺服器：超過 100 MB 的檔案會以 90 MB 為單位分"
+"段上傳。"
+
+msgid "Links expire after"
+msgstr "連結到期時間"
+
+msgid "Days. 0 keeps links forever."
+msgstr "天。設為 0 則永久保留連結。"
+
+msgid "Protect links with a password"
+msgstr "以密碼保護連結"
+
+msgid "Each file gets its own password, shown to you to pass on."
+msgstr "每個檔案各有一組密碼，會顯示給您以便轉交。"
+
+msgid "Link defaults"
+msgstr "連結預設值"
+
+msgid "Used unless you change them in the upload dialog for one email."
+msgstr "除非您在單封郵件的上傳對話框中變更，否則會使用此設定。"
+
+msgid "Check Connection"
+msgstr "檢查連線"
+
+msgid "{email} (Files is off)"
+msgstr "{email}（檔案已關閉）"
+
+msgid ""
+"No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings, "
+"Online Accounts."
+msgstr ""
+"GNOME 線上帳號中尚無 Microsoft 365 帳號。請在「設定」的「線上帳號」中新增。"
+
+msgid "OneDrive signs in through the online account above. No password needed."
+msgstr "OneDrive 透過上方的線上帳號登入，不需要密碼。"
+
+msgid ""
+"Link expiry and passwords need Microsoft 365 or OneDrive for Business. A "
+"free personal OneDrive refuses links with either set."
+msgstr ""
+"連結到期時間與密碼需要 Microsoft 365 或 OneDrive for Business。個人免費版 "
+"OneDrive 會拒絕設定其中任一項的連結。"
+
+msgid ""
+"Days. 0 keeps links forever. Needs Microsoft 365 or OneDrive for Business."
+msgstr ""
+"天。設為 0 則永久保留連結。需要 Microsoft 365 或 OneDrive for Business。"
+
+msgid ""
+"Each file gets its own password, shown to you to pass on. Needs Microsoft "
+"365 or OneDrive for Business."
+msgstr ""
+"每個檔案各有一組密碼，會顯示給您以便轉交。需要 Microsoft 365 或 OneDrive for "
+"Business。"
+
+msgid "User name"
+msgstr "使用者名稱"
+
+msgid "App password (leave empty to keep)"
+msgstr "應用程式密碼（留空則保留目前的密碼）"
+
+msgid "App password"
+msgstr "應用程式密碼"
+
+msgid "E-mail"
+msgstr "電子郵件"
+
+msgid "Password (leave empty to keep)"
+msgstr "密碼（留空則保留目前的密碼）"
+
+msgid ""
+"Each file gets its own password, shown to you to pass on. Paid Dropbox plans "
+"only."
+msgstr "每個檔案各有一組密碼，會顯示給您以便轉交。僅限付費的 Dropbox 方案。"
+
+msgid "Connect with Dropbox…"
+msgstr "使用 Dropbox 登入…"
+
+msgid ""
+"Dropbox needs an app registered to you:\n"
+"1. At dropbox.com/developers/apps, press Create app.\n"
+"2. Choose Scoped access, then App folder or Full Dropbox.\n"
+"3. Give it a name no one else has used and press Create app.\n"
+"4. On Permissions, tick account_info.read, files.content.write and sharing."
+"write, then press Submit.\n"
+"5. On Settings, under OAuth 2, add the redirect URI {uri} and press Add.\n"
+"6. Copy the App key into the field above.\n"
+"Development status is enough. Leave the field empty to use this build's own "
+"key, if it has one."
+msgstr ""
+"Dropbox 需要註冊給您的應用程式：\n"
+"1. 在 dropbox.com/developers/apps 按一下「Create app」。\n"
+"2. 選擇「Scoped access」，然後選擇「App folder」或「Full Dropbox」。\n"
+"3. 為應用程式取一個其他人尚未使用的名稱，然後按一下「Create app」。\n"
+"4. 在「Permissions」中勾選 account_info.read、files.content.write 與 sharing."
+"write，然後按一下「Submit」。\n"
+"5. 在「Settings」的「OAuth 2」下，新增重新導向 URI {uri}，然後按一下"
+"「Add」。\n"
+"6. 將「App key」複製到上方的欄位。\n"
+"開發中（Development）狀態即可。若此版本內建金鑰，可將欄位留空以使用該金鑰。"
+
+msgid "Connected as {who}."
+msgstr "已以 {who} 登入。"
+
+msgid "Choose an online account first."
+msgstr "請先選擇線上帳號。"
+
+msgid "Signing in…"
+msgstr "正在登入…"
+
+msgid "Enter the app key of a Dropbox app first."
+msgstr "請先輸入 Dropbox 應用程式的應用程式金鑰。"
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "正在等待瀏覽器中的登入…"
+
+msgid "Fill in the server URL, e-mail and password first."
+msgstr "請先填寫伺服器 URL、電子郵件與密碼。"
+
+msgid "Fill in the server URL, user name and app password first."
+msgstr "請先填寫伺服器 URL、使用者名稱與應用程式密碼。"
+
+msgid "Signed in as {who}."
+msgstr "已以 {who} 登入。"
+
+msgid ""
+"Uploads and plain links work. Link expiry and passwords need a Microsoft 365 "
+"subscription, so both are off for this account."
+msgstr ""
+"上傳與一般連結可以使用。連結到期時間與密碼需要 Microsoft 365 訂閱，因此此帳號"
+"已關閉這兩項功能。"
+
+msgid ""
+"Uploads, links and expiry work. OneDrive for Business links take no "
+"password, so that is off for this account."
+msgstr ""
+"上傳、連結與到期時間可以使用。OneDrive for Business 的連結不允許設定密碼，因"
+"此此帳號已關閉密碼功能。"
+
+msgid ""
+"Uploads, links and passwords work. Link expiry is not available, so it is "
+"off for this account."
+msgstr ""
+"上傳、連結與密碼可以使用。無法設定連結到期時間，因此此帳號已關閉該功能。"
+
+msgid "Signed in as {who}. {terms}"
+msgstr "已以 {who} 登入。{terms}"
+
+msgid "Cloud Storage"
+msgstr "雲端儲存空間"
+
+msgid "Cloud storage"
+msgstr "雲端儲存空間"
+
+msgid ""
+"Upload large files and send a link instead of attaching them.\n"
+"\n"
+"Supported providers: Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and "
+"Seafile."
+msgstr ""
+"上傳大型檔案，並改為傳送連結，而非直接附加。\n"
+"\n"
+"支援的服務：Nextcloud、ownCloud、OpenCloud、OneDrive、Dropbox 與 Seafile。"
+
+msgid "No cloud accounts yet."
+msgstr "尚無雲端帳號。"
+
+msgid "Cloud Account"
+msgstr "雲端帳號"
+
+msgid "Remove {name}?"
+msgstr "要移除 {name} 嗎？"
+
+msgid ""
+"Files already uploaded and links sent stay active on the provider's service."
+msgstr "已上傳的檔案與已寄出的連結，在服務商的服務上仍會保持有效。"
+
+msgid "Removed {name}"
+msgstr "已移除 {name}"
+
+msgid "Could not store the sign-in in the keyring: {e}"
+msgstr "無法將登入資訊儲存到金鑰圈：{e}"
+
+msgid "Edit Cloud Account"
+msgstr "編輯雲端帳號"
+
+msgid "Add Cloud Account"
+msgstr "新增雲端帳號"
+
+msgid "links expire after {n} days"
+msgstr "連結將於 {n} 天後到期"
+
+msgid "password-protected"
+msgstr "受密碼保護"
+
+msgid "Offer this account in the composer"
+msgstr "在撰寫視窗中提供此帳號"
+
+msgid "Type an action, a folder or a tag, or > for actions only"
+msgstr "輸入動作、資料夾或標籤，或輸入 > 以只顯示動作"
+
+msgid "Cc"
+msgstr "副本"
+
+msgid "Bcc"
+msgstr "密件副本"
+
+msgid ""
+"An AI agent prepared this message. Check who it goes to before you send it."
+msgstr "AI 代理程式已準備好此郵件。寄出前請先確認收件者。"
+
+msgid "It has no recipients yet."
+msgstr "目前尚無收件者。"
+
+msgid "Bcc, hidden from the others:"
+msgstr "密件副本，對其他收件者隱藏："
+
+msgid "In Bcc: the other recipients will not see this address"
+msgstr "位於密件副本：其他收件者將看不到此地址"
+
+msgid "Outside your own domains"
+msgstr "不屬於您自己的網域"
+
+msgid "Not now"
+msgstr "暫不"
+
+msgid "Accept or reject the AI agent's suggested changes first."
+msgstr "請先接受或拒絕 AI 代理程式建議的變更。"
+
+msgid "Wait for the translation to come back, then accept the changes."
+msgstr "請等待翻譯結果回傳後，再接受變更。"
+
+msgid "Changes suggested by an AI agent"
+msgstr "AI 代理程式建議的變更"
+
+msgid "Nothing changes until you accept them."
+msgstr "在您接受之前，不會有任何變更。"
+
+msgid "Cc:"
+msgstr "副本："
+
+msgid "Subject:"
+msgstr "主旨："
+
+msgid "Accepting removes this text's formatting, links and pictures."
+msgstr "接受後，此文字的格式、連結與圖片都會被移除。"
+
+msgid "Taken out"
+msgstr "已移除"
+
+msgid "Added in Bcc: the other recipients will not see this address"
+msgstr "已加入密件副本：其他收件者將看不到此地址"
+
+msgid "Added, outside your own domains"
+msgstr "已加入，不屬於您自己的網域"
+
+msgid "Added"
+msgstr "已加入"
+
+msgid "Send without an attachment?"
+msgstr "要在沒有附件的情況下寄出嗎？"
+
+msgid "The message mentions “{word}”, but nothing is attached."
+msgstr "郵件提到了「{word}」，但並未附加任何檔案。"
+
+msgid "Send Anyway"
+msgstr "仍要寄出"
+
+msgid "The file was moved or deleted. Attach it again from where it is now."
+msgstr "檔案已被移動或刪除。請從目前的位置重新附加。"
+
+msgid "Not found"
+msgstr "找不到"
+
+msgid "{name} (link)"
+msgstr "{name}（連結）"
+
+msgid "Uploading…"
+msgstr "正在上傳…"
+
+msgid "Attach Files"
+msgstr "附加檔案"
+
+msgid "Attach {name}"
+msgstr "附加 {name}"
+
+msgid "Remove {name}"
+msgstr "移除 {name}"
+
+msgid "Upload {n} file and put its share link in the message."
+msgid_plural "Upload {n} files and put their share links in the message."
+msgstr[0] "上傳 {n} 個檔案，並將其分享連結放入郵件中。"
+
+msgid "Upload"
+msgstr "上傳"
+
+msgid "Days; 0 keeps the link indefinitely"
+msgstr "天；設為 0 則永久保留連結"
+
+msgid "Protect with a password"
+msgstr "以密碼保護"
+
+msgid "Download password (empty: generated)"
+msgstr "下載密碼（留空：自動產生）"
+
+msgid "link expires {date}"
+msgstr "連結將於 {date} 到期"
+
+msgid "Could not upload {name}"
+msgstr "無法上傳 {name}"
+
+msgid "Not signed in"
+msgstr "未登入"
+
+msgid ""
+"The sign-in for {name} is not in the keyring. Open Settings, Cloud Storage, "
+"and enter it again."
+msgstr ""
+"{name} 的登入資訊不在金鑰圈中。請開啟「設定」的「雲端儲存空間」，然後重新輸"
+"入。"
+
+msgid "Rich text"
+msgstr "富文字"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "HTML source"
+msgstr "HTML 原始碼"
+
+msgid "Plain text"
+msgstr "純文字"
+
+msgid "Format as you type; it is sent as HTML"
+msgstr "邊打字邊套用格式；以 HTML 寄出"
+
+msgid "Write Markdown; it is sent as formatted mail"
+msgstr "撰寫 Markdown；以格式化郵件寄出"
+
+msgid "Write the message's HTML by hand"
+msgstr "手動撰寫郵件的 HTML"
+
+msgid "No formatting at all"
+msgstr "完全不含格式"
+
+msgid ""
+"Zoom of the text on screen, not of the message sent. A click here, or "
+"Ctrl+0, puts it back to 100%."
+msgstr ""
+"這是螢幕上文字的縮放，而非所寄出郵件的縮放。點擊此處或按 Ctrl+0 即可還原為 "
+"100%。"
+
+msgid "Writing in {format}"
+msgstr "以 {format} 撰寫"
+
+msgid "Switch to plain text?"
+msgstr "要切換為純文字嗎？"
+
+msgid "Formatting, images and links are removed."
+msgstr "格式、圖片與連結都會被移除。"
+
+msgid "Typing"
+msgstr "輸入"
+
+msgid "Collapse into reader"
+msgstr "收合為閱讀器"
+
+msgid "Open in window"
+msgstr "在視窗中開啟"
+
+msgid "Save the template?"
+msgstr "要儲存範本嗎？"
+
+msgid ""
+"Its changes have not been saved. Save them to the template, or discard them."
+msgstr "此範本的變更尚未儲存。請將其儲存到範本，或捨棄變更。"
+
+msgid "Save Template"
+msgstr "儲存範本"
+
+msgid "Save the message?"
+msgstr "要儲存郵件嗎？"
+
+msgid "It has not been sent. Save it to Drafts to finish later, or discard it."
+msgstr "郵件尚未寄出。請將其儲存到草稿中，稍後再完成；或捨棄。"
+
+msgid "Save Draft"
+msgstr "儲存草稿"
+
+msgid "Keep Editing"
+msgstr "繼續編輯"
+
+msgid "Upload to cloud storage and share a link"
+msgstr "上傳至雲端儲存空間並分享連結"
+
+msgid "Open Contacts"
+msgstr "開啟聯絡人"
+
+msgid "Sign with your OpenPGP key"
+msgstr "以您的 OpenPGP 金鑰簽署"
+
+msgid "Encrypt with OpenPGP to every recipient's key"
+msgstr "使用每位收件者的金鑰以 OpenPGP 加密"
+
+msgid "Show Cc, Bcc and Reply-To"
+msgstr "顯示副本、密件副本與回覆地址"
+
+msgid "Cannot merge an encrypted message"
+msgstr "無法合併已加密的郵件"
+
+msgid "Each message would need its recipient's key. Turn off Encrypt to merge."
+msgstr "每封郵件都需要收件者的金鑰。請關閉「加密」後再合併。"
+
+msgid "Check the From address"
+msgstr "請檢查寄件者地址"
+
+msgid "Insert Merge Field"
+msgstr "插入合併欄位"
+
+msgid "Contact Groups"
+msgstr "聯絡人群組"
+
+msgid "Choose a CSV File…"
+msgstr "選擇 CSV 檔案…"
+
+msgid ""
+"There is no OpenPGP key of your own for {addr}. Generate one under Settings, "
+"OpenPGP, or choose a key in the account's settings."
+msgstr ""
+"{addr} 沒有您自己的 OpenPGP 金鑰。請在「設定」的「OpenPGP」中產生，或在帳號設"
+"定中選擇金鑰。"
+
+msgid ""
+"There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
+"it under Settings, OpenPGP."
+msgstr ""
+"沒有 {addr} 的 OpenPGP 金鑰。請向對方索取公開金鑰，或在「設定」的「OpenPGP」"
+"中擷取。"
+
+msgid "Encrypt to keys you have not checked?"
+msgstr "要加密給您尚未核對的金鑰嗎？"
+
+msgid ""
+"Nothing confirms that the keys for {addresses} belong to them. If one is "
+"someone else's, that person can read this message and the recipient cannot. "
+"To check a key, compare its fingerprint with its owner and trust it under "
+"Settings, OpenPGP. Send Anyway does not ask about these keys again."
+msgstr ""
+"無法確認 {addresses} 的金鑰確實屬於他們。若其中有人的金鑰被冒用，該人便能閱讀"
+"此郵件，而收件者卻不能。要核對金鑰，請與其擁有者比對指紋，並在「設定」的"
+"「OpenPGP」中信任它。「仍要寄出」不會再就這些金鑰詢問。"
+
+msgid "Send later"
+msgstr "稍後寄出"
+
+msgid "Schedule"
+msgstr "排程"
+
+msgid "The From has to be one address, such as Ann <ann@example.com>."
+msgstr "寄件者必須是單一地址，例如 Ann <ann@example.com>。"
+
+msgid "“{address}” is not an email address."
+msgstr "「{address}」不是電子郵件地址。"
+
+msgid "Cannot send with OpenPGP"
+msgstr "無法以 OpenPGP 寄出"
+
+msgid "An attachment is missing"
+msgstr "缺少附件"
+
+msgid ""
+"Buzón cannot read {names}. It was moved or deleted after it was attached. "
+"Remove it, or attach it again from where it is now."
+msgstr ""
+"Buzón 無法讀取 {names}。它們在附加後已被移動或刪除。請將其移除，或從目前的位"
+"置重新附加。"
+
+msgid "Type a From address"
+msgstr "請輸入寄件者地址"
+
+msgid "Choose from your addresses"
+msgstr "從您的地址中選擇"
+
+msgid ""
+"“{addr}” is a mail merge field. Send with Mail Merge…, in the menu beside "
+"Send."
+msgstr "「{addr}」是郵件合併欄位。請使用寄送按鈕旁選單中的「郵件合併…」寄出。"
+
+msgid "“{addr}” is not an email address."
+msgstr "「{addr}」不是電子郵件地址。"
+
+msgid "Check the address"
+msgstr "檢查地址"
+
+msgid "Send now"
+msgstr "立即寄出"
+
+msgid "Tomorrow morning ({time})"
+msgstr "明天早上（{time}）"
+
+msgid "Tomorrow afternoon ({time})"
+msgstr "明天下午（{time}）"
+
+msgid "Monday morning ({time})"
+msgstr "週一早上（{time}）"
+
+msgid "Pick a date and time…"
+msgstr "選擇日期與時間…"
+
+msgid "Mail Merge…"
+msgstr "郵件合併…"
+
+msgid "Request a read receipt"
+msgstr "要求讀取回條"
+
+msgid "Not every mail app sends one."
+msgstr "並非所有郵件應用程式都會送出回條。"
+
+msgid "Show the message as it will be sent"
+msgstr "以寄出時的樣子顯示郵件"
+
+msgid "Translate what you wrote"
+msgstr "翻譯您撰寫的內容"
+
+msgid "Insert Signature"
+msgstr "插入簽名"
+
+msgid "No Signature"
+msgstr "無簽名"
+
+msgid "Insert Before the Text"
+msgstr "插入於文字之前"
+
+msgid "Insert After the Text"
+msgstr "插入於文字之後"
+
+msgid "Show Original"
+msgstr "顯示原文"
+
+msgid "Show Translation"
+msgstr "顯示翻譯"
+
+msgid "{language} (the quoted message)"
+msgstr "{language}（引用的郵件）"
+
+msgid "Other Languages"
+msgstr "其他語言"
+
+msgid "Translate into"
+msgstr "翻譯為"
+
+msgid "Not translated"
+msgstr "尚未翻譯"
+
+msgid ""
+"This message is set to be encrypted, so its text is not sent for translation."
+msgstr "此郵件設定為加密寄出，因此其文字不會送去翻譯。"
+
+msgid "Nothing to translate yet"
+msgstr "尚無可翻譯的內容"
+
+msgid "Write something first, or select the text to translate."
+msgstr "請先撰寫內容，或選取要翻譯的文字。"
+
+msgid "Could not translate"
+msgstr "無法翻譯"
+
+msgid "Save to Templates"
+msgstr "儲存至範本"
+
+msgid "Save to Drafts"
+msgstr "儲存至草稿"
+
+msgid "More ways to save"
+msgstr "更多儲存方式"
+
+msgid "Keep a copy in Templates to start new messages from"
+msgstr "在範本中保留一份副本，以便用來開始新郵件"
+
+msgid "Save as Template"
+msgstr "另存為範本"
+
+msgid "Move this draft to Trash"
+msgstr "將此草稿移至垃圾桶"
+
+msgid "Delete Draft"
+msgstr "刪除草稿"
+
+msgid "Send options"
+msgstr "寄送選項"
+
+msgid "Show From, To and Subject"
+msgstr "顯示寄件者、收件者與主旨"
+
+msgid "Send now instead"
+msgstr "改為立即寄出"
+
+msgid "Download password for {name}: {password}"
+msgstr "{name} 的下載密碼：{password}"
+
+msgid "Reply-To"
+msgstr "回覆地址"
+
+msgid "The name used here and in Contacts. Left blank, it is {own}."
+msgstr "此處與「聯絡人」中使用的名稱。留空時為 {own}。"
+
+msgid ""
+"The name used here and in Contacts; GNOME Contacts keeps its own. Left "
+"blank, it is {own}."
+msgstr ""
+"此處與「聯絡人」中使用的名稱；GNOME 聯絡人會保留其自己的名稱。留空時為 "
+"{own}。"
+
+msgid "Address books"
+msgstr "通訊錄"
+
+msgid "Rename a book for Buzón, or switch it off to leave it out."
+msgstr "為 Buzón 重新命名通訊錄，或將其關閉以排除在外。"
+
+msgid "Use in Buzón"
+msgstr "在 Buzón 中使用"
+
+msgid "Address book"
+msgstr "通訊錄"
+
+msgid "Sign-in"
+msgstr "登入"
+
+msgid "Password (saved; type to replace it)"
+msgstr "密碼（已儲存；輸入即可取代）"
+
+msgid "Enter the user name."
+msgstr "請輸入使用者名稱。"
+
+msgid "Enter the password."
+msgstr "請輸入密碼。"
+
+msgid ""
+"Recipients are looked up here as you type, and Contacts searches it too."
+msgstr "撰寫時會在此查詢收件者，「聯絡人」也會搜尋此目錄。"
+
+msgid "StartTLS"
+msgstr "StartTLS"
+
+msgid "TLS (LDAPS)"
+msgstr "TLS（LDAPS）"
+
+msgid "Port"
+msgstr "連接埠"
+
+msgid "Search base, such as dc=example,dc=com"
+msgstr "搜尋基底，例如 dc=example,dc=com"
+
+msgid "Whole tree"
+msgstr "整個樹狀結構"
+
+msgid "First level"
+msgstr "第一層"
+
+msgid "Leave empty for a directory that needs no sign-in."
+msgstr "若目錄不需要登入，請留空。"
+
+msgid "Sign in as, such as cn=jane,ou=people,dc=example,dc=com"
+msgstr "登入身分，例如 cn=jane,ou=people,dc=example,dc=com"
+
+msgid "Enter the directory's server."
+msgstr "請輸入目錄的伺服器。"
+
+msgid "The server took too long to answer."
+msgstr "伺服器回應逾時。"
+
+msgid "Kept by Evolution Data Server"
+msgstr "由 Evolution Data Server 保存"
+
+msgid "The address books GNOME Contacts and Evolution keep on this computer."
+msgstr "GNOME 聯絡人與 Evolution 保存在此電腦上的通訊錄。"
+
+msgid "Open GNOME Contacts"
+msgstr "開啟 GNOME 聯絡人"
+
+msgid "Set up in GNOME Online Accounts"
+msgstr "在 GNOME 線上帳號中設定"
+
+msgid "Its sign-in and its Contacts switch are in GNOME Settings."
+msgstr "其登入資訊與「聯絡人」開關位於 GNOME 設定中。"
+
+msgid "Open Online Accounts"
+msgstr "開啟線上帳號"
+
+msgid "Add Address Book"
+msgstr "新增通訊錄"
+
+msgid "Added in GNOME Online Accounts"
+msgstr "已在 GNOME 線上帳號中新增"
+
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Contacts on, and it will be listed here."
+msgstr ""
+"Google 與 Microsoft 365 透過 GNOME 線上帳號登入。請在那裡新增帳號並開啟「聯絡"
+"人」，即可在此列出。"
+
+msgid "Kept in Buzón's own data folder. Works without GNOME."
+msgstr "保存在 Buzón 自己的資料夾中。不需要 GNOME 也能使用。"
+
+msgid "Contacts in the Buzón book"
+msgstr "Buzón 通訊錄中的聯絡人"
+
+msgid "Import vCard files"
+msgstr "匯入 vCard 檔案"
+
+msgid ""
+"Adds contacts from .vcf files. Importing a file again updates existing "
+"entries."
+msgstr "從 .vcf 檔案新增聯絡人。再次匯入檔案會更新既有項目。"
+
+msgid "Export as a vCard file"
+msgstr "匯出為 vCard 檔案"
+
+msgid "Saves every contact in the Buzón book in one .vcf file."
+msgstr "將 Buzón 通訊錄中的每位聯絡人儲存到一個 .vcf 檔案中。"
+
+msgid "Delete all contacts"
+msgstr "刪除所有聯絡人"
+
+msgid "Other address books are not touched."
+msgstr "其他通訊錄不會受到影響。"
+
+msgid "Set up in Buzón"
+msgstr "在 Buzón 中設定"
+
+msgid "From GNOME Online Accounts"
+msgstr "來自 GNOME 線上帳號"
+
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
+msgstr "由 Evolution Data Server 保存，在 Evolution 或 GNOME 聯絡人中設定"
+
+msgid ""
+"Evolution and other apps stop seeing it too. Nothing on the server changes."
+msgstr "Evolution 與其他應用程式也會停止顯示此通訊錄。伺服器上的內容不會變更。"
+
+msgid ""
+"Evolution and other apps stop seeing them too. Nothing on the server changes."
+msgstr ""
+"Evolution 與其他應用程式也會停止顯示這些聯絡人。伺服器上的內容不會變更。"
+
+msgid "{name}: {problem}"
+msgstr "{name}：{problem}"
+
+msgid "No address books were found on {name} yet."
+msgstr "尚未在 {name} 上找到任何通訊錄。"
+
+msgid "Found {n} address book on {name}"
+msgid_plural "Found {n} address books on {name}"
+msgstr[0] "在 {name} 上找到 {n} 個通訊錄"
+
+msgid "Connected to {name}"
+msgstr "已連線至 {name}"
+
+msgid "Use an app-specific password, not your usual one."
+msgstr "請使用應用程式專用密碼，而非您平時使用的密碼。"
+
+msgid "CardDAV Server"
+msgstr "CardDAV 伺服器"
+
+msgid ""
+"The server's address is usually enough. Two-step sign-in needs an app "
+"password."
+msgstr "通常只需要伺服器位址。兩步驟登入需要應用程式密碼。"
+
+msgid ""
+"Such as cloud.example.org. With two-factor sign-in, make an app password in "
+"Nextcloud under Settings → Security."
+msgstr ""
+"例如 cloud.example.org。若使用兩步驟驗證，請在 Nextcloud 的「設定 → 安全性」"
+"中建立應用程式密碼。"
+
+msgid ""
+"Use an app password with access to contacts, made in Fastmail under Settings "
+"→ Privacy & Security."
+msgstr ""
+"請使用具備聯絡人存取權限的應用程式密碼，可在 Fastmail 的「設定 → 隱私權與安全"
+"性」中建立。"
+
+msgid "LDAP Directory"
+msgstr "LDAP 目錄"
+
+msgid "Address Books"
+msgstr "通訊錄"
+
+msgid ""
+"Where contacts come from for Contacts, suggestions, sender pictures and "
+"filters. Switching one off leaves it out of Buzón."
+msgstr ""
+"聯絡人、建議名單、寄件者圖片與篩選器的來源。關閉某一項後，Buzón 便不會使用"
+"它。"
+
+msgid "Look again for address books"
+msgstr "重新尋找通訊錄"
+
+msgid "Add Address Book…"
+msgstr "新增通訊錄…"
+
+msgid ""
+"Address books need Evolution Data Server, which is not installed. Install "
+"the evolution-data-server package (it runs without GNOME) and reopen this "
+"page."
+msgstr ""
+"通訊錄需要 Evolution Data Server，目前尚未安裝。請安裝 evolution-data-server "
+"套件（它不需要 GNOME 即可執行），然後重新開啟此頁面。"
+
+msgid "New Contacts"
+msgstr "新聯絡人"
+
+msgid "Save new contacts in"
+msgstr "新聯絡人儲存於"
+
+msgid "Unless another is picked when the contact is made."
+msgstr "除非在建立聯絡人時另行選擇。"
+
+msgid "In Mail"
+msgstr "在郵件中"
+
+msgid "Show names from Contacts"
+msgstr "顯示聯絡人中的名稱"
+
+msgid "Saved addresses show the contact's name, not the mail's."
+msgstr "已儲存的地址會顯示聯絡人的姓名，而非郵件中的名稱。"
+
+msgid "Contacts placement"
+msgstr "聯絡人位置"
+
+msgid "'In the footer' disables expand/collapse."
+msgstr "「在頁尾中」會停用展開／收合功能。"
+
+msgid "Keep the search field open"
+msgstr "保持搜尋欄開啟"
+
+msgid "Address Book"
+msgstr "通訊錄"
+
+msgid "Looking for address books on {name}…"
+msgstr "正在 {name} 上尋找通訊錄…"
+
+msgid "Buzón, on this computer"
+msgstr "Buzón，位於此電腦上"
+
+msgid "Edit Group"
+msgstr "編輯群組"
+
+msgid "Delete Group…"
+msgstr "刪除群組…"
+
+msgid "New Contact"
+msgstr "新增聯絡人"
+
+msgid "New Group"
+msgstr "新增群組"
+
+msgid "Rename…"
+msgstr "重新命名…"
+
+msgid "Search contacts"
+msgstr "搜尋聯絡人"
+
+msgid "No Contacts"
+msgstr "沒有聯絡人"
+
+msgid "Add contacts in the Contacts view to see them here."
+msgstr "在「聯絡人」檢視中新增聯絡人後，即可在此看到。"
+
+msgid "Rename Address Book"
+msgstr "重新命名通訊錄"
+
+msgid ""
+"The name is used in Buzón only; GNOME Contacts and Evolution keep the book's "
+"own."
+msgstr "此名稱僅用於 Buzón；GNOME 聯絡人與 Evolution 仍保留通訊錄原本的名稱。"
+
+msgid "Use Its Own Name"
+msgstr "使用其原本名稱"
+
+msgid "All Address Books"
+msgstr "所有通訊錄"
+
+msgid "Move Contact?"
+msgstr "要移動聯絡人嗎？"
+
+msgid ""
+"This will move {name} out of {from} and into {to}, locally and on the "
+"server. A group in {from} that holds the contact will no longer have it."
+msgstr ""
+"這會將 {name} 從 {from} 移至 {to}，包括本機與伺服器。{from} 中包含此聯絡人的"
+"群組將不再包含該聯絡人。"
+
+msgid "Move {n} Contact?"
+msgid_plural "Move {n} Contacts?"
+msgstr[0] "要移動 {n} 位聯絡人嗎？"
+
+msgid ""
+"This will move {n} contact out of the address book it is in and into {to}, "
+"locally and on the server. A group there that holds it will no longer have "
+"it."
+msgid_plural ""
+"This will move {n} contacts out of the address books they are in and into "
+"{to}, locally and on the server. Groups there that hold them will no longer "
+"have them."
+msgstr[0] ""
+"這會將 {n} 位聯絡人從其所在的通訊錄移至 {to}，包括本機與伺服器。該處包含這些"
+"聯絡人的群組將不再包含他們。"
+
+msgid "View photo"
+msgstr "檢視照片"
+
+msgid "Add to Contacts"
+msgstr "加入聯絡人"
+
+msgid "Birthday"
+msgstr "生日"
+
+msgid "Directory"
+msgstr "目錄"
+
+msgid "No email address"
+msgstr "沒有電子郵件地址"
+
+msgid "No one is in this group yet."
+msgstr "此群組尚無成員。"
+
+msgid "Changed in the app it came from"
+msgstr "已在其來源應用程式中變更"
+
+msgid "This group names its members by contact, which Buzón does not edit."
+msgstr "此群組以聯絡人指定成員，Buzón 不會編輯這類群組。"
+
+msgid ""
+"Saving moves the group to this address book, with its people, and removes it "
+"from {book}."
+msgstr "儲存後，此群組會連同其成員一起移至此通訊錄，並從 {book} 中移除。"
+
+msgid ""
+"Groups here hold addresses, so people with no email address are left out."
+msgstr "此處的群組只保存地址，因此沒有電子郵件地址的人會被排除。"
+
+msgid "Send as Bcc"
+msgstr "以密件副本寄送"
+
+msgid "Members do not see each other's addresses."
+msgstr "成員彼此看不到對方的地址。"
+
+#. An Apple group (iCloud's) holds cards of its own book.
+msgid ""
+"Groups in this address book hold its own contacts: anyone added who is not "
+"in it yet is added to it."
+msgstr ""
+"此通訊錄中的群組只會保存它自己的聯絡人：加入尚未在其中的人時，會將其加入此通"
+"訊錄。"
+
+msgid "Edit Contact"
+msgstr "編輯聯絡人"
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "身分"
+
+msgid "Nickname"
+msgstr "暱稱"
+
+msgid "Another book moves the contact there when saved."
+msgstr "儲存時，若有其他通訊錄，聯絡人會被移至該處。"
+
+msgid "Add email"
+msgstr "新增電子郵件"
+
+msgid "Add phone"
+msgstr "新增電話"
+
+msgid "Add website"
+msgstr "新增網站"
+
+msgid "No label"
+msgstr "無標籤"
+
+msgid "Fax"
+msgstr "傳真"
+
+msgid "Add address"
+msgstr "新增地址"
+
+msgid "State or region"
+msgstr "州或地區"
+
+msgid "Postal code"
+msgstr "郵遞區號"
+
+msgid "No birthday"
+msgstr "沒有生日"
+
+msgid "Change Photo…"
+msgstr "變更照片…"
+
+msgid "Remove Photo"
+msgstr "移除照片"
+
+msgid "Choose a Photo"
+msgstr "選擇照片"
+
+msgid "In Directories"
+msgstr "在目錄中"
+
+msgid "Looking for a key for {addr}…"
+msgstr "正在尋找 {addr} 的金鑰…"
+
+msgid ""
+"Generate a key of your own first: trusting a key means signing it with yours."
+msgstr "請先產生您自己的金鑰：信任金鑰即表示以您的金鑰為其簽章。"
+
+msgid ""
+"Compare the fingerprint with the one {uid} gives you in person or another "
+"way. Trusting an unchecked key lets an impostor's signature pass."
+msgstr ""
+"請將指紋與 {uid} 親自或透過其他方式提供的指紋比對。信任未經核對的金鑰，會讓冒"
+"名者的簽章通過。"
+
+msgid "Could not sign the key: {e}"
+msgstr "無法為金鑰簽章：{e}"
+
+msgid "{n} key imported."
+msgid_plural "{n} keys imported."
+msgstr[0] "已匯入 {n} 個金鑰。"
+
+msgid "That key was already in your keyring."
+msgstr "該金鑰已在您的金鑰圈中。"
+
+msgid "Choose a Sound"
+msgstr "選擇音效"
+
+msgid "Sounds"
+msgstr "音效"
+
+msgid "Drag to move"
+msgstr "拖曳以移動"
+
+msgid "Left group"
+msgstr "左側群組"
+
+msgid "Always shown · up to {n}"
+msgstr "一律顯示 · 最多 {n} 個"
+
+msgid "Right group"
+msgstr "右側群組"
+
+msgid "Folds into ⋯ when narrow"
+msgstr "視窗較窄時收合至 ⋯"
+
+msgid "Not shown"
+msgstr "不顯示"
+
+msgid "Drop a button here to hide it"
+msgstr "將按鈕拖放到此處即可隱藏"
+
+msgid "Shown"
+msgstr "顯示"
+
+msgid "Left to right"
+msgstr "由左至右"
+
+msgid "Drop a column here to hide it"
+msgstr "將欄位拖放到此處即可隱藏"
+
+msgid "App icon"
+msgstr "應用程式圖示"
+
+msgid "Symbolic"
+msgstr "符號式"
+
+msgid "All unread inbox mail"
+msgstr "所有未讀的收件匣郵件"
+
+msgid "New since the window was last in front"
+msgstr "自視窗上次位於最前方後的新郵件"
+
+msgid "Follow system"
+msgstr "跟隨系統"
+
+msgid "Aug 23, 2026"
+msgstr "8/23/2026"
+
+msgid "23 Aug 2026"
+msgstr "23/8/2026"
+
+msgid "2026 Aug 23"
+msgstr "2026/8/23"
+
+msgid "12-hour (5:40 PM)"
+msgstr "12 小時制（下午 5:40）"
+
+msgid "24-hour (17:40)"
+msgstr "24 小時制（17:40）"
+
+msgid "Manually"
+msgstr "手動"
+
+msgid "Every minute"
+msgstr "每分鐘"
+
+msgid "Every 5 minutes"
+msgstr "每 5 分鐘"
+
+msgid "Every 15 minutes"
+msgstr "每 15 分鐘"
+
+msgid "Every 30 minutes"
+msgstr "每 30 分鐘"
+
+msgid "In the footer"
+msgstr "位於頁尾"
+
+msgid "Above the accounts"
+msgstr "位於帳號上方"
+
+msgid "Below the accounts"
+msgstr "位於帳號下方"
+
+#. GNOME Settings' own names for its alert sounds.
+msgid "Hum"
+msgstr "哼唱"
+
+#. GNOME Settings' own names for its alert sounds.
+msgid "String"
+msgstr "弦樂"
+
+msgid "Custom File"
+msgstr "自訂檔案"
+
+msgid "Downloading: {done} of {total}"
+msgstr "正在下載：{done}／{total}"
+
+msgid "Not available for this computer."
+msgstr "此電腦無法使用。"
+
+msgid "Version {version}, on this computer."
+msgstr "版本 {version}，位於此電腦上。"
+
+msgid "Not downloaded yet. The download is {size}."
+msgstr "尚未下載。下載大小為 {size}。"
+
+msgid "The files could not be removed."
+msgstr "無法移除這些檔案。"
+
+msgid "The download stopped unexpectedly."
+msgstr "下載意外停止。"
+
+msgid "Grammar"
+msgstr "文法"
+
+msgid "Check grammar and style"
+msgstr "檢查文法與風格"
+
+msgid "Right-click a marked phrase for suggestions."
+msgstr "在標示的片語上按右鍵即可取得建議。"
+
+msgid "Checker"
+msgstr "檢查工具"
+
+msgid "Harper"
+msgstr "Harper"
+
+msgid "LanguageTool"
+msgstr "LanguageTool"
+
+msgid "LanguageTool server"
+msgstr "LanguageTool 伺服器"
+
+msgid "English only. Nothing leaves this computer."
+msgstr "僅限英文。內容不會離開此電腦。"
+
+msgid "Multi-language support. Nothing leaves this computer. Uses 1GB of RAM"
+msgstr "支援多種語言。內容不會離開此電腦。需佔用 1 GB 記憶體"
+
+msgid "What you write is sent to the server as you type."
+msgstr "您輸入的內容會在打字時傳送至伺服器。"
+
+msgid "Username (LanguageTool Premium)"
+msgstr "使用者名稱（LanguageTool Premium）"
+
+msgid "API key (LanguageTool Premium)"
+msgstr "API 金鑰（LanguageTool Premium）"
+
+msgid "Check the settings"
+msgstr "檢查設定"
+
+msgid "Sends a test sentence to the server."
+msgstr "將一個測試句子傳送至伺服器。"
+
+msgid "The check stopped unexpectedly."
+msgstr "檢查意外停止。"
+
+msgid "It works: {server} answered."
+msgstr "運作正常：{server} 已回應。"
+
+msgid "Messages already read"
+msgstr "已讀郵件"
+
+msgid "All but the newest"
+msgstr "除最新一封以外的全部"
+
+msgid "Top of the message"
+msgstr "郵件頂端"
+
+msgid "Bottom of the message"
+msgstr "郵件底端"
+
+msgid "Remember the last choice"
+msgstr "記住上次的選擇"
+
+msgid "Reader View on"
+msgstr "開啟閱讀器檢視"
+
+msgid "Reader View off"
+msgstr "關閉閱讀器檢視"
+
+msgid "Ask each time"
+msgstr "每次詢問"
+
+msgid "A draft you pick"
+msgstr "您所選的草稿"
+
+msgid "A reply to a message you pick"
+msgstr "您所選郵件的回覆"
+
+msgid "Attach them anyway"
+msgstr "仍然附加"
+
+msgid "Upload to cloud storage and link them"
+msgstr "上傳至雲端儲存空間並附上連結"
+
+msgid "System default"
+msgstr "系統預設"
+
+msgid "Account of the current folder"
+msgstr "目前資料夾的帳號"
+
+msgid "Same as reading pane zoom"
+msgstr "與閱讀窗格的縮放相同"
+
+msgid "Above the quoted message"
+msgstr "位於引用郵件上方"
+
+msgid "Below the quoted message"
+msgstr "位於引用郵件下方"
+
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} 秒"
+
+msgid "Above the messages"
+msgstr "位於郵件上方"
+
+msgid "Below the messages"
+msgstr "位於郵件下方"
+
+msgid "Follows the reading order"
+msgstr "依閱讀順序"
+
+msgid "System language"
+msgstr "系統語言"
+
+#. A group's description is markup: "<code>" would be
+#. read as a tag and the whole line dropped.
+msgid ""
+"No dictionaries found. On Flatpak, add a language with: flatpak config --set "
+"extra-languages <code>"
+msgstr ""
+"找不到字典。在 Flatpak 上，可用以下指令新增語言：flatpak config --set extra-"
+"languages <code>"
+
+msgid "Add a word"
+msgstr "新增字詞"
+
+msgid "Software"
+msgstr "軟體"
+
+msgid "Unified style"
+msgstr "統一樣式"
+
+msgid "Tree style"
+msgstr "樹狀樣式"
+
+msgid "All Inboxes"
+msgstr "所有收件匣"
+
+msgid "The last account's inbox"
+msgstr "最後一個帳號的收件匣"
+
+msgid "The last folder"
+msgstr "最後一個資料夾"
+
+msgid "1 line"
+msgstr "1 行"
+
+msgid "2 lines"
+msgstr "2 行"
+
+msgid "3 lines"
+msgstr "3 行"
+
+msgid "Cards"
+msgstr "卡片"
+
+msgid "Single line"
+msgstr "單行"
+
+msgid "Top of the list"
+msgstr "清單頂端"
+
+msgid "Bottom of the list"
+msgstr "清單底端"
+
+msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
+msgstr "啟動器在其他地方顯示另一組圖示。在此選擇會取代它。"
+
+msgid "A year"
+msgstr "一年"
+
+msgid "90 days"
+msgstr "90 天"
+
+msgid "Bottom of the window"
+msgstr "視窗底端"
+
+msgid "Top of the window"
+msgstr "視窗頂端"
+
+msgid "When displayed"
+msgstr "顯示時"
+
+msgid "After two seconds"
+msgstr "兩秒後"
+
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Senders"
+msgstr "寄件者"
+
+msgid "Translation"
+msgstr "翻譯"
+
+msgid "Sidebar"
+msgstr "側邊欄"
+
+msgid "Message List"
+msgstr "郵件清單"
+
+msgid "Conversations"
+msgstr "對話"
+
+msgid "Reading"
+msgstr "閱讀"
+
+msgid "Composing"
+msgstr "撰寫"
+
+msgid "MCP"
+msgstr "MCP"
+
+msgid "Backup"
+msgstr "備份"
+
+msgid "Save the filter?"
+msgstr "要儲存篩選器嗎？"
+
+msgid "Your changes are lost if you discard them."
+msgstr "若捨棄，您的變更將會遺失。"
+
+msgid "Save the smart folder?"
+msgstr "要儲存智慧型資料夾嗎？"
+
+msgid "Save the tag?"
+msgstr "要儲存標籤嗎？"
+
+msgid "Save the address book?"
+msgstr "要儲存通訊錄嗎？"
+
+msgid "Save the account?"
+msgstr "要儲存帳號嗎？"
+
+msgid "See message lists"
+msgstr "檢視郵件清單"
+
+msgid "Senders, subjects, dates, previews and folders."
+msgstr "寄件者、主旨、日期、預覽與資料夾。"
+
+msgid "Read message text"
+msgstr "閱讀郵件內文"
+
+msgid "Search on the mail server"
+msgstr "在郵件伺服器上搜尋"
+
+msgid "Finds mail not downloaded yet."
+msgstr "尋找尚未下載的郵件。"
+
+msgid "Read attachments"
+msgstr "閱讀附件"
+
+msgid "Prepare messages"
+msgstr "準備郵件"
+
+msgid "Each opens in a window for you to check and send."
+msgstr "每封郵件都會在視窗中開啟，供您檢查與寄出。"
+
+msgid "Mark as read or unread"
+msgstr "標示為已讀或未讀"
+
+msgid "Add and remove stars"
+msgstr "加上與移除星號"
+
+msgid "Add and remove tags"
+msgstr "加上與移除標籤"
+
+msgid "Move and archive"
+msgstr "移動與封存"
+
+msgid "Move to Trash"
+msgstr "移至垃圾桶"
+
+msgid "See open conversation"
+msgstr "檢視開啟中的對話"
+
+msgid "The one you are reading, as you read it."
+msgstr "您正在閱讀的對話，依您閱讀的狀態呈現。"
+
+msgid "Read and edit open drafts"
+msgstr "閱讀並編輯開啟中的草稿"
+
+msgid "Those agents prepared. You accept each edit."
+msgstr "那些代理程式準備的草稿。您可以逐項接受每項編輯。"
+
+msgid "Include drafts you started"
+msgstr "包含您開始的草稿"
+
+msgid "What you are writing, unsaved text too."
+msgstr "您正在撰寫的內容，包括尚未儲存的文字。"
+
+msgid ""
+"Buzón contains no AI agent of its own but you can allow outside agents to "
+"access your mail using MCP (Model Context Protocol)"
+msgstr ""
+"Buzón 本身不含 AI 代理程式，但您可以使用 MCP（Model Context Protocol）允許外"
+"部代理程式存取您的郵件。"
+
+msgid "Allow AI agent access"
+msgstr "允許 AI 代理程式存取"
+
+msgid "Recent Activity"
+msgstr "最近活動"
+
+msgid ""
+"Nothing is shared until you allow it. Agents can't send mail, erase it "
+"permanently (moving to Trash is ok) or read encrypted mail."
+msgstr ""
+"在您允許之前，不會分享任何內容。代理程式無法寄送郵件、永久刪除郵件（移至垃圾"
+"桶則可以），也無法讀取加密郵件。"
+
+msgid "Command for the agent"
+msgstr "代理程式的指令"
+
+msgid "Address books and directories"
+msgstr "通訊錄與目錄"
+
+msgid "People in your mail"
+msgstr "郵件中的人員"
+
+msgid "From every account, shared or not."
+msgstr "來自每個帳號，無論是否已分享。"
+
+msgid "Full access"
+msgstr "完整存取權"
+
+msgid "Grant access to entire account (except Trash and Junk)"
+msgstr "授予整個帳號的存取權（不含垃圾桶與垃圾郵件）"
+
+msgid "Junk and Trash are hidden until you allow them."
+msgstr "垃圾郵件與垃圾桶在您允許之前會隱藏。"
+
+msgid "Reset permissions?"
+msgstr "要重設權限嗎？"
+
+msgid ""
+"The account stays shared, but only for reading and preparing messages. Junk "
+"and Trash are hidden again."
+msgstr "帳號仍會保持分享，但僅限讀取與準備郵件。垃圾郵件與垃圾桶會再次隱藏。"
+
+msgid ""
+"Accounts, preferences, filters, tags and layout, in one file. Passwords, "
+"OAuth client secrets and OpenPGP keys are not included."
+msgstr ""
+"帳號、偏好設定、篩選器、標籤與版面配置，全部保存在一個檔案中。不包含密碼、"
+"OAuth 用戶端密鑰與 OpenPGP 金鑰。"
+
+msgid "Export settings"
+msgstr "匯出設定"
+
+msgid "Import settings"
+msgstr "匯入設定"
+
+msgid ""
+"Replaces everything in place. Don't remove accounts first: that deletes "
+"their passwords."
+msgstr "會就地取代所有內容。請勿先移除帳號：那會刪除其密碼。"
+
+msgid "Group messages by conversation"
+msgstr "依對話分組郵件"
+
+msgid "Expandable conversations"
+msgstr "可展開的對話"
+
+msgid "Off, a conversation's messages show only in the reading pane."
+msgstr "關閉時，對話中的郵件只會顯示在閱讀窗格中。"
+
+msgid "Expand conversations by default"
+msgstr "預設展開對話"
+
+msgid "Newest message first"
+msgstr "最新郵件在前"
+
+msgid "In the reading pane."
+msgstr "位於閱讀窗格中。"
+
+msgid "Fold earlier messages"
+msgstr "收合較早的郵件"
+
+msgid "The newest always opens."
+msgstr "最新的郵件一律會開啟。"
+
+msgid "Show your own replies in the message list"
+msgstr "在郵件清單中顯示您自己的回覆"
+
+msgid "Off shows the last message that arrived."
+msgstr "關閉時只顯示最後收到的郵件。"
+
+msgid "Reply editor position"
+msgstr "回覆編輯器位置"
+
+msgid "Following the reading order puts it where the conversation ends."
+msgstr "依閱讀順序時，會放在對話結束的位置。"
+
+msgid "Attachments on each message"
+msgstr "每封郵件上的附件"
+
+msgid "Attachment drawer"
+msgstr "附件抽屜"
+
+msgid "Confirm conversation deletion"
+msgstr "確認刪除對話"
+
+msgid "Dates follow the system unless a format is chosen here."
+msgstr "日期會跟隨系統設定，除非在此選擇了格式。"
+
+msgid ""
+"While it is on, this page decides the layout in place of the other settings. "
+"Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+"開啟時，此頁面會取代其他設定來決定版面配置。按 Ctrl+Shift+F 或從主選單開啟。"
+
+msgid "Start in Focus Mode"
+msgstr "以專注模式啟動"
+
+msgid "Fold the sidebar to the icon rail"
+msgstr "將側邊欄收合為圖示列"
+
+msgid "Unread counts"
+msgstr "未讀數量"
+
+msgid "Unread dots instead of counts"
+msgstr "以未讀圓點取代數字"
+
+msgid "Expand the sidebar on hover"
+msgstr "滑鼠停留時展開側邊欄"
+
+msgid "Hide the accounts in the sidebar"
+msgstr "隱藏側邊欄中的帳號"
+
+msgid "Only the unified section stays."
+msgstr "只保留統一區段。"
+
+msgid "Fold up the accounts"
+msgstr "收合帳號"
+
+msgid "Collapses expanded accounts into their avatars"
+msgstr "將展開的帳號收合為頭像"
+
+msgid "Fold accounts with one click"
+msgstr "一按即可收合帳號"
+
+msgid "Fold up the unified rows"
+msgstr "收合統一項目"
+
+msgid "Unified"
+msgstr "統一"
+
+msgid "Inboxes"
+msgstr "收件匣"
+
+msgid "Snoozed"
+msgstr "已延後"
+
+msgid "Sections"
+msgstr "區段"
+
+msgid "Show column headings"
+msgstr "顯示欄位標題"
+
+msgid "Preview lines"
+msgstr "預覽行數"
+
+msgid "Fold the message list's header"
+msgstr "收合郵件清單的標頭"
+
+msgid "Everything but the sidebar toggle goes into ⋯."
+msgstr "除了側邊欄切換按鈕以外，其他都會放入 ⋯ 中。"
+
+msgid "Hide sender avatars"
+msgstr "隱藏寄件者頭像"
+
+msgid "Hide the subject"
+msgstr "隱藏主旨"
+
+msgid "Tag chips hide with it."
+msgstr "標籤晶片也會一併隱藏。"
+
+msgid "Tags and labels under the text"
+msgstr "文字下方顯示標籤與標記"
+
+msgid "Hide stars"
+msgstr "隱藏星號"
+
+msgid "Hide attachment icons"
+msgstr "隱藏附件圖示"
+
+msgid "Fold the reading pane's toolbar"
+msgstr "收合閱讀窗格的工具列"
+
+msgid "Every button goes into its ⋯ menu."
+msgstr "每個按鈕都會放入其 ⋯ 選單中。"
+
+msgid "Open messages in Reader View."
+msgstr "以閱讀器檢視開啟郵件。"
+
+msgid "Instant new mail (push)"
+msgstr "即時收取新郵件（推送）"
+
+msgid "Microsoft 365 accounts check at the interval above."
+msgstr "Microsoft 365 帳號會依上述間隔檢查。"
+
+msgid "Save data on metered connections"
+msgstr "在計量式連線上節省資料"
+
+msgid "New mail still arrives. Nothing else is fetched ahead."
+msgstr "新郵件仍會送達。不會預先擷取其他內容。"
+
+msgid "Desktop notifications"
+msgstr "桌面通知"
+
+msgid "For new mail and errors, while the window is in the background."
+msgstr "在視窗位於背景時，針對新郵件與錯誤顯示通知。"
+
+msgid "Show sender and subject"
+msgstr "顯示寄件者與主旨"
+
+msgid "Read receipts"
+msgstr "讀取回條"
+
+msgid "When someone opens mail you asked a receipt for."
+msgstr "當他人開啟您要求回條的郵件時。"
+
+msgid "Sound for new mail"
+msgstr "新郵件的提示音"
+
+msgid "Also play while Buzón is in front"
+msgstr "Buzón 位於最前方時也播放"
+
+msgid "Notification Buttons"
+msgstr "通知按鈕"
+
+msgid "Up to three buttons on a notification about one message."
+msgstr "關於單封郵件的通知最多可有三個按鈕。"
+
+msgid "Show sender avatars"
+msgstr "顯示寄件者頭像"
+
+msgid "Sent mail uses your account circle"
+msgstr "寄件備份使用您的帳號圓圈"
+
+msgid "The account's picture or emoji, as in the sidebar."
+msgstr "帳號的圖片或表情符號，與側邊欄相同。"
+
+msgid "Automatic uses single lines in wide windows."
+msgstr "「自動」在寬視窗中使用單行。"
+
+msgid "Resize the list with the window"
+msgstr "隨視窗調整清單大小"
+
+msgid "Off, it keeps its width and the reader resizes."
+msgstr "關閉時，清單會保持寬度，由閱讀窗格調整大小。"
+
+msgid "Off also stops downloading previews."
+msgstr "關閉時也會停止下載預覽。"
+
+msgid "Group by date"
+msgstr "依日期分組"
+
+msgid "Gives the subject its full width."
+msgstr "讓主旨佔滿整個寬度。"
+
+msgid "Search field position"
+msgstr "搜尋欄位位置"
+
+msgid "Selection bar position"
+msgstr "選取列位置"
+
+msgid "Tint tagged messages"
+msgstr "為已標籤的郵件上色"
+
+msgid "In the color of its first tag."
+msgstr "以其第一個標籤的顏色顯示。"
+
+msgid "Swipe actions"
+msgstr "滑動動作"
+
+msgid ""
+"Left deletes, right archives. Drag with the mouse or swipe with two fingers."
+msgstr "向左刪除，向右封存。可用滑鼠拖曳，或以兩指滑動。"
+
+msgid "Reverse swipe directions"
+msgstr "反轉滑動方向"
+
+msgid "Trackpad swipe sensitivity"
+msgstr "觸控板滑動靈敏度"
+
+msgid "Raise it if swipes stop short. Mouse drags are unaffected."
+msgstr "若滑動未能完整滑出，請調高此值。滑鼠拖曳不受影響。"
+
+msgid ""
+"For the single-line layout. Drag columns to reorder them or out to remove "
+"them. Due Date shows only for Microsoft 365 mail."
+msgstr ""
+"適用於單行版面。拖曳欄位可重新排序，拖出即可移除。到期日僅適用於 Microsoft "
+"365 郵件。"
+
+msgid "Fit columns to the list"
+msgstr "讓欄位符合清單寬度"
+
+msgid "Off, a narrow list scrolls sideways."
+msgstr "關閉時，較窄的清單會水平捲動。"
+
+msgid "Restore Defaults"
+msgstr "還原預設值"
+
+msgid "Buzón collects no telemetry and sends no analytics."
+msgstr "Buzón 不收集遙測資料，也不傳送分析資料。"
+
+msgid "Always load remote content"
+msgstr "一律載入遠端內容"
+
+msgid "Pre-load remote content for the next messages"
+msgstr "預先載入後續郵件的遠端內容"
+
+msgid "Remove trackers from links"
+msgstr "移除連結中的追蹤器"
+
+msgid "Warn when remote content is blocked"
+msgstr "封鎖遠端內容時發出警告"
+
+msgid "Off hides the banner. Remote content stays blocked."
+msgstr "關閉時會隱藏橫幅。遠端內容仍會被封鎖。"
+
+msgid "Warn when the addressing doesn't match"
+msgstr "地址不符時發出警告"
+
+msgid "Use Gravatar when a contact has no photo"
+msgstr "聯絡人沒有照片時使用 Gravatar"
+
+msgid "Sends a hash of the sender's address to Gravatar."
+msgstr "會將寄件者地址的雜湊值傳送至 Gravatar。"
+
+msgid "Show sender logos"
+msgstr "顯示寄件者標誌"
+
+msgid "Send read receipts"
+msgstr "傳送讀取回條"
+
+#. Not "On This Computer": that names an account kind.
+msgid "Stored Mail"
+msgstr "已儲存的郵件"
+
+msgid "Encrypt stored mail"
+msgstr "加密已儲存的郵件"
+
+msgid "Encrypt Stored Mail?"
+msgstr "要加密已儲存的郵件嗎？"
+
+msgid ""
+"Mail stored on this computer will be encrypted at the next start which can "
+"take a few minutes. Earlier versions of the app cannot open it. Turn this "
+"setting off and restart before going back to an older version."
+msgstr ""
+"保存在此電腦上的郵件將於下次啟動時加密，這可能需要幾分鐘。舊版應用程式將無法"
+"開啟它。若要改回舊版，請先關閉此設定並重新啟動。"
+
+msgid "Encrypt"
+msgstr "加密"
+
+msgid "Open at startup"
+msgstr "啟動時開啟"
+
+msgid "Accounts in the sidebar"
+msgstr "側邊欄中的帳號"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr "關閉時只保留統一區段。可用 Ctrl+Shift+A 或主選單切換。"
+
+msgid "Folder order"
+msgstr "資料夾順序"
+
+msgid "Dragging a folder switches to Custom Order."
+msgstr "拖曳資料夾即會切換為自訂順序。"
+
+msgid "Chevron placement"
+msgstr "箭頭位置"
+
+msgid "When off, only its chevron or a double click activates the fold."
+msgstr "關閉時，只有箭頭或按兩下才會觸發收合。"
+
+msgid "Show Attachments Browser"
+msgstr "顯示附件瀏覽器"
+
+msgid "Browse every account's attachments in one place."
+msgstr "在同一處瀏覽每個帳號的附件。"
+
+msgid "Hovering the icon rail floats the full sidebar out."
+msgstr "將游標停在圖示列上，即會浮出完整側邊欄。"
+
+msgid "Remember the sidebar layout"
+msgstr "記住側邊欄版面配置"
+
+msgid "Off starts every launch folded up."
+msgstr "關閉時，每次啟動都會收合。"
+
+msgid "Remember icon rail state"
+msgstr "記住圖示列狀態"
+
+msgid "Highlight only new unread mail"
+msgstr "只強調新的未讀郵件"
+
+msgid "A count turns grey once you have looked at the folder."
+msgstr "查看過資料夾後，數字會變灰。"
+
+msgid "Shown only with more than one account."
+msgstr "只有在多個帳號時顯示。"
+
+msgid "Shown only while mail is snoozed."
+msgstr "只有在有郵件已延後時顯示。"
+
+msgid "Shown on the unified rows while they are folded up."
+msgstr "統一項目收合時會在這裡顯示。"
+
+msgid "Section style"
+msgstr "區段樣式"
+
+msgid "Filters placement"
+msgstr "篩選器位置"
+
+msgid "Tags placement"
+msgstr "標籤位置"
+
+msgid "Favorites placement"
+msgstr "我的最愛位置"
+
+msgid "Icon rail"
+msgstr "圖示列"
+
+msgid "The count stays in the tooltip."
+msgstr "數字仍會顯示在工具提示中。"
+
+msgid "Fold up expanded items"
+msgstr "收合展開的項目"
+
+msgid "The items below start folded up in the rail. Long-press to open one."
+msgstr "下列項目在圖示列中預設為收合。長按即可開啟其中一個。"
+
+msgid ""
+"Inside the Flatpak sandbox, links open through the desktop's chooser. \"Ask "
+"each time\" picks the browser per link with the option to remember it."
+msgstr ""
+"在 Flatpak 沙箱內，連結會透過桌面的選擇器開啟。「每次詢問」會在每個連結時選擇"
+"瀏覽器，並可選擇記住。"
+
+msgid "\"Ask each time\" lets the desktop ask before each link."
+msgstr "「每次詢問」會讓桌面在每個連結前詢問。"
+
+msgid "Not installed"
+msgstr "未安裝"
+
+msgid "Installed and loaded by Files"
+msgstr "已由「檔案」安裝並載入"
+
+msgid "Installed, but nautilus-python is missing"
+msgstr "已安裝，但缺少 nautilus-python"
+
+msgid "Installed. Restart Files to load it; it needs nautilus-python"
+msgstr "已安裝。請重新啟動「檔案」以載入；需要 nautilus-python"
+
+msgid "Installed, but from another version"
+msgstr "已安裝，但為其他版本"
+
+msgid "Measuring…"
+msgstr "正在計算…"
+
+msgid ""
+"Messages {bodies}, attachments {files}. {total} in all, with the message "
+"list."
+msgstr "郵件 {bodies}，附件 {files}。合計 {total}，包含郵件清單。"
+
+msgid "Could not install the extension"
+msgstr "無法安裝擴充功能"
+
+msgid "Remove downloaded mail?"
+msgstr "要移除已下載的郵件嗎？"
+
+msgid ""
+"Mail and attachments on this computer are removed and fetched again when "
+"opened. Nothing on the server changes."
+msgstr ""
+"此電腦上的郵件與附件將被移除，並於開啟時重新擷取。伺服器上的內容不會變更。"
+
+msgid "Could not remove the extension"
+msgstr "無法移除擴充功能"
+
+msgid "Could not restart Files"
+msgstr "無法重新啟動「檔案」"
+
+msgid "Other Font…"
+msgstr "其他字型…"
+
+msgid "Search Settings"
+msgstr "搜尋設定"
+
+msgid "No Results"
+msgstr "沒有結果"
+
+#. Translators: words the settings search finds the Contacts page by,
+#. separated by spaces; keep "CardDAV" and "LDAP".
+msgid ""
+"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
+"iCloud Google Microsoft vCard"
+msgstr ""
+"通訊錄 CardDAV LDAP 目錄 目錄 線上帳號 Nextcloud iCloud Google Microsoft "
+"vCard"
+
+msgid "System language — {language}"
+msgstr "系統語言 — {language}"
+
+msgid "Forget this word"
+msgstr "忘記此字詞"
+
+msgid "Print Message"
+msgstr "列印郵件"
+
+#. One-sentence description, directly under the version chip.
+msgid "The email client of the Nodalia suite"
+msgstr "Nodalia 套件的電子郵件用戶端"
+
+msgid ""
+"This is a beta build for trying upcoming changes early. Expect bugs and "
+"instability — please report anything broken on GitHub. It shares your "
+"accounts and mail with the stable Buzón install."
+msgstr ""
+"這是測試版，用來提早試用即將推出的變更。可能會有錯誤與不穩定的情況，請到 "
+"GitHub 回報任何故障。它與穩定版 Buzón 共用您的帳號與郵件。"
+
+msgid "Keyring Setup Help"
+msgstr "金鑰圈設定說明"
+
+msgid "Make account passwords persist on Linux Mint"
+msgstr "讓帳號密碼在 Linux Mint 上保留"
+
+msgid "Report an issue or feature request"
+msgstr "回報問題或提出功能需求"
+
+msgid "Source Code"
+msgstr "原始碼"
+
+msgid "License (GNU AGPL v3)"
+msgstr "授權條款（GNU AGPL v3）"
+
+msgid "Buy Me a Coffee"
+msgstr "請我喝杯咖啡"
+
+#. Contributors — people outside Hyprlab whose patches are in the app.
+msgid "Special thanks to these contributors"
+msgstr "特別感謝以下貢獻者"
+
+#. Translators — the same list, with the languages each one carried.
+msgid "Translated by"
+msgstr "翻譯者"
+
+#. Footer.
+msgid "© 2026 Hyprlab"
+msgstr "© 2026 Hyprlab"
+
+msgid "Buzón couldn’t save your password"
+msgstr "Buzón 無法儲存您的密碼"
+
+msgid "Keyring setup on Linux Mint"
+msgstr "Linux Mint 上的金鑰圈設定"
+
+msgid "Got it"
+msgstr "知道了"
+
+msgid "Could not save account: {e}"
+msgstr "無法儲存帳號：{e}"
+
+msgid "Could not import account: {e}"
+msgstr "無法匯入帳號：{e}"
+
+msgid "On This Computer is switched off"
+msgstr "「本機」已關閉"
+
+msgid "Could not start: {error}"
+msgstr "無法啟動：{error}"
+
+msgid "No activity yet."
+msgstr "尚無活動。"
+
+msgid "Message from an AI Agent"
+msgstr "來自 AI 代理程式的訊息"
+
+msgid "An AI agent prepared a message"
+msgstr "AI 代理程式已準備好一則訊息"
+
+msgid "Listed accounts"
+msgstr "已列出帳號"
+
+msgid "Listed folders"
+msgstr "已列出資料夾"
+
+msgid "Listed messages"
+msgstr "已列出郵件"
+
+msgid "Searched mail"
+msgstr "已搜尋郵件"
+
+msgid "Searched on the server"
+msgstr "已在伺服器上搜尋"
+
+msgid "Read a message"
+msgstr "已讀取郵件"
+
+msgid "Read a conversation"
+msgstr "已讀取對話"
+
+msgid "Listed attachments"
+msgstr "已列出附件"
+
+msgid "Read an attachment"
+msgstr "已讀取附件"
+
+msgid "Looked up contacts"
+msgstr "已查詢聯絡人"
+
+msgid "Prepared a message"
+msgstr "已準備郵件"
+
+msgid "Prepared a reply"
+msgstr "已準備回覆"
+
+msgid "Prepared a forward"
+msgstr "已準備轉寄"
+
+msgid "Changed read state"
+msgstr "已變更已讀狀態"
+
+msgid "Changed stars"
+msgstr "已變更星號"
+
+msgid "Listed tags"
+msgstr "已列出標籤"
+
+msgid "Changed tags"
+msgstr "已變更標籤"
+
+msgid "Moved messages"
+msgstr "已移動郵件"
+
+msgid "Archived messages"
+msgstr "已封存郵件"
+
+msgid "Moved messages to Trash"
+msgstr "已將郵件移至垃圾桶"
+
+msgid "Read the open conversation"
+msgstr "已讀取開啟中的對話"
+
+msgid "Listed open drafts"
+msgstr "已列出開啟中的草稿"
+
+msgid "Read an open draft"
+msgstr "已讀取開啟中的草稿"
+
+msgid "Suggested changes to a draft"
+msgstr "已對草稿提出修改建議"
+
+msgid "Refused or failed: {action}"
+msgstr "已拒絕或失敗：{action}"
+
+msgid "Delete the attachment from the server?"
+msgstr "要從伺服器刪除此附件嗎？"
+
+msgid ""
+"“{name}” will be removed from the message on the server. The rest of the "
+"message stays. This can’t be undone."
+msgstr "伺服器上的郵件將移除「{name}」，郵件其餘部分會保留。此操作無法復原。"
+
+msgid "Show Accounts"
+msgstr "顯示帳號"
+
+msgid "Reading Pane"
+msgstr "閱讀窗格"
+
+msgid "Focus Mode"
+msgstr "專注模式"
+
+msgid "Print Preview…"
+msgstr "列印預覽…"
+
+msgid "Print Message…"
+msgstr "列印郵件…"
+
+msgid "Use Template"
+msgstr "使用範本"
+
+msgid "Edit Template"
+msgstr "編輯範本"
+
+msgid "Reply All"
+msgstr "全部回覆"
+
+msgid "Edit as New Message"
+msgstr "以新郵件編輯"
+
+msgid "Remove Star"
+msgstr "移除星號"
+
+msgid "Mark as Read"
+msgstr "標示為已讀"
+
+msgid "Mark as Unread"
+msgstr "標示為未讀"
+
+msgid "Expand All Messages"
+msgstr "展開所有郵件"
+
+msgid "Collapse All Messages"
+msgstr "收合所有郵件"
+
+msgid "Back to My Fonts and Colors"
+msgstr "返回我的字型與顏色"
+
+msgid "Show Sender's Fonts and Colors"
+msgstr "顯示寄件者的字型與顏色"
+
+msgid "View Source"
+msgstr "檢視原始碼"
+
+msgid "Save as File…"
+msgstr "另存為檔案…"
+
+msgid "Add Sender to Contacts"
+msgstr "將寄件者加入聯絡人"
+
+msgid "Create Filter from Message…"
+msgstr "依郵件建立篩選器…"
+
+msgid "Create Event…"
+msgstr "建立行程…"
+
+msgid "Create Task…"
+msgstr "建立工作…"
+
+msgid "Not Spam"
+msgstr "非垃圾郵件"
+
+msgid "Move to Inbox"
+msgstr "移至收件匣"
+
+msgid "Mark as Spam"
+msgstr "標示為垃圾郵件"
+
+msgid "Move To…"
+msgstr "移至…"
+
+msgid "Copy To…"
+msgstr "複製到…"
+
+msgid "Archive"
+msgstr "封存"
+
+msgid "Snooze"
+msgstr "稍後提醒"
+
+msgid "Block Remote Content"
+msgstr "封鎖遠端內容"
+
+msgid "Show Remote Content"
+msgstr "顯示遠端內容"
+
+msgid "New Message"
+msgstr "新郵件"
+
+msgid "Buzón Address Book"
+msgstr "Buzón 通訊錄"
+
+msgid "Buzón cannot change this kind of group"
+msgstr "Buzón 無法變更這類群組"
+
+msgid "On This Computer"
+msgstr "本機"
+
+msgid "CardDAV Address Book"
+msgstr "CardDAV 通訊錄"
+
+msgid "Enter the server's address."
+msgstr "請輸入伺服器位址。"
+
+msgid "“{text}” is not a server address."
+msgstr "「{text}」不是伺服器位址。"
+
+msgid "The address starts with https:// or http://."
+msgstr "位址須以 https:// 或 http:// 開頭。"
+
+msgid "Enter the password to sign in."
+msgstr "請輸入密碼以登入。"
+
+msgid "The server did not accept the user name or password."
+msgstr "伺服器不接受此使用者名稱或密碼。"
+
+msgid "The server's certificate could not be verified."
+msgstr "無法驗證伺服器的憑證。"
+
+msgid "The server's certificate could not be verified: {error}"
+msgstr "無法驗證伺服器的憑證：{error}"
+
+msgid "Could not connect to the server."
+msgstr "無法連線到伺服器。"
+
+msgid "{n} address book"
+msgid_plural "{n} address books"
+msgstr[0] "{n} 個通訊錄"
+
+msgid "{n} contact, kept by Buzón"
+msgid_plural "{n} contacts, kept by Buzón"
+msgstr[0] "{n} 位聯絡人，由 Buzón 保存"
+
+msgid "{books} · kept by GNOME Contacts and Evolution"
+msgstr "{books} · 由 GNOME 通訊錄與 Evolution 保存"
+
+msgid "Online account"
+msgstr "線上帳號"
+
+msgid "Contacts is switched off for this account in GNOME Online Accounts."
+msgstr "在 GNOME 線上帳號中已關閉此帳號的通訊錄。"
+
+msgid "Looking for address books…"
+msgstr "正在尋找通訊錄…"
+
+msgid "This address book is switched off in Evolution."
+msgstr "此通訊錄已在 Evolution 中關閉。"
+
+msgid "Evolution Data Server is not available"
+msgstr "Evolution Data Server 無法使用"
+
+msgid ""
+"The directory cannot be searched without signing in. Add a sign-in to it in "
+"Settings → Contacts."
+msgstr "未登入時無法搜尋此目錄。請在「設定 → 聯絡人」中為它新增登入資訊。"
+
+msgid "The directory did not accept the password."
+msgstr "目錄不接受此密碼。"
+
+msgid "The directory's certificate could not be verified."
+msgstr "無法驗證目錄的憑證。"
+
+msgid "The directory's certificate could not be verified: {error}"
+msgstr "無法驗證目錄的憑證：{error}"
+
+msgid ""
+"Could not connect to {server} over TLS. Check the server, the port and that "
+"it takes LDAPS."
+msgstr ""
+"無法透過 TLS 連線到 {server}。請檢查伺服器、連接埠，以及它是否支援 LDAPS。"
+
+msgid "Could not connect to {server}. Check the server and the port."
+msgstr "無法連線到 {server}。請檢查伺服器與連接埠。"
+
+msgid ""
+"Could not start StartTLS with {server}: the server does not offer it, or its "
+"certificate is not trusted."
+msgstr "無法與 {server} 啟動 StartTLS：伺服器未提供此功能，或其憑證不受信任。"
+
+msgid "Could not reach {server}. Check the server's name and the network."
+msgstr "無法連上 {server}。請檢查伺服器名稱與網路。"
+
+msgid "The directory needs a password. Add it in Settings → Contacts."
+msgstr "此目錄需要密碼。請在「設定 → 聯絡人」中新增。"
+
+msgid "{name} did not answer: {error}"
+msgstr "{name} 未回應：{error}"
+
+msgid "A contact needs a name, an email address or a phone number"
+msgstr "聯絡人至少需要姓名、電子郵件地址或電話號碼之一"
+
+msgid "The contact is too large"
+msgstr "聯絡人資料過大"
+
+msgid "UTF-16 files are not supported"
+msgstr "不支援 UTF-16 檔案"
+
+msgid "The file is not a text file"
+msgstr "此檔案不是文字檔"
+
+msgid "The file is larger than {size} MB"
+msgstr "檔案大於 {size} MB"
+
+msgid "{n} person, in Bcc"
+msgid_plural "{n} people, in Bcc"
+msgstr[0] "{n} 位收件者（密件副本）"
+
+msgid "{n} person"
+msgid_plural "{n} people"
+msgstr[0] "{n} 位收件者"
+
+msgid "Enable Console mode in Settings → System & Appearance"
+msgstr "請在「設定 → 系統與外觀」中啟用主控台模式"
+
+msgid ""
+"No templates yet. Save one from the composer's ⋯ menu with Save as Template."
+msgstr "尚無範本。請在撰寫視窗的 ⋯ 選單中選擇「另存為範本」來儲存。"
+
+msgid "New Message from Template"
+msgstr "從範本新增郵件"
+
+msgid "The new message starts as a copy of the template you pick."
+msgstr "新郵件會以您所選範本的副本開始。"
+
+msgid "Insert Template"
+msgstr "插入範本"
+
+msgid "The template goes in where the cursor is."
+msgstr "範本會插入游標所在位置。"
+
+msgid "Template saved to {folder} in {account}"
+msgstr "範本已儲存至 {account} 的 {folder}"
+
+msgid "Could not load the template."
+msgstr "無法載入範本。"
+
+msgid "Continue a Draft"
+msgstr "繼續編輯草稿"
+
+msgid "The files go into the draft you pick."
+msgstr "檔案會加入您選擇的草稿。"
+
+msgid "No drafts to continue."
+msgstr "沒有可繼續編輯的草稿。"
+
+msgid "Attach to This Draft"
+msgstr "附加到此草稿"
+
+msgid "No Drafts folder available for this account"
+msgstr "此帳號沒有可用的草稿資料夾"
+
+msgid "No Templates folder available for this account"
+msgstr "此帳號沒有可用的範本資料夾"
+
+msgid ""
+"The forward of filter {rule} was refused. The message was left where it is "
+"and will be tried again"
+msgstr "篩選器 {rule} 的轉寄遭拒。郵件保留原位，之後會再試一次"
+
+msgid "The forward of filter {rule} is waiting in the Outbox"
+msgstr "篩選器 {rule} 的轉寄正在寄件匣中等候"
+
+msgid "No filters to apply here yet"
+msgstr "這裡尚無可套用的篩選器"
+
+msgid "Applying Filters"
+msgstr "正在套用篩選器"
+
+msgid "Run in Background"
+msgstr "在背景執行"
+
+msgid "Looked at {n} message so far"
+msgid_plural "Looked at {n} messages so far"
+msgstr[0] "目前已檢查 {n} 封郵件"
+
+msgid "Matched {n} message"
+msgid_plural "Matched {n} messages"
+msgstr[0] "已符合 {n} 封郵件"
+
+msgid "Tagged {n} message"
+msgid_plural "Tagged {n} messages"
+msgstr[0] "已為 {n} 封郵件加上標籤"
+
+msgid "Filed {n} message away"
+msgid_plural "Filed {n} messages away"
+msgstr[0] "已將 {n} 封郵件歸檔"
+
+msgid "Folder {done} of {total}"
+msgstr "資料夾 {done}/{total}"
+
+msgid "started {n} forward"
+msgid_plural "started {n} forwards"
+msgstr[0] "已開始 {n} 則轉寄"
+
+msgid "marked {n} message as read"
+msgid_plural "marked {n} messages as read"
+msgstr[0] "已將 {n} 封郵件標示為已讀"
+
+msgid "deleted {n} message"
+msgid_plural "deleted {n} messages"
+msgstr[0] "已刪除 {n} 封郵件"
+
+msgid "Filters looked at {n} message, and it matched nothing"
+msgid_plural "Filters looked at {n} messages, and none of them matched"
+msgstr[0] "篩選器已檢查 {n} 封郵件，沒有任何符合"
+
+#. Matches that needed nothing: the rules had already done their
+#. work on an earlier sync (#201). Saying "none matched" here
+#. made working rules look broken.
+msgid "Filters looked at {n} message"
+msgid_plural "Filters looked at {n} messages"
+msgstr[0] "篩選器已檢查 {n} 封郵件"
+
+msgid ""
+"Filters matched {matched} of {n} message, and it was already tagged or filed"
+msgid_plural ""
+"Filters matched {matched} of {n} messages, and all of them were already "
+"tagged or filed"
+msgstr[0] "篩選器在 {n} 封郵件中符合 {matched} 封，且這些郵件已有標籤或已歸檔"
+
+msgid "Filters tagged {tagged} of {n} message"
+msgid_plural "Filters tagged {tagged} of {n} messages"
+msgstr[0] "篩選器已為 {n} 封郵件中的 {tagged} 封加上標籤"
+
+msgid "Filters filed {filed} of {n} message away"
+msgid_plural "Filters filed {filed} of {n} messages away"
+msgstr[0] "篩選器已將 {n} 封郵件中的 {filed} 封歸檔"
+
+msgid "Filters tagged {tagged} and filed {filed} of {n} message"
+msgid_plural "Filters tagged {tagged} and filed {filed} of {n} messages"
+msgstr[0] "篩選器已為 {n} 封郵件中的 {tagged} 封加上標籤，並將 {filed} 封歸檔"
+
+msgid "Filters Applied"
+msgstr "已套用篩選器"
+
+msgid "Unstar"
+msgstr "取消星號"
+
+msgid "Create a folder inside {name}."
+msgstr "在 {name} 內建立資料夾。"
+
+msgid "Create a new folder for this account."
+msgstr "為此帳號建立新資料夾。"
+
+msgid "New Folder"
+msgstr "新資料夾"
+
+msgid "Folder name"
+msgstr "資料夾名稱"
+
+msgid "Sub-folders keep their place under the new name."
+msgstr "子資料夾會保留在新名稱之下的位置。"
+
+msgid "A folder named {new_name} is already there."
+msgstr "已有名為 {new_name} 的資料夾。"
+
+msgid "Rename Folder"
+msgstr "重新命名資料夾"
+
+msgid ""
+"Its messages are moved to Trash and the folder is removed from the server. "
+"This cannot be undone."
+msgstr "其中的郵件將移至垃圾桶，並從伺服器移除此資料夾。此操作無法復原。"
+
+msgid "Empty “{name}”?"
+msgstr "要清空「{name}」嗎？"
+
+msgid ""
+"Every message in it will be erased from the server. This can’t be undone."
+msgstr "其中所有郵件都會從伺服器刪除。此操作無法復原。"
+
+msgid "Empty"
+msgstr "清空"
+
+msgid "Empty Trash in Every Account?"
+msgstr "要清空所有帳號的垃圾桶嗎？"
+
+msgid "Empty Junk in Every Account?"
+msgstr "要清空所有帳號的垃圾郵件嗎？"
+
+msgid ""
+"Every message in them will be erased from the server. This can’t be undone."
+msgstr "其中所有郵件都會從伺服器刪除。此操作無法復原。"
+
+msgid "This account can't have folders at the top level."
+msgstr "此帳號不能在最上層建立資料夾。"
+
+msgid "Folders on this account can't hold other folders."
+msgstr "此帳號的資料夾不能包含其他資料夾。"
+
+msgid "Create Folder"
+msgstr "建立資料夾"
+
+msgid "{name} can't hold other folders."
+msgstr "{name} 不能包含其他資料夾。"
+
+msgid "archive"
+msgstr "封存"
+
+msgid "trash"
+msgstr "垃圾桶"
+
+msgid "destination"
+msgstr "目的地"
+
+msgid "A folder can't be moved into itself."
+msgstr "資料夾不能移入它自己。"
+
+msgid "Move Folder"
+msgstr "移動資料夾"
+
+msgid "Attachments"
+msgstr "附件"
+
+msgid "Toggle sidebar"
+msgstr "切換側邊欄"
+
+msgid "Always do this (change it in Settings → System → GNOME Files)"
+msgstr "一律這樣做（可在「設定 → 系統 → GNOME 檔案」中變更）"
+
+msgid "Could not attach {names}: Buzón cannot read the file."
+msgid_plural "Could not attach {n} files (Buzón cannot read them): {names}"
+msgstr[0] "無法附加 {n} 個檔案（Buzón 無法讀取）：{names}"
+
+msgid "Send {n} file with Buzón"
+msgid_plural "Send {n} files with Buzón"
+msgstr[0] "以 Buzón 寄送 {n} 個檔案"
+
+msgid "{names} ({size}). What should the files go into?"
+msgstr "{names}（{size}）。要將這些檔案放入哪裡？"
+
+msgid "Reply to a Message…"
+msgstr "回覆郵件…"
+
+msgid "Continue a Draft…"
+msgstr "繼續編輯草稿…"
+
+msgid "Reply to a Message"
+msgstr "回覆郵件"
+
+msgid "The files go into a reply to the message you pick."
+msgstr "檔案會加入您選擇的郵件回覆中。"
+
+msgid "No messages to reply to yet."
+msgstr "尚無可回覆的郵件。"
+
+msgid "Reply With the Files"
+msgstr "以檔案回覆"
+
+msgid "Large files"
+msgstr "大型檔案"
+
+msgid ""
+"{names} is {size}, over the {limit} limit. Upload it to cloud storage and "
+"put a download link in the message instead?"
+msgid_plural ""
+"{names} add up to {size}, over the {limit} limit. Upload them to cloud "
+"storage and put download links in the message instead?"
+msgstr[0] ""
+"{names} 合計 {size}，超過 {limit} 的上限。要改為上傳至雲端儲存空間，並在郵件"
+"中放入下載連結嗎？"
+
+msgid "Attach Anyway"
+msgstr "仍要附加"
+
+msgid "Upload to Cloud Storage"
+msgstr "上傳至雲端儲存空間"
+
+msgid "The account has to connect before its folders can change."
+msgstr "帳號必須先連線，才能變更其資料夾。"
+
+msgid "This message carries no calendar file to open."
+msgstr "此郵件沒有可開啟的行事曆檔案。"
+
+msgid "This invitation names no organiser to answer."
+msgstr "此邀請未指定可回覆的主辦人。"
+
+msgid "Accepted: {subject}"
+msgstr "已接受：{subject}"
+
+msgid "Tentative: {subject}"
+msgstr "暫定：{subject}"
+
+msgid "Declined: {subject}"
+msgstr "已拒絕：{subject}"
+
+msgid "{name} has accepted this invitation."
+msgstr "{name} 已接受此邀請。"
+
+msgid "{name} has tentatively accepted this invitation."
+msgstr "{name} 已暫定接受此邀請。"
+
+msgid "{name} has declined this invitation."
+msgstr "{name} 已拒絕此邀請。"
+
+msgid "Your answer has been sent: accepted."
+msgstr "您的回覆已送出：已接受。"
+
+msgid "Your answer has been sent: maybe."
+msgstr "您的回覆已送出：暫定。"
+
+msgid "Your answer has been sent: declined."
+msgstr "您的回覆已送出：已拒絕。"
+
+msgid "Retry"
+msgstr "重試"
+
+msgid "Waiting for the keyring"
+msgstr "等待金鑰圈"
+
+msgid "Couldn’t read the password"
+msgstr "無法讀取密碼"
+
+msgid "The keyring gave an error for {accounts}: {error}"
+msgstr "金鑰圈回報 {accounts} 的錯誤：{error}"
+
+msgid "The keyring hasn’t answered for {accounts}. Mail connects once it does."
+msgstr "金鑰圈尚未回應 {accounts}。金鑰圈回應後，郵件才會連線。"
+
+msgid ""
+"Unlock the keyring, for example the Login keyring in Passwords and Keys."
+msgstr "請解鎖金鑰圈，例如「密碼與金鑰」中的登入金鑰圈。"
+
+msgid ""
+"Unlock the keyring, for example the Login keyring in Passwords and Keys, "
+"then choose Retry."
+msgstr "請解鎖金鑰圈（例如「密碼與金鑰」中的登入金鑰圈），然後選擇「重試」。"
+
+msgid "Date (Newest first)"
+msgstr "日期（最新在前）"
+
+msgid "Date (Oldest first)"
+msgstr "日期（最舊在前）"
+
+msgid "Sender (A–Z)"
+msgstr "寄件者（A–Z）"
+
+msgid "Subject (A–Z)"
+msgstr "主旨（A–Z）"
+
+msgid "Unread first"
+msgstr "未讀優先"
+
+msgid "Starred first"
+msgstr "加星號優先"
+
+msgid "Clear Dates"
+msgstr "清除日期"
+
+msgid "Any Date"
+msgstr "任何日期"
+
+msgid "{from} to {to}"
+msgstr "{from} 至 {to}"
+
+msgid "Since {date}"
+msgstr "自 {date} 起"
+
+msgid "Until {date}"
+msgstr "至 {date} 止"
+
+msgid "Use for All Folders"
+msgstr "套用到所有資料夾"
+
+msgid "Show only"
+msgstr "僅顯示"
+
+msgid "Clear Filters"
+msgstr "清除篩選"
+
+msgid "Dates"
+msgstr "日期"
+
+msgid "Sort and filter messages"
+msgstr "排序與篩選郵件"
+
+msgid "Filtered: {names}"
+msgstr "已篩選：{names}"
+
+msgid "Search Messages…"
+msgstr "搜尋郵件…"
+
+msgid "Sending {n} message…"
+msgid_plural "Sending {n} messages…"
+msgstr[0] "正在寄送 {n} 封郵件…"
+
+#. Each one that failed has said why already, and waits in the
+#. Outbox, a refused one included.
+msgid "Sent {n} of {total} message"
+msgid_plural "Sent {n} of {total} messages"
+msgstr[0] "已寄送 {total} 封中的 {n} 封"
+
+msgid "Sent {n} message"
+msgid_plural "Sent {n} messages"
+msgstr[0] "已寄送 {n} 封郵件"
+
+msgid "Show Outbox"
+msgstr "顯示寄件匣"
+
+msgid "Refresh or long-press for Status Bar"
+msgstr "重新整理，或長按以顯示狀態列"
+
+msgid "Copying one message to On This Computer…"
+msgid_plural "Copying {n} messages to On This Computer…"
+msgstr[0] "正在將 {n} 封郵件複製到本機…"
+
+msgid "Sending message…"
+msgstr "正在寄送郵件…"
+
+msgid "Sending “{subject}”…"
+msgstr "正在寄送「{subject}」…"
+
+msgid "Waiting to send"
+msgstr "等待寄送"
+
+msgid "Move around"
+msgstr "移動"
+
+msgid "Next message"
+msgstr "下一封郵件"
+
+msgid "Previous message"
+msgstr "上一封郵件"
+
+msgid "Open the selected message"
+msgstr "開啟選取的郵件"
+
+msgid "Back to the message list"
+msgstr "返回郵件清單"
+
+msgid "Open or fold a conversation in the list"
+msgstr "在清單中展開或收合對話"
+
+msgid "Next message in the conversation"
+msgstr "對話中的下一封郵件"
+
+msgid "Previous message in the conversation"
+msgstr "對話中的上一封郵件"
+
+msgid "Act on a message"
+msgstr "處理郵件"
+
+msgid "Reply to all"
+msgstr "全部回覆"
+
+msgid "Delete permanently, without going to Trash"
+msgstr "永久刪除，不移至垃圾桶"
+
+msgid "Mark as spam"
+msgstr "標示為垃圾郵件"
+
+msgid "Star or unstar"
+msgstr "加上或取消星號"
+
+msgid "Mark read or unread"
+msgstr "標示為已讀或未讀"
+
+msgid "Select this row (for a bulk action)"
+msgstr "選取此列（用於批次操作）"
+
+msgid "Add or remove a tag (the first nine, in Settings order)"
+msgstr "加上或移除標籤（依設定順序的前九個）"
+
+msgid "Remove every tag"
+msgstr "移除所有標籤"
+
+msgid "Print the message you are reading"
+msgstr "列印您正在閱讀的郵件"
+
+msgid "Preview it as a PDF first"
+msgstr "先以 PDF 預覽"
+
+msgid "Writing"
+msgstr "撰寫"
+
+msgid "Compose"
+msgstr "撰寫"
+
+msgid "New message from a template"
+msgstr "從範本建立新郵件"
+
+msgid "Send the message you are writing"
+msgstr "寄送正在撰寫的郵件"
+
+msgid "Go to To, Cc or Bcc, showing the row"
+msgstr "前往收件者、副本或密件副本欄位，並顯示該列"
+
+msgid "Back out of a reply and return to the list"
+msgstr "放棄回覆並返回清單"
+
+msgid "Emoji chooser, at the cursor"
+msgstr "在游標處開啟表情符號選擇器"
+
+msgid "New paragraph (Return starts a new line, unless Settings swaps them)"
+msgstr "新段落（按 Return 換行，除非設定中已互換）"
+
+msgid "Bold, italic, underline"
+msgstr "粗體、斜體、底線"
+
+msgid "Preview the highlighted attachment"
+msgstr "預覽反白的附件"
+
+msgid "Open the highlighted attachment"
+msgstr "開啟反白的附件"
+
+msgid "Previous or next in the gallery's preview"
+msgstr "在圖庫預覽中切換上一張或下一張"
+
+msgid "Close the gallery's preview"
+msgstr "關閉圖庫預覽"
+
+msgid "Everything else"
+msgstr "其他"
+
+msgid "Undo the last action, or the last edit while you are writing"
+msgstr "復原上一個動作；撰寫時則復原上一次編輯"
+
+msgid "Redo it (Ctrl+Y does the same)"
+msgstr "重做（Ctrl+Y 亦同）"
+
+msgid "Reveal the status bar (also: long-press Refresh)"
+msgstr "顯示狀態列（也可長按重新整理）"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "顯示或隱藏側邊欄中的帳號"
+
+msgid "Focus Mode on or off"
+msgstr "開啟或關閉專注模式"
+
+msgid "Fullscreen on or off"
+msgstr "開啟或關閉全螢幕"
+
+msgid "Reading pane right of the list, below it, or off"
+msgstr "閱讀窗格：置於清單右側、下方或關閉"
+
+msgid "Message zoom in or out"
+msgstr "郵件放大或縮小"
+
+msgid "Message zoom back to the default"
+msgstr "郵件縮放還原為預設值"
+
+msgid "Search the Settings window, when it is open"
+msgstr "在設定視窗開啟時搜尋設定"
+
+msgid "Console mode (when enabled in Settings)"
+msgstr "主控台模式（需在設定中啟用）"
+
+msgid "Close the window (background sync keeps running)"
+msgstr "關閉視窗（背景同步會繼續執行）"
+
+msgid "Quit Buzón entirely"
+msgstr "完全結束 Buzón"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "命令面板：搜尋動作、資料夾與標籤"
+
+msgid "Command palette, actions only"
+msgstr "命令面板（僅動作）"
+
+msgid "This list"
+msgstr "此清單"
+
+msgid ""
+"Move down or up the list without opening; while reading, open the next or "
+"previous conversation"
+msgstr "在清單中上下移動但不開啟；閱讀時則開啟下一或上一個對話"
+
+msgid "Open the message the cursor is on"
+msgstr "開啟游標所在的郵件"
+
+msgid "Close the conversation, back to the list"
+msgstr "關閉對話，返回清單"
+
+msgid "Next or previous message in the conversation"
+msgstr "對話中的下一封或上一封郵件"
+
+msgid "Expand or collapse every message of the conversation"
+msgstr "展開或收合對話中的所有郵件"
+
+msgid "Go to Inbox"
+msgstr "前往收件匣"
+
+msgid "Go to Starred"
+msgstr "前往加星號郵件"
+
+msgid "Go to Sent"
+msgstr "前往寄件備份"
+
+msgid "Go to Drafts"
+msgstr "前往草稿"
+
+msgid "Go to Archive"
+msgstr "前往封存"
+
+msgid "Go to Contacts"
+msgstr "前往聯絡人"
+
+msgid "Archive the conversation"
+msgstr "封存此對話"
+
+msgid "Archive the conversation and open the older one"
+msgstr "封存此對話並開啟較舊的一則"
+
+msgid "Archive the conversation and open the newer one"
+msgstr "封存此對話並開啟較新的一則"
+
+msgid "No PDF writer is available on this system"
+msgstr "此系統上沒有可用的 PDF 輸出工具"
+
+msgid "Page {page} of {pages}"
+msgstr "第 {page} 頁，共 {pages} 頁"
+
+msgid "Save as PDF…"
+msgstr "另存為 PDF…"
+
+msgid "No Preview"
+msgstr "沒有預覽"
+
+msgid "Save as PDF"
+msgstr "另存為 PDF"
+
+msgid "Saved {name}"
+msgstr "已儲存 {name}"
+
+msgid "Could not save the PDF: {error}"
+msgstr "無法儲存 PDF：{error}"
+
+msgid "Filled in by Mail Merge"
+msgstr "由郵件合併填入"
+
+msgid "Custom…"
+msgstr "自訂…"
+
+msgid "Sans Serif"
+msgstr "無襯線"
+
+msgid "Monospace"
+msgstr "等寬"
+
+msgid "Grammar check failed: {error}"
+msgstr "文法檢查失敗：{error}"
+
+msgid "No suggestions"
+msgstr "沒有建議"
+
+msgid "Spelling Language"
+msgstr "拼字語言"
+
+msgid "Preformatted"
+msgstr "預先格式化"
+
+msgid "Bulleted list"
+msgstr "項目符號清單"
+
+msgid "Numbered list"
+msgstr "編號清單"
+
+msgid "Decrease indent"
+msgstr "減少縮排"
+
+msgid "Increase indent"
+msgstr "增加縮排"
+
+msgid "Insert link"
+msgstr "插入連結"
+
+msgid "Insert emoji"
+msgstr "插入表情符號"
+
+msgid "Insert picture"
+msgstr "插入圖片"
+
+msgid "Clear formatting"
+msgstr "清除格式"
+
+msgid "Paragraph style"
+msgstr "段落樣式"
+
+msgid "Text color"
+msgstr "文字顏色"
+
+msgid "Highlight"
+msgstr "反白"
+
+msgid "No highlight"
+msgstr "無反白"
+
+msgid "Fewer formatting tools"
+msgstr "較少格式化工具"
+
+msgid "More formatting tools"
+msgstr "更多格式化工具"
+
+msgid "Show or hide folders"
+msgstr "顯示或隱藏資料夾"
+
+msgid "Long-press to expand or collapse"
+msgstr "長按即可展開或收合"
+
+msgid "Show or hide labels"
+msgstr "顯示或隱藏標籤"
+
+msgid "Labels ({len})"
+msgstr "標籤（{len}）"
+
+msgid "Folders ({len})"
+msgstr "資料夾（{len}）"
+
+msgid "Sort Folders"
+msgstr "排序資料夾"
+
+msgid "Add Folder"
+msgstr "新增資料夾"
+
+msgid "Show or hide sub-folders"
+msgstr "顯示或隱藏子資料夾"
+
+msgid "Mark Inbox as Read"
+msgstr "將收件匣標示為已讀"
+
+msgid "New Folder…"
+msgstr "新資料夾…"
+
+msgid "Reset Folder Order"
+msgstr "重設資料夾順序"
+
+msgid "Account Settings…"
+msgstr "帳號設定…"
+
+msgid "Remove Account…"
+msgstr "移除帳號…"
+
+msgid "Follow Settings: {sort}"
+msgstr "跟隨設定：{sort}"
+
+msgid "Remove from Favorites"
+msgstr "從我的最愛移除"
+
+msgid "Add to Favorites"
+msgstr "加入我的最愛"
+
+msgid "Apply Filters"
+msgstr "套用篩選器"
+
+msgid "Edit Filter…"
+msgstr "編輯篩選器…"
+
+msgid "Rename Folder…"
+msgstr "重新命名資料夾…"
+
+msgid "Delete Folder…"
+msgstr "刪除資料夾…"
+
+msgid "Hide Folder"
+msgstr "隱藏資料夾"
+
+msgid "Empty Trash…"
+msgstr "清空垃圾桶…"
+
+msgid "Empty Junk…"
+msgstr "清空垃圾郵件…"
+
+msgid "Edit Tag…"
+msgstr "編輯標籤…"
+
+msgid "Add account"
+msgstr "新增帳號"
+
+msgid "Add first account"
+msgstr "新增第一個帳號"
+
+msgid "No accounts yet"
+msgstr "尚無帳號"
+
+msgid "New Message from Template…"
+msgstr "從範本新增郵件…"
+
+msgid "Show each inbox"
+msgstr "顯示每個收件匣"
+
+msgid "Show each account"
+msgstr "顯示每個帳號"
+
+msgid "Show each folder"
+msgstr "顯示每個資料夾"
+
+msgid "Show each tag"
+msgstr "顯示每個標籤"
+
+msgid "Show each smart folder"
+msgstr "顯示每個智慧型資料夾"
+
+msgid "Show each address book"
+msgstr "顯示每個通訊錄"
+
+msgid "Show or hide tags"
+msgstr "顯示或隱藏標籤"
+
+msgid "Edit Smart Folder…"
+msgstr "編輯智慧型資料夾…"
+
+msgid "Delete Smart Folder…"
+msgstr "刪除智慧型資料夾…"
+
+msgid ""
+"Uses a translation service under your own key. A message's text is sent only "
+"when you translate it."
+msgstr "使用您自己金鑰的翻譯服務。只有在您翻譯時，郵件內容才會被傳送。"
+
+msgid "Region (empty for a global resource)"
+msgstr "地區（全球資源請留空）"
+
+msgid "Translates a greeting to test the service."
+msgstr "翻譯一句問候語以測試服務。"
+
+msgid "Buzón's language ({language})"
+msgstr "Buzón 的語言（{language}）"
+
+msgid "Offer to translate"
+msgstr "提供翻譯"
+
+msgid ""
+"Messages in another language show a Translate button. The language is "
+"detected on this computer."
+msgstr "其他語言的郵件會顯示「翻譯」按鈕。語言會在此電腦上偵測。"
+
+msgid "Key (if the server asks for one)"
+msgstr "金鑰（若伺服器要求）"
+
+msgid "It works: “{sent}” came back as “{back}”."
+msgstr "運作正常：「{sent}」已回傳為「{back}」。"
+
+msgid "The sign-in window was closed."
+msgstr "登入視窗已關閉。"
+
+msgid "✓ {email} — added"
+msgstr "✓ {email} — 已新增"
+
+msgid "Add another email account"
+msgstr "新增另一個電子郵件帳號"
+
+msgid "Enter your email address, the client ID and both OAuth URLs first."
+msgstr "請先輸入您的電子郵件地址、用戶端 ID，以及兩個 OAuth 網址。"
+
+msgid "Sign In & Add"
+msgstr "登入並新增"
+
+msgid "Test & Add"
+msgstr "測試並新增"
+
+msgid "IMAP server"
+msgstr "IMAP 伺服器"
+
+msgid "IMAP port"
+msgstr "IMAP 連接埠"
+
+msgid "Enter your email address and password first."
+msgstr "請先輸入您的電子郵件地址與密碼。"
+
+msgid "Checking the connection…"
+msgstr "正在檢查連線…"
+
+msgid "✓ {email} — connected and added"
+msgstr "✓ {email} — 已連線並新增"
+
+msgid "{email} — mail server: {e}"
+msgstr "{email} — 郵件伺服器：{e}"
+
+msgid "{email} — sending (SMTP): {e}"
+msgstr "{email} — 寄送（SMTP）：{e}"
+
+msgid "✓ {email} — signed in and added"
+msgstr "✓ {email} — 已登入並新增"
+
+msgid ""
+"A clean, fast home for your mail.\n"
+"Let's set things up — it takes about a minute."
+msgstr ""
+"為您的郵件打造簡潔快速的家。\n"
+"讓我們開始設定吧，大約只需一分鐘。"
+
+msgid ""
+"Choosing another language restarts Buzón: it closes for a moment and this "
+"wizard comes back in that language."
+msgstr ""
+"選擇其他語言會重新啟動 Buzón：應用程式會暫時關閉，然後以該語言重新顯示此精"
+"靈。"
+
+msgid "Get Started"
+msgstr "開始使用"
+
+msgid "Import your online accounts"
+msgstr "匯入您的線上帳號"
+
+msgid ""
+"Mail accounts signed in under GNOME Settings → Online Accounts can be added "
+"here in one click. Google accounts are only supported through GNOME Online "
+"Accounts."
+msgstr ""
+"在 GNOME 設定 → 線上帳號 中登入的郵件帳號，可在此一鍵新增。Google 帳號僅支援"
+"透過 GNOME 線上帳號使用。"
+
+msgid "No mail accounts were found in Online Accounts."
+msgstr "在線上帳號中找不到郵件帳號。"
+
+msgid "Open Online Accounts…"
+msgstr "開啟線上帳號…"
+
+msgid "Scan Again"
+msgstr "重新掃描"
+
+msgid "Privacy, your way"
+msgstr "隱私，由您決定"
+
+msgid ""
+"Buzón sends no telemetry, ever. These control what leaves your machine while "
+"you read."
+msgstr ""
+"Buzón 絕不傳送遙測資料。以下設定可控制您閱讀郵件時有哪些資料會離開您的電腦。"
+
+msgid "Block remote images"
+msgstr "封鎖遠端圖片"
+
+msgid "Stops senders tracking when and where you open mail"
+msgstr "防止寄件者得知您何時、在何處開啟郵件"
+
+msgid "Fetch Gravatar portraits"
+msgstr "擷取 Gravatar 頭像"
+
+msgid "Asks gravatar.com about each sender's address"
+msgstr "向 gravatar.com 查詢每位寄件者的地址"
+
+msgid "Fetch sender logos"
+msgstr "擷取寄件者標誌"
+
+msgid "Looks up company icons for the message list"
+msgstr "查詢郵件清單中使用的公司圖示"
+
+msgid "Show message content in notifications"
+msgstr "在通知中顯示郵件內容"
+
+msgid "Off keeps senders and subjects off the lock screen"
+msgstr "關閉時，寄件者與主旨不會顯示在螢幕鎖定畫面上"
+
+msgid "Make it yours"
+msgstr "打造成您的樣子"
+
+msgid "A few popular choices — everything can be changed later in Settings."
+msgstr "幾項常見選擇 — 之後都可以在「設定」中變更。"
+
+msgid "Message text shown under each subject"
+msgstr "在每個主旨下顯示郵件內文"
+
+msgid "Sender avatars"
+msgstr "寄件者頭像"
+
+msgid "Colorful initials beside each message"
+msgstr "每封郵件旁顯示彩色首字母"
+
+msgid "Conversation view"
+msgstr "對話檢視"
+
+msgid "Group messages into threads"
+msgstr "將郵件依主題串接為群組"
+
+#. The app icon: the whole set as one sideways-scrolling row on its
+#. own card, the default ringed.
+msgid "Pick your app icon"
+msgstr "選擇應用程式圖示"
+
+msgid "You're all set"
+msgstr "一切就緒"
+
+msgid ""
+"Enjoy! If you encounter an issue or have a feature request,\n"
+"please open an issue on our <a href=\"{url}\">Github</a>."
+msgstr ""
+"祝您使用愉快！如果您遇到問題或有功能需求，\n"
+"請到我們的 <a href=\"{url}\">Github</a> 開啟一個 issue。"
+
+msgid "Welcome to Buzón"
+msgstr "歡迎使用 Buzón"
+
+msgid "Add your email account"
+msgstr "新增您的電子郵件帳號"
+
+msgid "Provider"
+msgstr "服務商"
+
+msgid "Your name"
+msgstr "您的姓名"
+
+msgid "Server details"
+msgstr "伺服器詳細資料"
+
+msgid "Filled in for known providers"
+msgstr "已為已知服務商填入"
+
+msgid "OAuth Client ID"
+msgstr "OAuth 用戶端 ID"
+
+msgid "OAuth Client Secret (optional)"
+msgstr "OAuth 用戶端密鑰（選填）"
+
+msgid "Authorization URL"
+msgstr "授權網址"
+
+msgid "Token URL"
+msgstr "權杖網址"
+
+msgid "Scopes (space-separated)"
+msgstr "範圍（以空格分隔）"
+
+msgid ""
+"Offline: there is no network connection. Mail syncs again once the network "
+"is back. Click to try now, or long-press for Status Bar"
+msgstr ""
+"離線：沒有網路連線。網路恢復後，郵件會重新同步。點擊即可立即嘗試，或長按以顯"
+"示狀態列"
+
+msgid ""
+"Could not read the password for {email} from the keyring ({e}). Buzón tries "
+"again at the next connection."
+msgstr "無法從金鑰圈讀取 {email} 的密碼（{e}）。Buzón 會在下次連線時再試一次。"
+
+msgid ""
+"no OpenPGP key of your own for {addr}; generate one under Settings, OpenPGP"
+msgstr "{addr} 沒有您自己的 OpenPGP 金鑰；請在「設定」→「OpenPGP」中產生一組"
+
+msgid "no OpenPGP key for {addr}"
+msgstr "沒有 {addr} 的 OpenPGP 金鑰"
+
+msgid "Could not save template: {e}"
+msgstr "無法儲存範本：{e}"
+
+msgid "Could not save draft: {e}"
+msgstr "無法儲存草稿：{e}"
+
+msgid "Saving template…"
+msgstr "正在儲存範本…"
+
+msgid "Saving draft…"
+msgstr "正在儲存草稿…"
+
+msgid "Syncing…"
+msgstr "正在同步…"
+
+msgid "Could not fetch mail: {e}"
+msgstr "無法擷取郵件：{e}"
+
+msgid "Could not load message: {e}"
+msgstr "無法載入郵件：{e}"
+
+msgid "Could not load attachments: {e}"
+msgstr "無法載入附件：{e}"
+
+msgid "Could not reach the server"
+msgstr "無法連上伺服器"
+
+msgid "unknown folder"
+msgstr "未知的資料夾"
+
+msgid "Could not move message: {e}"
+msgstr "無法移動郵件：{e}"
+
+msgid "Could not mark as spam: {e}"
+msgstr "無法標示為垃圾郵件：{e}"
+
+msgid "Could not mark as not spam: {e}"
+msgstr "無法取消標示為垃圾郵件：{e}"
+
+msgid "Could not mark {len} messages as not spam: {e}"
+msgstr "無法取消 {len} 封郵件的垃圾郵件標示：{e}"
+
+msgid "Could not move messages: {e}"
+msgstr "無法移動郵件：{e}"
+
+msgid "Could not empty the folder: {e}"
+msgstr "無法清空資料夾：{e}"
+
+msgid "Undo failed: {e}"
+msgstr "復原失敗：{e}"
+
+msgid "Could not create folder: {e}"
+msgstr "無法建立資料夾：{e}"
+
+msgid "the folder it goes in is gone"
+msgstr "郵件要放入的資料夾已不存在"
+
+msgid "Could not rename folder: {e}"
+msgstr "無法重新命名資料夾：{e}"
+
+msgid "Could not delete folder: unknown folder"
+msgstr "無法刪除資料夾：未知的資料夾"
+
+msgid "Could not delete folder: {e}"
+msgstr "無法刪除資料夾：{e}"
+
+msgid "Removing the attachment…"
+msgstr "正在移除附件…"
+
+msgid "Could not remove the attachment: {e}"
+msgstr "無法移除附件：{e}"
+
+msgid ""
+"GNOME Online Accounts could not provide a sign-in token for {email}. Open "
+"Settings → Online Accounts and sign in again."
+msgstr ""
+"GNOME 線上帳號無法為 {email} 提供登入權杖。請開啟「設定 → 線上帳號」，然後重"
+"新登入。"
+
+msgid ""
+"Microsoft did not accept the saved sign-in for {email}. Open Buzón's "
+"Settings → Mail Accounts and sign in to it again."
+msgstr ""
+"Microsoft 不接受 {email} 已儲存的登入資訊。請開啟 Buzón 的「設定 → 郵件帳"
+"號」，然後重新登入。"
+
+msgid "The attachment is no longer in the message on the server"
+msgstr "此附件已不在伺服器上的郵件中"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "仍無法寄出「{subject}」：{e}"
+
+msgid "Could not load source: {e}"
+msgstr "無法載入原始碼：{e}"
+
+msgid "A Microsoft account can't receive mail from another account"
+msgstr "Microsoft 帳號無法接收來自其他帳號的郵件"
+
+msgid "“{folder}” is left out of search: {reason}"
+msgstr "「{folder}」已排除在搜尋之外：{reason}"
+
+msgid "Connecting to {host}…"
+msgstr "正在連線至 {host}…"
+
+msgid "Could not list folders: {e}"
+msgstr "無法列出資料夾：{e}"
+
+msgid "Connection failed: {e}"
+msgstr "連線失敗：{e}"
+
+msgid ""
+"This account has no IMAP server. Buzón can't use Exchange accounts from "
+"Online Accounts: remove it and add it as an IMAP or Microsoft 365 account."
+msgstr ""
+"此帳號沒有 IMAP 伺服器。Buzón 無法使用線上帳號中的 Exchange 帳號：請將其移"
+"除，並以 IMAP 或 Microsoft 365 帳號重新新增。"
+
+msgid "could not reach the server"
+msgstr "無法連上伺服器"
+
+msgid "the server's reply could not be read (it began: {reply})"
+msgstr "無法讀取伺服器的回覆（開頭為：{reply}）"
+
+msgid "Could not load {path}: {e}"
+msgstr "無法載入 {path}：{e}"
+
+msgid "This message was moved or deleted on the server."
+msgstr "此郵件已在伺服器上被移動或刪除。"
+
+msgid "Could not load conversation: {e}"
+msgstr "無法載入對話：{e}"
+
+msgid "Message sent, but saving to Sent failed: {e}"
+msgstr "郵件已寄出，但儲存到寄件備份失敗：{e}"
+
+msgid "Could not update message: {e}"
+msgstr "無法更新郵件：{e}"
+
+msgid "Could not change the star: {e}"
+msgstr "無法變更星號：{e}"
+
+msgid ""
+"This server does not store tags, so Buzón keeps them on this computer only"
+msgstr "此伺服器不儲存標籤，因此 Buzón 只將標籤保存在此電腦上"
+
+msgid "Could not tag message: {e}"
+msgstr "無法為郵件加上標籤：{e}"
+
+msgid "Could not mark folder read: {e}"
+msgstr "無法將資料夾標示為已讀：{e}"
+
+msgid ""
+"Gmail keeps a copy of every message in All Mail, so Buzón cannot remove an "
+"attachment there"
+msgstr ""
+"Gmail 會在「所有郵件」中保留每封郵件的副本，因此 Buzón 無法在那裡移除附件"
+
+msgid "Could not move {len} messages: {e}"
+msgstr "無法移動 {len} 封郵件：{e}"
+
+msgid "Could not delete permanently: {e}"
+msgstr "無法永久刪除：{e}"
+
+msgid "Could not move folder: {e}"
+msgstr "無法移動資料夾：{e}"
+
+msgid "Downloading attachments… {n} remaining"
+msgid_plural "Downloading attachments… {n} remaining"
+msgstr[0] "正在下載附件… 剩餘 {n} 個"
+
+msgid "IMAP connection stopped making progress"
+msgstr "IMAP 連線已停止回應"
+
+msgid "That folder is not on the server"
+msgstr "該資料夾不在伺服器上"
+
+msgid "Could not reach the JMAP server: {e}"
+msgstr "無法連上 JMAP 伺服器：{e}"
+
+msgid "Mail on this computer is not sent, and has no drafts"
+msgstr "此電腦上的郵件不會寄出，也沒有草稿"
+
+msgid "Mail is not sent from On This Computer: choose another From address"
+msgstr "「在此電腦上」的郵件無法寄出：請選擇其他寄件者地址"
+
+msgid "Could not import {path}: {e}"
+msgstr "無法匯入 {path}：{e}"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "正在匯入第 {done} 封（共 {total} 封）郵件…"
+
+msgid "A folder by that name already exists"
+msgstr "已存在同名的資料夾"
+
+msgid "The folder still holds mail"
+msgstr "資料夾中仍有郵件"
+
+msgid "That is not a folder name"
+msgstr "這不是有效的資料夾名稱"
+
+msgid "Could not store the message: {e}"
+msgstr "無法儲存郵件：{e}"
+
+msgid "Could not open the folders on this computer: {e}"
+msgstr "無法開啟此電腦上的資料夾：{e}"
+
+msgid "Reading {n} messages…"
+msgstr "正在讀取 {n} 封郵件…"
+
+#. Nothing failed: the message waits for the network, which the
+#. Refresh button already shows is down (#442).
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr "沒有網路連線。郵件會保留在寄件匣中，待連線恢復後寄出。"
+
+#. A merge's message the server would not take: retrying will
+#. not help unless it is edited, or the server's limit resets.
+msgid "Send failed: {e}. The message is in the Outbox."
+msgstr "寄送失敗：{e}。郵件已保留在寄件匣中。"
+
+msgid ""
+"Send failed: {e}. The message is in the Outbox and will be sent when the "
+"connection is back."
+msgstr "寄送失敗：{e}。郵件會保留在寄件匣中，待連線恢復後寄出。"
+
+msgid "Send failed: {e}"
+msgstr "寄送失敗：{e}"
+
+msgid "“{subject}” will be sent {when}"
+msgstr "「{subject}」將於 {when} 寄出"
+
+msgid "Could not schedule the message."
+msgstr "無法排程郵件。"
+
+msgid "Could not delete message: {e}"
+msgstr "無法刪除郵件：{e}"
+
+msgid "POP3 accounts don't support folders"
+msgstr "POP3 帳號不支援資料夾"
+
+msgid "A POP3 account can't receive mail from another account"
+msgstr "POP3 帳號無法接收來自其他帳號的郵件"
+
+msgid ""
+"POP3 cannot change a message on the server, so the attachment was not removed"
+msgstr "POP3 無法變更伺服器上的郵件，因此未移除附件"
+
+msgid "The message is signed or encrypted, and removing a file would break it"
+msgstr "此郵件已簽章或加密，移除檔案會使其損毀"
+
+msgid "The attachment is the whole message; delete the message instead"
+msgstr "此附件即整封郵件；請改為刪除郵件"
+
+msgid ""
+"You deleted an attachment from this message. The original MIME headers for "
+"the attachment were:"
+msgstr "您已從此郵件中刪除一個附件。該附件原始的 MIME 標頭為："
+
+msgid "no network connection"
+msgstr "沒有網路連線"
+
+msgid "runtime error: {e}"
+msgstr "執行階段錯誤：{e}"
+
+msgid "No contacts were found in the selected files"
+msgstr "在所選檔案中找不到聯絡人"
+
+msgid ""
+"Contacts imported: {added} new, {updated} updated, {skipped} skipped, "
+"{errors} damaged"
+msgstr ""
+"已匯入聯絡人：新增 {added} 位、更新 {updated} 位、略過 {skipped} 位、損毀 "
+"{errors} 位"
+
+msgid "Contacts imported: {added} new, {updated} updated"
+msgstr "已匯入聯絡人：新增 {added} 位、更新 {updated} 位"
+
+msgid "No address book available to add contacts"
+msgstr "沒有可用於新增聯絡人的通訊錄"
+
+msgid "Added to Contacts"
+msgstr "已新增至聯絡人"
+
+msgid "Added email to {name}"
+msgstr "已將電子郵件新增至 {name}"
+
+msgid "Already in Contacts ({name})"
+msgstr "已在聯絡人中（{name}）"
+
+msgid "Could not add contact: {e}"
+msgstr "無法新增聯絡人：{e}"
+
+msgid "No address book available"
+msgstr "沒有可用的通訊錄"
+
+msgid "Could not rename the address book: {e}"
+msgstr "無法重新命名通訊錄：{e}"
+
+msgid "{n} contact was not copied: {e}"
+msgid_plural "{n} contacts were not copied: {e}"
+msgstr[0] "有 {n} 位聯絡人未能複製：{e}"
+
+msgid "{n} contact was not moved: {e}"
+msgid_plural "{n} contacts were not moved: {e}"
+msgstr[0] "有 {n} 位聯絡人未能移動：{e}"
+
+msgid "Could not update contact: {e}"
+msgstr "無法更新聯絡人：{e}"
+
+msgid "Could not import contacts: {e}"
+msgstr "無法匯入聯絡人：{e}"
+
+msgid "Could not read: {files}"
+msgstr "無法讀取：{files}"
+
+msgid "Search filters"
+msgstr "搜尋篩選器"
+
+msgid ""
+"File or tag incoming mail automatically. Filters run on each Inbox as it "
+"syncs; Apply Now runs them over the mail already there."
+msgstr ""
+"自動為收到的郵件加上標籤或歸檔。篩選器會在每次收件匣同步時執行；「立即套用」"
+"則會對已存在的郵件執行。"
+
+msgid "Add Filter…"
+msgstr "新增篩選器…"
+
+msgid "Run every rule over the mail already in your inboxes"
+msgstr "對收件匣中已有的郵件執行所有規則"
+
+msgid "GNOME Online Account"
+msgstr "GNOME 線上帳號"
+
+msgid "Show in Buzón"
+msgstr "在 Buzón 中顯示"
+
+msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
+msgstr "關閉後會將其退回匯入清單。它仍會保留在 GNOME 線上帳號中。"
+
+msgid ""
+"Managed by GNOME Online Accounts. Its address, servers and password are "
+"changed in Settings → Online Accounts."
+msgstr ""
+"由 GNOME 線上帳號管理。其地址、伺服器與密碼需在「設定 → 線上帳號」中變更。"
+
+msgid "Mail Account"
+msgstr "郵件帳號"
+
+msgid "Display Name"
+msgstr "顯示名稱"
+
+msgid "Incoming Protocol"
+msgstr "收信協定"
+
+msgid "SMTP Server (optional)"
+msgstr "SMTP 伺服器（選填）"
+
+msgid "SMTP Port (default 587)"
+msgstr "SMTP 連接埠（預設 587）"
+
+msgid "Sign in with an API token"
+msgstr "使用 API 權杖登入"
+
+msgid "For servers, like Fastmail, that take a token instead of a password."
+msgstr "適用於 Fastmail 等以權杖取代密碼的伺服器。"
+
+msgid "Sign in with another app registration"
+msgstr "使用其他應用程式註冊登入"
+
+msgid "Client ID"
+msgstr "用戶端 ID"
+
+msgid "Tenant (common, organizations, consumers or an ID)"
+msgstr "租用戶（common、organizations、consumers 或 ID）"
+
+msgid "Redirect URI"
+msgstr "重新導向 URI"
+
+msgid "Sign In with Browser"
+msgstr "使用瀏覽器登入"
+
+msgid ""
+"Google and Microsoft sign in through GNOME Online Accounts. Sign in there, "
+"then reopen this window and switch the account on under GNOME Online "
+"Accounts."
+msgstr ""
+"Google 與 Microsoft 透過 GNOME 線上帳號登入。請在那裡登入，然後重新開啟此視"
+"窗，並在 GNOME 線上帳號中開啟該帳號。"
+
+msgid "Separate SMTP credentials"
+msgstr "獨立的 SMTP 認證"
+
+msgid "Off uses the credentials above."
+msgstr "關閉時使用上方的認證。"
+
+msgid "SMTP Username"
+msgstr "SMTP 使用者名稱"
+
+msgid "SMTP Password"
+msgstr "SMTP 密碼"
+
+msgid "Accept a certificate for another name"
+msgstr "接受其他名稱的憑證"
+
+msgid ""
+"For shared hosting. Turn on only when the connection test says the names "
+"differ."
+msgstr "適用於共用主機。只有在連線測試指出名稱不符時才開啟。"
+
+msgid "Show in All Inboxes"
+msgstr "顯示於所有收件匣"
+
+msgid "Also in the unified Starred, Sent, Drafts, Archive, Filters and Tags."
+msgstr "也會顯示於統一的加星號、寄件備份、草稿、封存、篩選器與標籤中。"
+
+msgid "Test Connection"
+msgstr "測試連線"
+
+msgid "Account accent color"
+msgstr "帳號強調色"
+
+msgid "Use my Gravatar"
+msgstr "使用我的 Gravatar"
+
+msgid "Sends gravatar.com a hash of the address."
+msgstr "會向 gravatar.com 傳送地址的雜湊值。"
+
+msgid "Circle shows"
+msgstr "圓圈顯示"
+
+msgid "Initials or emoji"
+msgstr "首字母或表情符號"
+
+msgid "Emoji"
+msgstr "表情符號"
+
+msgid "Instead of initials."
+msgstr "取代首字母。"
+
+msgid "Use initials"
+msgstr "使用首字母"
+
+msgid "Send-as aliases"
+msgstr "寄件別名"
+
+msgid "Extra names and addresses this account can send as."
+msgstr "此帳號可用於寄件的其他名稱與地址。"
+
+msgid "Add Alias…"
+msgstr "新增別名…"
+
+msgid "Signatures"
+msgstr "簽名"
+
+msgid ""
+"With more than one, the composer's signature button allows you to pick "
+"between them."
+msgstr "設定多個時，撰寫視窗的簽名按鈕可讓您在其中選擇。"
+
+msgid "Add Signature"
+msgstr "新增簽名"
+
+msgid "Import File…"
+msgstr "匯入檔案…"
+
+msgid "Delete Signature"
+msgstr "刪除簽名"
+
+msgid "Sender name"
+msgstr "寄件者名稱"
+
+msgid "Replaces the account's name in From. Aliases keep their own."
+msgstr "會取代 From 中的帳號名稱。別名則保留各自的名稱。"
+
+msgid "Start messages with this signature"
+msgstr "郵件開頭加上此簽名"
+
+msgid "Syncing"
+msgstr "同步"
+
+msgid "Turn off for servers that stall on push connections."
+msgstr "若伺服器在推送連線上停滯，請關閉此選項。"
+
+msgid "Empty Junk automatically"
+msgstr "自動清空垃圾郵件"
+
+msgid "Empty Trash automatically"
+msgstr "自動清空垃圾桶"
+
+msgid "Move list mail to Trash"
+msgstr "將郵件清單郵件移至垃圾桶"
+
+msgid ""
+"Inbox mail with an unsubscribe link older than this gets trashed unless it's "
+"starred."
+msgstr ""
+"收件匣中含有取消訂閱連結且早於此期限的郵件，除非已加星號，否則會被移至垃圾"
+"桶。"
+
+msgid "Keep mail cached"
+msgstr "保留郵件快取"
+
+msgid "Leaves out Trash, Junk and Drafts."
+msgstr "不包含垃圾桶、垃圾郵件與草稿。"
+
+msgid "Include attachments"
+msgstr "包含附件"
+
+msgid "Can consume a lot of hard drive space."
+msgstr "可能會佔用大量硬碟空間。"
+
+msgid "Copy mail to On This Computer"
+msgstr "將郵件複製到此電腦"
+
+msgid ""
+"Downloads copies of every message from every folder of this account to this "
+"computer (except Trash, Junk and Drafts) and stores them in On This Computer."
+msgstr ""
+"將此帳號每個資料夾中的每封郵件副本（垃圾桶、垃圾郵件與草稿除外）下載到此電"
+"腦，並保存在「此電腦上」中。"
+
+msgid "Import"
+msgstr "匯入"
+
+msgid "Mail already here is not imported again."
+msgstr "已在此處的郵件不會重新匯入。"
+
+msgid "Maildir folders"
+msgstr "Maildir 資料夾"
+
+msgid "Evolution's On This Computer, Dovecot and other Maildir trees."
+msgstr "Evolution 的「此電腦上」、Dovecot 及其他 Maildir 樹狀結構。"
+
+msgid "Mbox files"
+msgstr "Mbox 檔案"
+
+msgid "Thunderbird's folders and other mbox files."
+msgstr "Thunderbird 的資料夾與其他 mbox 檔案。"
+
+msgid "Microsoft 365"
+msgstr "Microsoft 365"
+
+msgid "Search the organization directory"
+msgstr "搜尋組織目錄"
+
+msgid "Suggests people from your organization as you type."
+msgstr "輸入時會建議組織中的人員。"
+
+msgid "Suggest only from this account"
+msgstr "只從此帳號建議"
+
+msgid "Suggestions come from the directory and this account's mail only."
+msgstr "建議僅來自目錄與此帳號的郵件。"
+
+msgid "Show sensitivity label names"
+msgstr "顯示敏感度標籤名稱"
+
+msgid "Shows a label's name when a message gives only its ID."
+msgstr "郵件只提供標籤 ID 時，會顯示標籤名稱。"
+
+msgid "Folder Order"
+msgstr "資料夾順序"
+
+msgid "The message is too long for the server."
+msgstr "郵件對伺服器來說太長了。"
+
+msgid "Too many requests: try again in a moment."
+msgstr "請求過多：請稍後再試。"
+
+msgid "The server refused the request (error {code})."
+msgstr "伺服器拒絕了此要求（錯誤 {code}）。"
+
+msgid "LanguageTool is not available for this computer."
+msgstr "此電腦無法使用 LanguageTool。"
+
+msgid "LanguageTool stopped unexpectedly."
+msgstr "LanguageTool 意外停止。"
+
+msgid "LanguageTool is not downloaded. Download it in Settings → Composing."
+msgstr "尚未下載 LanguageTool。請在「設定 → 撰寫」中下載。"
+
+msgid "LanguageTool could not be started: {e}"
+msgstr "無法啟動 LanguageTool：{e}"
+
+msgid "LanguageTool could not be started."
+msgstr "無法啟動 LanguageTool。"
+
+msgid "LanguageTool took too long to start."
+msgstr "LanguageTool 啟動逾時。"
+
+msgid "Enter the LanguageTool server's address in Settings → Composing."
+msgstr "請在「設定 → 撰寫」中輸入 LanguageTool 伺服器的位址。"
+
+msgid "Enter the server's address first."
+msgstr "請先輸入伺服器位址。"
+
+msgid ""
+"{reason} If your organization manages your account, an administrator can "
+"approve Buzón for everyone at {link}"
+msgstr ""
+"{reason} 若您的帳號由組織管理，管理員可以在 {link} 為所有人核准 Buzón。"
+
+msgid "The service's answer could not be read."
+msgstr "無法讀取服務的回應。"
+
+msgid "The service could not be reached: {e}"
+msgstr "無法連上服務：{e}"
+
+msgid "The service did not accept the key."
+msgstr "服務不接受此金鑰。"
+
+msgid "This month's allowance is used up."
+msgstr "本月的配額已用完。"
+
+msgid "The service refused the request (error {code})."
+msgstr "服務拒絕了此要求（錯誤 {code}）。"
+
+msgid "Enter the LibreTranslate server's address in Settings → Translation."
+msgstr "請在「設定 → 翻譯」中輸入 LibreTranslate 伺服器的位址。"
+
+msgid "Choose a translation service in Settings → Translation first."
+msgstr "請先在「設定 → 翻譯」中選擇翻譯服務。"
+
+msgid "No key for {service}: add one in Settings → Translation."
+msgstr "{service} 沒有金鑰：請在「設定 → 翻譯」中新增。"
+
+msgid "There is no text to translate."
+msgstr "沒有可翻譯的文字。"
+
+msgid "This message is too long to send for translation."
+msgstr "此郵件太長，無法送出翻譯。"
+
+msgid "This is too long to send for translation."
+msgstr "內容太長，無法送出翻譯。"
+
+msgid "Use this account in Buzón"
+msgstr "在 Buzón 中使用此帳號"
+
+msgid "GOA"
+msgstr "GOA"
+
+msgid "Buzón"
+msgstr "Buzón"
+
+msgid "Imported GNOME Online Account"
+msgstr "已匯入的 GNOME 線上帳號"
+
+msgid "Added directly in Buzón"
+msgstr "直接在 Buzón 中新增"
+
+msgid "Paused: Mail is switched off for this account in GNOME Settings"
+msgstr "已暫停：GNOME 設定中已關閉此帳號的郵件"
+
+msgid "Enable this account"
+msgstr "啟用此帳號"
+
+msgid "Forward to"
+msgstr "轉寄至"
+
+msgid "forwards to {to}"
+msgstr "轉寄至 {to}"
+
+msgid "marked as read"
+msgstr "標示為已讀"
+
+msgid "deleted for good"
+msgstr "永久刪除"
+
+msgid "Then"
+msgstr "接著"
+
+msgid "Add Action"
+msgstr "新增動作"
+
+msgid "Remove action"
+msgstr "移除動作"
+
+msgid "Addresses, separated by commas"
+msgstr "地址，以逗號分隔"
+
+msgid "Permanently deletes the message"
+msgstr "永久刪除郵件"
+
+msgid "Bring this folder back to the sidebar"
+msgstr "將此資料夾放回側邊欄"
+
+msgid "Sends through {host}"
+msgstr "透過 {host} 寄送"
+
+msgid "Sends through this account"
+msgstr "透過此帳號寄送"
+
+msgid "Remove this alias"
+msgstr "移除此別名"
+
+msgid "Kept on the server; change it in your provider's webmail."
+msgstr "保留在伺服器上；請在您的服務商網頁郵件中變更。"
+
+msgid "Edit Alias"
+msgstr "編輯別名"
+
+msgid "Add Alias"
+msgstr "新增別名"
+
+msgid ""
+"Will appear in the composer's From menu. Replies to mail sent here will come "
+"from this address."
+msgstr "會出現在撰寫視窗的「寄件者」選單中。寄至此地址的回覆會從此地址寄出。"
+
+msgid "Display name (optional)"
+msgstr "顯示名稱（選填）"
+
+msgid "Email address"
+msgstr "電子郵件地址"
+
+msgid "Sending"
+msgstr "寄送"
+
+msgid "Own SMTP server"
+msgstr "自有 SMTP 伺服器"
+
+msgid ""
+"Needed when this account's provider, such as Gmail, rewrites the sender."
+msgstr "當此帳號的服務商（例如 Gmail）會改寫寄件者時才需要。"
+
+msgid "SMTP server"
+msgstr "SMTP 伺服器"
+
+msgid "SMTP port"
+msgstr "SMTP 連接埠"
+
+msgid "SMTP username"
+msgstr "SMTP 使用者名稱"
+
+msgid "SMTP password"
+msgstr "SMTP 密碼"
+
+msgid "Server saves its own copy of sent mail"
+msgstr "伺服器會自行保存寄件備份"
+
+msgid "Only when this server files sent mail in this account."
+msgstr "只有當此伺服器會將寄件備份歸檔在此帳號中時才需要。"
+
+msgid "Test SMTP"
+msgstr "測試 SMTP"
+
+msgid "Names that share an address send through this account's server."
+msgstr "共用同一地址的名稱會透過此帳號的伺服器寄送。"
+
+msgid "Testing…"
+msgstr "測試中…"
+
+msgid "✓ SMTP: connected"
+msgstr "✓ SMTP：已連線"
+
+msgid "✗ SMTP: {e}"
+msgstr "✗ SMTP：{e}"
+
+msgid "Remove condition"
+msgstr "移除條件"
+
+msgid "Where"
+msgstr "位置"
+
+msgid "Match"
+msgstr "符合"
+
+msgid "Separate alternatives with commas."
+msgstr "以逗號分隔多個選項。"
+
+msgid "Text to match"
+msgstr "要符合的文字"
+
+msgid "Add Condition"
+msgstr "新增條件"
+
+msgid "Condition matching"
+msgstr "條件比對"
+
+msgid "All must match"
+msgstr "必須全部符合"
+
+msgid "Any one may match"
+msgstr "任一項符合即可"
+
+msgid "Condition {n}"
+msgstr "條件 {n}"
+
+msgid "Or where"
+msgstr "或位於"
+
+msgid "And where"
+msgstr "且位於"
+
+msgid "Microsoft 365 files its own copy in Sent Items; this cannot be changed."
+msgstr "Microsoft 365 會在「寄件備份」中保存自己的副本，此設定無法變更。"
+
+msgid "POP3 accounts have no server folders to save a copy in."
+msgstr "POP3 帳號在伺服器上沒有可保存副本的資料夾。"
+
+msgid ""
+"Only for an account added in Buzón with Microsoft 365 / Outlook as the "
+"provider, not from GNOME Online Accounts."
+msgstr ""
+"僅適用於在 Buzón 中以 Microsoft 365 / Outlook 為服務商新增的帳號，不適用於 "
+"GNOME 線上帳號。"
+
+msgid ""
+"Asks Microsoft for access. Some organizations need an administrator to "
+"approve it."
+msgstr "向 Microsoft 要求存取權限。部分組織需要管理員核准。"
+
+msgid "Choose a Picture"
+msgstr "選擇圖片"
+
+msgid ""
+"The certificate is for another name. If this server is the right one, turn "
+"on “Accept a certificate for another name” above and test again."
+msgstr ""
+"憑證是為另一個名稱核發的。若此伺服器正確，請開啟上方的「接受其他名稱的憑"
+"證」，然後再測試一次。"
+
+msgid "From address"
+msgstr "寄件者地址"
+
+msgid "From name"
+msgstr "寄件者名稱"
+
+msgid "To or Cc"
+msgstr "收件者或副本"
+
+msgid "Reply-To address"
+msgstr "回覆地址"
+
+msgid "Message body"
+msgstr "郵件內容"
+
+msgid "Sender is in Contacts"
+msgstr "寄件者在通訊錄中"
+
+msgid "Sender is not in Contacts"
+msgstr "寄件者不在通訊錄中"
+
+msgid "is exactly"
+msgstr "完全等於"
+
+msgid "starts with"
+msgstr "開頭為"
+
+msgid "ends with"
+msgstr "結尾為"
+
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " 或"
+
+#. Every condition, joined the way the rule combines them (#192).
+msgid " and "
+msgstr " 且"
+
+msgid ", tagged {tag}"
+msgstr "，並加上標籤 {tag}"
+
+msgid "Remove filter"
+msgstr "移除篩選器"
+
+msgid "Applying…"
+msgstr "正在套用…"
+
+msgid "Apply Now"
+msgstr "立即套用"
+
+msgid "Edit Filter"
+msgstr "編輯篩選器"
+
+msgid "Add Filter"
+msgstr "新增篩選器"
+
+msgid "Name (optional)"
+msgstr "名稱（選填）"
+
+msgid "Searched on the server; nothing is downloaded"
+msgstr "已在伺服器上搜尋；不會下載任何內容"
+
+msgid "From address when no Reply-To is set"
+msgstr "未設定回覆地址時使用的寄件者地址"
+
+msgid "Looks in the system address books and the Buzón book"
+msgstr "會搜尋系統通訊錄與 Buzón 通訊錄"
+
+msgid "Tag with"
+msgstr "加上標籤"
+
+msgid "Count unread mail"
+msgstr "計算未讀郵件"
+
+msgid "Include the folder's unread mail in the tray icon's unread count"
+msgstr "將資料夾中的未讀郵件計入通知區圖示的未讀數"
+
+msgid "After {n} day"
+msgid_plural "After {n} days"
+msgstr[0] "{n} 天後"
+
+msgid "API Token"
+msgstr "API 權杖"
+
+msgid "Server (host name or URL)"
+msgstr "伺服器（主機名稱或 URL）"
+
+msgid "Port (default 443)"
+msgstr "連接埠（預設 443）"
+
+msgid "Incoming Server"
+msgstr "收信伺服器"
+
+msgid "Port (IMAP 993 / POP3 995)"
+msgstr "連接埠（IMAP 993 / POP3 995）"
+
+msgid "Import Mbox Files"
+msgstr "匯入 Mbox 檔案"
+
+msgid "Import Maildir Folders"
+msgstr "匯入 Maildir 資料夾"
+
+msgid "Signed in as {address}, not {email}."
+msgstr "已以 {address} 登入，而非 {email}。"
+
+msgid "Enter a client ID (and endpoints for a custom provider) first"
+msgstr "請先輸入用戶端 ID（若為自訂服務商，還需輸入端點）"
+
+msgid "Complete the sign-in in the window that opened."
+msgstr "請在開啟的視窗中完成登入。"
+
+msgid "Opening browser… complete sign-in there."
+msgstr "正在開啟瀏覽器…請在瀏覽器中完成登入。"
+
+msgid "Opening browser… approve access to the directory there."
+msgstr "正在開啟瀏覽器…請在瀏覽器中核准對目錄的存取。"
+
+msgid "Approve access to the directory in the window that opened."
+msgstr "請在開啟的視窗中核准對目錄的存取。"
+
+msgid "Opening browser… approve access to the sensitivity labels there."
+msgstr "正在開啟瀏覽器…請在瀏覽器中核准對敏感度標籤的存取。"
+
+msgid "Approve access to the sensitivity labels in the window that opened."
+msgstr "請在開啟的視窗中核准對敏感度標籤的存取。"
+
+msgid "✓ Signed in. Save the account to finish."
+msgstr "✓ 已登入。請儲存帳號以完成設定。"
+
+msgid "Sign-in failed: {e}"
+msgstr "登入失敗：{e}"
+
+msgid "Access to the directory approved. Save the account to finish."
+msgstr "已核准對目錄的存取。請儲存帳號以完成設定。"
+
+msgid "Access to the directory was not approved: {e}"
+msgstr "未核准對目錄的存取：{e}"
+
+msgid "Access to the sensitivity labels approved. Save the account to finish."
+msgstr "已核准對敏感度標籤的存取。請儲存帳號以完成設定。"
+
+msgid "Access to the sensitivity labels was not approved: {e}"
+msgstr "未核准對敏感度標籤的存取：{e}"
+
+msgid "Drag to reorder them in the sidebar."
+msgstr "拖曳即可在側邊欄中重新排序。"
+
+msgid "Check GNOME Online Accounts for new accounts"
+msgstr "在 GNOME 線上帳號中檢查新帳號"
+
+msgid "Add Account…"
+msgstr "新增帳號…"
+
+msgid ""
+"Store mail in folders that live on this computer. Move or copy mail from any "
+"account to here."
+msgstr "將郵件保存在此電腦上的資料夾中。可將任何帳號的郵件移動或複製到此處。"
+
+msgid "GNOME Online Accounts"
+msgstr "GNOME 線上帳號"
+
+msgid "Mail accounts from GNOME Settings. Switch one on to use it."
+msgstr "來自 GNOME 設定的郵件帳號。開啟其中一個即可使用。"
+
+msgid "Smart Folders"
+msgstr "智慧型資料夾"
+
+msgid ""
+"Lists the messages that match its conditions. Shown in the sidebar under the "
+"unified rows."
+msgstr "列出符合其條件的郵件。顯示在側邊欄的統一項目下方。"
+
+msgid "Add Smart Folder…"
+msgstr "新增智慧型資料夾…"
+
+msgid "Searching…"
+msgstr "搜尋中…"
+
+msgid "Find Tags…"
+msgstr "尋找標籤…"
+
+msgid "No New Tags"
+msgstr "沒有新標籤"
+
+msgid "Every tag in your mailboxes is already set up here."
+msgstr "您郵件中的每個標籤都已在此設定完成。"
+
+msgid "Tags Found"
+msgstr "找到的標籤"
+
+msgid "{n} tags are in use in your mailboxes but not set up here."
+msgstr "您的郵件中有 {n} 個標籤正在使用，但尚未在此設定。"
+
+msgid "Import Selected"
+msgstr "匯入所選項目"
+
+msgid "Import All"
+msgstr "全部匯入"
+
+msgid "{n} messages"
+msgstr "{n} 封郵件"
+
+msgid "Toggles the tag on a message (with single-key shortcuts on)"
+msgstr "在郵件上切換此標籤（已開啟單鍵快速鍵時）"
+
+msgid "Remove tag"
+msgstr "移除標籤"
+
+msgid "Edit Tag"
+msgstr "編輯標籤"
+
+msgid "Keyword"
+msgstr "關鍵字"
+
+msgid ""
+"How the server stores the tag, without spaces. Thunderbird's built-in tags "
+"are $label1 to $label5."
+msgstr ""
+"伺服器儲存此標籤的方式（不含空白）。Thunderbird 內建標籤為 $label1 至 "
+"$label5。"
+
+msgid "Custom color…"
+msgstr "自訂顏色…"
+
+msgid "Tag Color"
+msgstr "標籤顏色"
+
+msgid "Needs an app password, not your login password."
+msgstr "需要應用程式密碼，而非登入密碼。"
+
+msgid "Enter your server details manually."
+msgstr "請手動輸入您的伺服器資訊。"
+
+msgid "Enter your provider's OAuth endpoints, then sign in."
+msgstr "請輸入您服務商的 OAuth 端點，然後登入。"
+
+msgid "Your JMAP server's address or session URL. No SMTP settings needed."
+msgstr "您的 JMAP 伺服器位址或工作階段 URL。不需要 SMTP 設定。"
+
+msgid "Signs in through your browser. No password needed."
+msgstr "透過瀏覽器登入。不需要密碼。"
+
+msgid "Requires Proton Mail Bridge running locally."
+msgstr "需要在本機執行 Proton Mail Bridge。"
+
+msgid ""
+"Signs in with an API token made in Fastmail under Privacy & Security, with "
+"access to mail and sending."
+msgstr ""
+"使用在 Fastmail 的「隱私權與安全性」中建立的 API 權杖登入，並具備郵件與寄送權"
+"限。"
+
+msgid "Your Stalwart server's address. No SMTP settings needed."
+msgstr "您的 Stalwart 伺服器位址。不需要 SMTP 設定。"
+
+msgid "Enable POP/IMAP access in GMX settings first."
+msgstr "請先在 GMX 設定中啟用 POP/IMAP 存取。"
+
+msgid "Google (Gmail)"
+msgstr "Google（Gmail）"
+
+msgid "Microsoft 365 / Outlook"
+msgstr "Microsoft 365 / Outlook"
+
+msgid "Proton Mail"
+msgstr "Proton Mail"
+
+msgid "Custom OAuth"
+msgstr "自訂 OAuth"
+
+msgid "Folders on this computer"
+msgstr "此電腦上的資料夾"
+
+msgid "IMAP/POP3 account"
+msgstr "IMAP/POP3 帳號"
+
+msgid "IMAP/POP3 account on {host}"
+msgstr "位於 {host} 的 IMAP/POP3 帳號"
+
+msgid "Mail account"
+msgstr "郵件帳號"
+
+msgid "Enter a client ID and sign in before saving"
+msgstr "儲存前請輸入用戶端 ID 並登入"
+
+msgid ""
+"Remove {name} from Buzón? Its folders and the mail in them stay on this "
+"computer, in {dir}, and come back if it is added again."
+msgstr ""
+"要從 Buzón 移除 {name} 嗎？其資料夾與其中的郵件會保留在此電腦的 {dir} 中，重"
+"新新增此帳號時會回來。"
+
+msgid "Edit HTML"
+msgstr "編輯 HTML"
+
+msgid "Edit the signature's HTML source"
+msgstr "編輯簽名的 HTML 原始碼"
+
+msgid "Follow Settings"
+msgstr "遵循設定"
+
+msgid "Signature {n}"
+msgstr "簽名 {n}"
+
+msgid "Import Signature"
+msgstr "匯入簽名"
+
+msgid "HTML and text files"
+msgstr "HTML 與文字檔"
+
+msgid "Could Not Read the File"
+msgstr "無法讀取檔案"
+
+msgid "All but Trash and Junk"
+msgstr "除垃圾桶與垃圾郵件外的全部"
+
+msgid "Remove smart folder"
+msgstr "移除智慧型資料夾"
+
+msgid "Inbox"
+msgstr "收件匣"
+
+msgid "Drafts"
+msgstr "草稿"
+
+msgid "Junk"
+msgstr "垃圾郵件"
+
+msgid "Trash"
+msgstr "垃圾桶"
+
+msgid "Starred"
+msgstr "已加星號"
+
+msgid "Not starred"
+msgstr "未加星號"
+
+msgid "Unread"
+msgstr "未讀"
+
+msgid "Has attachments"
+msgstr "有附件"
+
+msgid "Tagged"
+msgstr "已加標籤"
+
+msgid "Message preview"
+msgstr "郵件預覽"
+
+msgid "Edit Smart Folder"
+msgstr "編輯智慧型資料夾"
+
+msgid "Add Smart Folder"
+msgstr "新增智慧型資料夾"
+
+msgid "Those in the unified section."
+msgstr "位於統一區段中的郵件。"
+
+msgid "Folders"
+msgstr "資料夾"
+
+msgid "Any tag"
+msgstr "任何標籤"
+
+msgid "The preview each message has in the list"
+msgstr "每封郵件在清單中顯示的預覽"
+
+msgid "Save All Attachments"
+msgstr "全部儲存附件"
+
+msgid "Download…"
+msgstr "下載…"
+
+msgid "Show in Message"
+msgstr "在郵件中顯示"
+
+msgid "Delete from Server…"
+msgstr "從伺服器刪除…"
+
+msgid "Key imported"
+msgstr "已匯入金鑰"
+
+msgid ""
+"The key is in your keyring now. Trust it under Settings, OpenPGP, once you "
+"have checked its fingerprint with its owner."
+msgstr ""
+"金鑰現已在您的金鑰圈中。待您與其擁有者核對指紋後，可在「設定 → OpenPGP」中信"
+"任此金鑰。"
+
+msgid "Already in your keyring"
+msgstr "已在您的金鑰圈中"
+
+msgid "That key was imported before."
+msgstr "此金鑰先前已匯入過。"
+
+msgid "Could not import the key"
+msgstr "無法匯入金鑰"
+
+msgid "Import OpenPGP key"
+msgstr "匯入 OpenPGP 金鑰"
+
+msgid "Show the attachments"
+msgstr "顯示附件"
+
+msgid "Hide the attachments"
+msgstr "隱藏附件"
+
+msgid "{n} attachment"
+msgid_plural "{n} attachments"
+msgstr[0] "{n} 個附件"
+
+msgid "Thumbnail size"
+msgstr "縮圖大小"
+
+msgid "Sorted Z to A — switch to A to Z"
+msgstr "依 Z 至 A 排序 — 切換為 A 至 Z"
+
+msgid "Sorted A to Z — switch to Z to A"
+msgstr "依 A 至 Z 排序 — 切換為 Z 至 A"
+
+msgid "Show as thumbnails"
+msgstr "以縮圖顯示"
+
+msgid "Show as a list"
+msgstr "以清單顯示"
+
+msgid "Save All…"
+msgstr "全部儲存…"
+
+msgid "Save every attachment to a folder"
+msgstr "將每個附件儲存到資料夾"
+
+msgid "Save Attachment"
+msgstr "儲存附件"
+
+msgid "Open “{name}”?"
+msgstr "要開啟「{name}」嗎？"
+
+msgid ""
+"This attachment is a program or a script. Opening it can run it with your "
+"permissions. Open it only if you expected it and trust where it came from."
+msgstr ""
+"此附件是程式或指令碼。開啟它可能會以您的權限執行。僅在您預期收到此檔案，且信"
+"任其來源時才開啟。"
+
+msgid "Open Anyway"
+msgstr "仍要開啟"
+
+msgid "The file could not be opened"
+msgstr "無法開啟檔案"
+
+#. No Flatseal toggle can help here: portal access is not a
+#. permission, and the failure is inside the portal's own launcher.
+#. Offer the steps that actually work.
+msgid ""
+"The desktop portal reported: {error}\n"
+"\n"
+"• Download the file, then open it from Files\n"
+"• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
+msgstr ""
+"桌面入口回報：{error}\n"
+"\n"
+"• 下載檔案，然後從「檔案」開啟\n"
+"• 更新「xdg-desktop-portal」並重新登入，可能可以直接開啟"
+
+msgid "Go to Message"
+msgstr "前往郵件"
+
+msgid "Deleting…"
+msgstr "正在刪除…"
+
+#. Deliberately counts messages, not attachments: until a message has
+#. been described there is no telling how many files it holds.
+msgid "Indexing {n} messages…"
+msgstr "正在為 {n} 封郵件建立索引…"
+
+msgid "Loading more…"
+msgstr "正在載入更多…"
+
+msgid "{shown} of {total}"
+msgstr "{shown} / {total}"
+
+msgid "Search by sender, subject, type, filename…"
+msgstr "依寄件者、主旨、類型或檔名搜尋…"
+
+msgid "Loading attachments…"
+msgstr "正在載入附件…"
+
+msgid "No attachments"
+msgstr "沒有附件"
+
+msgid "Attachments from your inboxes will appear here."
+msgstr "來自您收件匣的附件會顯示在這裡。"
+
+msgid "No matching attachments"
+msgstr "沒有符合的附件"
+
+msgid ""
+"Try a different search, or check which accounts and folders the footer is "
+"pulling from."
+msgstr "請嘗試其他搜尋，或檢查頁尾正在從哪些帳號與資料夾擷取附件。"
+
+msgid "Thumbnail grid"
+msgstr "縮圖格狀檢視"
+
+msgid "Show only this account"
+msgstr "僅顯示此帳號"
+
+msgid "Folders to pull from"
+msgstr "要擷取的資料夾"
+
+msgid "Include Archive"
+msgstr "包含封存"
+
+msgid "Include other folders"
+msgstr "包含其他資料夾"
+
+msgid "Everything that is not an inbox or an archive"
+msgstr "所有非收件匣與封存的郵件"
+
+msgid "Pulling attachments from"
+msgstr "正在擷取附件的來源"
+
+msgid "Show only this type"
+msgstr "僅顯示此類型"
+
+msgid "All types"
+msgstr "所有類型"
+
+msgid "PDFs"
+msgstr "PDF"
+
+msgid "Documents"
+msgstr "文件"
+
+msgid "Archives"
+msgstr "封存檔"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Newest first"
+msgstr "最新在前"
+
+msgid "Oldest first"
+msgstr "最舊在前"
+
+msgid "Name (A–Z)"
+msgstr "名稱（A–Z）"
+
+msgid "Name (Z–A)"
+msgstr "名稱（Z–A）"
+
+msgid "Sender (Z–A)"
+msgstr "寄件者（Z–A）"
+
+msgid "Largest first"
+msgstr "最大者在前"
+
+msgid "Smallest first"
+msgstr "最小者在前"
+
+msgid "Type (A–Z)"
+msgstr "類型（A–Z）"
+
+msgid "Type (Z–A)"
+msgstr "類型（Z–A）"
+
+msgid "No preview available"
+msgstr "無法預覽"
+
+msgid "Open in the default app"
+msgstr "以預設應用程式開啟"
+
+msgid "Waiting for the Keyring"
+msgstr "等待金鑰圈"
+
+msgid ""
+"Mail stored on this computer is encrypted with a key stored in the keyring. "
+"Unlock the keyring if it asks."
+msgstr ""
+"儲存在此電腦上的郵件以儲存於金鑰圈中的金鑰加密。如果系統要求，請解鎖金鑰圈。"
+
+msgid ""
+"This happens once and can take a few minutes. If you quit, your mail is left "
+"as it was."
+msgstr "此步驟只需執行一次，可能需要幾分鐘。如果您結束程式，郵件將維持原狀。"
+
+msgid "Checking the copy"
+msgstr "正在檢查副本"
+
+msgid "Encrypting Stored Mail"
+msgstr "正在加密已儲存的郵件"
+
+msgid "Decrypting Stored Mail"
+msgstr "正在解密已儲存的郵件"
+
+msgid "Store Unencrypted…"
+msgstr "以未加密方式儲存…"
+
+msgid "Reset Cache…"
+msgstr "重設快取…"
+
+msgid "Try Again"
+msgstr "再試一次"
+
+msgid "Keyring Unavailable"
+msgstr "金鑰圈無法使用"
+
+msgid ""
+"Mail kept on this computer is encrypted with a key stored in the keyring, "
+"and the keyring is locked or did not answer. Unlock it, then try again."
+msgstr ""
+"保存在此電腦上的郵件以儲存於金鑰圈中的金鑰加密，而金鑰圈已鎖定或未回應。請解"
+"鎖後再試一次。"
+
+msgid "Mail Cache Key Missing"
+msgstr "缺少郵件快取金鑰"
+
+msgid ""
+"Mail kept on this computer is encrypted, and the keyring no longer holds its "
+"key. If the keyring was replaced, restore the old one and try again. "
+"Otherwise reset the cache to download your mail again."
+msgstr ""
+"保存在此電腦上的郵件已加密，但金鑰圈已不再保存其金鑰。若金鑰圈已被取代，請還"
+"原舊的金鑰圈後再試一次。否則請重設快取，以重新下載您的郵件。"
+
+msgid "Mail Cache Cannot Be Unlocked"
+msgstr "無法解鎖郵件快取"
+
+msgid ""
+"The key in the keyring does not open the mail kept on this computer. If the "
+"keyring was replaced, restore the old one and try again. Otherwise reset the "
+"cache to download your mail again."
+msgstr ""
+"金鑰圈中的金鑰無法開啟保存在此電腦上的郵件。若金鑰圈已被取代，請還原舊的金鑰"
+"圈後再試一次。否則請重設快取，以重新下載您的郵件。"
+
+msgid "Mail Cache Not Converted"
+msgstr "郵件快取未轉換"
+
+msgid ""
+"The mail kept on this computer could not be converted, and was left as it "
+"was. Check that the disk has free space, then try again."
+msgstr ""
+"保存在此電腦上的郵件無法轉換，因此維持原狀。請確認磁碟有可用空間，然後再試一"
+"次。"
+
+msgid "Mail Cache Unreadable"
+msgstr "郵件快取無法讀取"
+
+msgid ""
+"The mail kept on this computer could not be read. Try again, or reset the "
+"cache to download your mail again."
+msgstr ""
+"保存在此電腦上的郵件無法讀取。請再試一次，或重設快取以重新下載您的郵件。"
+
+msgid ""
+"Mail that exists only on this computer is lost: a POP3 account's mail, and "
+"unsent mail in the Outbox."
+msgstr ""
+"只存在於此電腦上的郵件將會遺失：POP3 帳號的郵件，以及寄件匣中尚未寄出的郵件。"
+
+msgid ""
+"Mail kept on this computer is deleted and downloaded again from the server."
+msgstr "保存在此電腦上的郵件將被刪除，並重新從伺服器下載。"
+
+msgid "Reset the Mail Cache?"
+msgstr "要重設郵件快取嗎？"
+
+msgid ""
+"Anyone who can read your files, or a backup of them, can then read the mail "
+"kept on this computer, including mail that is end-to-end encrypted on the "
+"server."
+msgstr ""
+"任何能讀取您檔案或其備份的人，都能讀取保存在此電腦上的郵件，包括伺服器上端對"
+"端加密的郵件。"
+
+msgid "Encryption can be turned back on in Settings → Privacy."
+msgstr "加密可以在「設定 → 隱私權」中重新開啟。"
+
+msgid ""
+"The encrypted cache cannot be opened without the keyring, so it is deleted "
+"and your mail is downloaded again."
+msgstr "若沒有金鑰圈，無法開啟加密的快取，因此將刪除它，並重新下載您的郵件。"
+
+msgid "Store Mail Unencrypted?"
+msgstr "要以未加密方式儲存郵件嗎？"
+
+msgid "Store Unencrypted"
+msgstr "以未加密方式儲存"
+
+msgid "New Event"
+msgstr "新活動"
+
+msgid "New Task"
+msgstr "新工作"
+
+msgid "Open in Calendar"
+msgstr "在行事曆中開啟"
+
+msgid "Task list"
+msgstr "工作清單"
+
+msgid "All day"
+msgstr "全天"
+
+msgid "Starts"
+msgstr "開始"
+
+msgid "Ends"
+msgstr "結束"
+
+msgid "Alarm"
+msgstr "提醒"
+
+msgid "Second alarm"
+msgstr "第二個提醒"
+
+msgid "{n} week before"
+msgid_plural "{n} weeks before"
+msgstr[0] "{n} 週前"
+
+msgid "{n} day before"
+msgid_plural "{n} days before"
+msgstr[0] "{n} 天前"
+
+msgid "{n} hour before"
+msgid_plural "{n} hours before"
+msgstr[0] "{n} 小時前"
+
+msgid "{n} minute before"
+msgid_plural "{n} minutes before"
+msgstr[0] "{n} 分鐘前"
+
+msgid "Due"
+msgstr "截止"
+
+msgid "Welcome to Buzón, formerly {old}"
+msgstr "歡迎使用 Buzón（原名 {old}）"
+
+msgid "Type three letters or more to search the directory."
+msgstr "輸入至少三個字母以搜尋目錄。"
+
+msgid "Nobody in the directory matches."
+msgstr "目錄中沒有符合的人員。"
+
+msgid "Remove from Group"
+msgstr "從群組中移除"
+
+msgid "Add to Group"
+msgstr "加入群組"
+
+msgid "Move to Address Book"
+msgstr "移至通訊錄"
+
+msgid "Open in GNOME Contacts"
+msgstr "在 GNOME 聯絡人中開啟"
+
+msgid "{n} Group Selected"
+msgid_plural "{n} Groups Selected"
+msgstr[0] "已選取 {n} 個群組"
+
+msgid "{n} Contact Selected"
+msgid_plural "{n} Contacts Selected"
+msgstr[0] "已選取 {n} 位聯絡人"
+
+msgid "Move to…"
+msgstr "移至…"
+
+msgid "Move to another address book"
+msgstr "移至其他通訊錄"
+
+msgid "Add a person by name or address"
+msgstr "依姓名或地址新增人員"
+
+msgid "No email address · {book}"
+msgstr "沒有電子郵件地址 · {book}"
+
+msgid "First name"
+msgstr "名字"
+
+msgid "Last name"
+msgstr "姓氏"
+
+msgid "Sort and filter contacts"
+msgstr "排序與篩選聯絡人"
+
+msgid "Import Contacts"
+msgstr "匯入聯絡人"
+
+msgid "vCard files"
+msgstr "vCard 檔案"
+
+msgid "Directories"
+msgstr "目錄"
+
+msgid "Has Photo"
+msgstr "有照片"
+
+msgid "Has Email"
+msgstr "有電子郵件"
+
+msgid "Has Phone"
+msgstr "有電話"
+
+msgid "Has Address"
+msgstr "有地址"
+
+msgid "Has Birthday"
+msgstr "有生日"
+
+msgid "Has Company"
+msgstr "有公司"
+
+msgid "Not in a Group"
+msgstr "不在任何群組中"
+
+msgid ""
+"This will remove the group {name} from your address book locally and on the "
+"server. The contacts are not removed."
+msgstr ""
+"這會將群組 {name} 從您的通訊錄中移除，包括本機與伺服器。聯絡人不會被移除。"
+
+msgid ""
+"This will remove the group {name} from your address book. The contacts are "
+"not removed."
+msgstr "這會將群組 {name} 從您的通訊錄中移除。聯絡人不會被移除。"
+
+msgid "Delete Group?"
+msgstr "要刪除群組嗎？"
+
+msgid ""
+"This will remove the contact {name} from your address book locally and on "
+"the server."
+msgstr "這會將聯絡人 {name} 從您的通訊錄中移除，包括本機與伺服器。"
+
+msgid "This will remove the contact {name} from your address book."
+msgstr "這會將聯絡人 {name} 從您的通訊錄中移除。"
+
+msgid "Delete Contact?"
+msgstr "要刪除聯絡人嗎？"
+
+msgid "Delete {n} Group?"
+msgid_plural "Delete {n} Groups?"
+msgstr[0] "要刪除 {n} 個群組嗎？"
+
+msgid ""
+"This will remove {n} group from your address books locally and on the "
+"server. The contacts are not removed."
+msgid_plural ""
+"This will remove {n} groups from your address books locally and on the "
+"server. The contacts are not removed."
+msgstr[0] ""
+"這會將 {n} 個群組從您的通訊錄中移除，包括本機與伺服器。聯絡人不會被移除。"
+
+msgid ""
+"This will remove {n} group from your address book. The contacts are not "
+"removed."
+msgid_plural ""
+"This will remove {n} groups from your address books. The contacts are not "
+"removed."
+msgstr[0] "這會將 {n} 個群組從您的通訊錄中移除。聯絡人不會被移除。"
+
+msgid "Delete {n} Contact?"
+msgid_plural "Delete {n} Contacts?"
+msgstr[0] "要刪除 {n} 位聯絡人嗎？"
+
+msgid ""
+"This will remove {n} contact from your address books locally and on the "
+"server."
+msgid_plural ""
+"This will remove {n} contacts from your address books locally and on the "
+"server."
+msgstr[0] "這會將 {n} 位聯絡人從您的通訊錄中移除，包括本機與伺服器。"
+
+msgid "This will remove {n} contact from your address book."
+msgid_plural "This will remove {n} contacts from your address books."
+msgstr[0] "這會將 {n} 位聯絡人從您的通訊錄中移除。"
+
+msgid "Import vCard files into the Buzón address book"
+msgstr "將 vCard 檔案匯入 Buzón 通訊錄"
+
+msgid "New contact or group"
+msgstr "新增聯絡人或群組"
+
+msgid "Loading Contacts…"
+msgstr "正在載入聯絡人…"
+
+msgid ""
+"Add a contact with the + button, or import vCard files. Contacts are kept in "
+"Buzón's own address book, and the address books of GNOME Contacts are listed "
+"here too."
+msgstr ""
+"使用 + 按鈕新增聯絡人，或匯入 vCard 檔案。聯絡人會保存在 Buzón 自己的通訊錄"
+"中，GNOME 聯絡人的通訊錄也會列在此處。"
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "搜尋聯絡人（Ctrl+F）"
+
+msgid "Edit contact"
+msgstr "編輯聯絡人"
+
+msgid "Insert in Text"
+msgstr "插入文字中"
+
+msgid "Upload to Cloud"
+msgstr "上傳至雲端"
+
+msgid "Attach to New Message"
+msgstr "附加至新郵件"
+
+msgid "Insert in New Message"
+msgstr "插入新郵件中"
+
+msgid "Share Link in New Message"
+msgid_plural "Share Links in New Message"
+msgstr[0] "在新郵件中分享連結"
+
+msgid "{n} file · {size}"
+msgid_plural "{n} files · {size}"
+msgstr[0] "{n} 個檔案 · {size}"
+
+msgid "Send as a normal attachment"
+msgid_plural "Send as normal attachments"
+msgstr[0] "以一般附件寄送"
+
+msgid "Place the picture where the cursor is"
+msgid_plural "Place the pictures where the cursor is"
+msgstr[0] "將圖片放在游標所在位置"
+
+msgid "Pictures insert where the cursor is placed, other files attach normally"
+msgstr "圖片會插入游標所在位置，其他檔案則以一般附件方式附加"
+
+msgid "Share a download link from {name}"
+msgstr "分享來自 {name} 的下載連結"
+
+msgid "Share a download link"
+msgstr "分享下載連結"
+
+msgid "Start a message with the file attached"
+msgid_plural "Start a message with the files attached"
+msgstr[0] "以附加檔案開始撰寫郵件"
+
+msgid "Start a message with the picture in the text"
+msgid_plural "Start a message with the pictures in the text"
+msgstr[0] "以文字中的圖片開始撰寫郵件"
+
+msgid ""
+"Start a message with the pictures in the text and the other files attached"
+msgstr "以文字中的圖片並附加其他檔案開始撰寫郵件"
+
+msgid "Start a message with a download link from {name}"
+msgid_plural "Start a message with download links from {name}"
+msgstr[0] "以來自 {name} 的下載連結開始撰寫郵件"
+
+msgid "Start a message with a download link"
+msgid_plural "Start a message with download links"
+msgstr[0] "以下載連結開始撰寫郵件"
+
+msgid "Search folders"
+msgstr "搜尋資料夾"
+
+msgid "Whole conversation"
+msgstr "整個對話"
+
+msgid "{n} message"
+msgid_plural "{n} messages"
+msgstr[0] "{n} 封郵件"
+
+msgid "Later today ({time})"
+msgstr "今天稍後（{time}）"
+
+msgid "Saturday morning ({time})"
+msgstr "週六早上（{time}）"
+
+msgid "Unsnooze"
+msgstr "取消稍後提醒"
+
+msgid "That time has passed"
+msgstr "該時間已過"
+
+msgid "Choose a time later than now."
+msgstr "請選擇晚於現在的時間。"
+
+msgid "the portal answered response code {code}"
+msgstr "入口回應了回應代碼 {code}"
+
+msgid "The link could not be opened"
+msgstr "無法開啟連結"
+
+#. No Flatseal toggle can help here: portal access is not a
+#. permission, and the failure is inside the portal's own launcher.
+msgid ""
+"The desktop portal reported: {error}\n"
+"\n"
+"• Right-click the link, copy it, and open it in your browser\n"
+"• Updating “xdg-desktop-portal” and logging back in may fix opening links "
+"directly"
+msgstr ""
+"桌面入口回報：{error}\n"
+"\n"
+"• 在連結上按右鍵，複製後在瀏覽器中開啟\n"
+"• 更新「xdg-desktop-portal」並重新登入，可能可以直接開啟連結"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current}／{total}"
+
+msgid "To needs the field that holds the address, such as {{Email}}."
+msgstr "「收件者」欄位需要保存地址的欄位，例如 {{Email}}。"
+
+msgid "No row has an address to send to."
+msgstr "沒有任何列含有可寄送的地址。"
+
+msgid "In {places}"
+msgstr "位於 {places}"
+
+msgid "Takes under a minute"
+msgstr "不到一分鐘即可完成"
+
+msgid "Takes about a minute"
+msgstr "約需一分鐘"
+
+msgid "Takes about {n} minute"
+msgid_plural "Takes about {n} minutes"
+msgstr[0] "約需 {n} 分鐘"
+
+msgid "Takes about {n} hour"
+msgid_plural "Takes about {n} hours"
+msgstr[0] "約需 {n} 小時"
+
+msgid "Mail Merge"
+msgstr "郵件合併"
+
+msgid "Send to"
+msgstr "寄送至"
+
+msgid "A CSV file"
+msgstr "CSV 檔案"
+
+msgid "CSV file"
+msgstr "CSV 檔案"
+
+msgid "Its first row names the fields."
+msgstr "第一列為欄位名稱。"
+
+msgid "Leave these fields empty"
+msgstr "將這些欄位留空"
+
+msgid "Limit sending rate"
+msgstr "限制寄送速率"
+
+msgid "per minute"
+msgstr "每分鐘"
+
+msgid "per hour"
+msgstr "每小時"
+
+msgid "{n} of {total}"
+msgstr "{n}／{total}"
+
+msgid "Not in {source}"
+msgstr "不在 {source} 中"
+
+msgid "{n} row has no address and is left out."
+msgid_plural "{n} rows have no address and are left out."
+msgstr[0] "有 {n} 列沒有地址，因此將被排除。"
+
+msgid "Send {n} Message"
+msgid_plural "Send {n} Messages"
+msgstr[0] "寄送 {n} 封郵件"
+
+msgid "Choose a CSV File"
+msgstr "選擇 CSV 檔案"
+
+msgid "CSV files"
+msgstr "CSV 檔案"
+
+msgid "The file could not be read: {error}"
+msgstr "無法讀取檔案：{error}"
+
+msgid "No Messages"
+msgstr "沒有郵件"
+
+msgid "No Matching Messages"
+msgstr "沒有符合的郵件"
+
+msgid "There's nothing here right now."
+msgstr "這裡目前沒有任何內容。"
+
+msgid "No message here passes the filters."
+msgstr "此處沒有任何郵件通過篩選條件。"
+
+msgid "Clear selection"
+msgstr "清除選取"
+
+#. The scope button beside it says where it looks.
+msgid "Search…"
+msgstr "搜尋…"
+
+msgid "Searching the server…"
+msgstr "正在搜尋伺服器…"
+
+msgid "Choose which folders to search"
+msgstr "選擇要搜尋的資料夾"
+
+msgid "Has Attachments"
+msgstr "有附件"
+
+msgid "Addressed to Me"
+msgstr "寄給我"
+
+msgid "From Contacts"
+msgstr "來自聯絡人"
+
+msgid "High Importance"
+msgstr "高重要性"
+
+msgid "Customize Columns…"
+msgstr "自訂欄位…"
+
+msgid "Remove Stars"
+msgstr "移除星號"
+
+msgid "Star Conversation"
+msgstr "為對話加上星號"
+
+msgid "Mark All as Read"
+msgstr "全部標示為已讀"
+
+msgid "Mark All as Unread"
+msgstr "全部標示為未讀"
+
+msgid "This Account (Except Trash & Junk)"
+msgstr "此帳號（不含垃圾桶與垃圾郵件）"
+
+msgid "All folders (except trash & junk)"
+msgstr "所有資料夾（不含垃圾桶與垃圾郵件）"
+
+msgid "Everywhere"
+msgstr "所有位置"
+
+msgid "This folder"
+msgstr "此資料夾"
+
+msgid "This Account"
+msgstr "此帳號"
+
+msgid "All folders"
+msgstr "所有資料夾"
+
+msgid ""
+"Every folder of this account, except Trash and Junk. A search started in "
+"Trash or Junk looks there too."
+msgstr ""
+"此帳號的每個資料夾（不含垃圾桶與垃圾郵件）。若在垃圾桶或垃圾郵件中開始搜尋，"
+"也會搜尋那裡。"
+
+msgid ""
+"Every folder of every account, except Trash and Junk. A search started in "
+"Trash or Junk looks there too."
+msgstr ""
+"每個帳號的每個資料夾（不含垃圾桶與垃圾郵件）。若在垃圾桶或垃圾郵件中開始搜"
+"尋，也會搜尋那裡。"
+
+msgid "Every folder of every account, Trash and Junk included."
+msgstr "每個帳號的每個資料夾，包括垃圾桶與垃圾郵件。"
+
+msgid "Only the folder or view the list is showing."
+msgstr "僅搜尋清單目前顯示的資料夾或檢視。"
+
+msgid "Every folder of this account, Trash and Junk included."
+msgstr "此帳號的每個資料夾，包括垃圾桶與垃圾郵件。"
+
+msgid "What this searches"
+msgstr "搜尋範圍"
+
+msgid "me"
+msgstr "我"
+
+msgid "Show conversation"
+msgstr "顯示對話"
+
+msgid "Drag to resize, double-click for the usual width"
+msgstr "拖曳以調整大小，按兩下可恢復一般寬度"
+
+msgid "High importance"
+msgstr "高重要性"
+
+msgid "Low importance"
+msgstr "低重要性"
+
+msgid "Forwarded"
+msgstr "已轉寄"
+
+msgid "Snoozed until {when}"
+msgstr "稍後提醒至 {when}"
+
+msgid "In {folder}"
+msgstr "位於 {folder}"
+
+msgid "Last 7 days"
+msgstr "過去 7 天"
+
+msgid "Last 14 days"
+msgstr "過去 14 天"
+
+msgid "Older"
+msgstr "較早"
+
+msgid "{n} conversation selected"
+msgid_plural "{n} conversations selected"
+msgstr[0] "已選取 {n} 個對話"
+
+msgid "{n} message selected"
+msgid_plural "{n} messages selected"
+msgstr[0] "已選取 {n} 封郵件"
+
+msgid "No draft selected"
+msgstr "未選取草稿"
+
+msgid "No message selected"
+msgstr "未選取郵件"
+
+msgid "The actions above the list apply to all of them."
+msgstr "清單上方的動作適用於所有選取項目。"
+
+msgid "Choose a draft from the list to edit it here."
+msgstr "從清單中選擇草稿，即可在此編輯。"
+
+msgid "Choose a message from the list to read it here."
+msgstr "從清單中選擇郵件，即可在此閱讀。"
+
+msgid "Remote content (images, trackers) is blocked to protect your privacy."
+msgstr "為保護您的隱私，已封鎖遠端內容（圖片、追蹤器）。"
+
+msgid "Always allow sender"
+msgstr "一律允許此寄件者"
+
+msgid "Find in message"
+msgstr "在郵件中尋找"
+
+msgid "{cur} of {total}"
+msgstr "{cur}／{total}"
+
+msgid "Close find"
+msgstr "關閉搜尋"
+
+msgid ""
+"Message zoom. Ctrl+ and Ctrl-, or Ctrl and the scroll wheel, change it; a "
+"click here, or Ctrl+0, puts it back to the default from Settings."
+msgstr ""
+"郵件縮放。按 Ctrl+ 與 Ctrl-，或按住 Ctrl 並滾動滑鼠滾輪即可變更；點擊此處或"
+"按 Ctrl+0，即可還原為「設定」中的預設值。"
+
+msgid ""
+"Show this message in light or dark mode. Other messages are not affected."
+msgstr "以淺色或深色模式顯示此郵件。其他郵件不受影響。"
+
+msgid "Light / Dark Mode"
+msgstr "淺色／深色模式"
+
+msgid ""
+"Reader View shows a message as its text alone, in one plain format, without "
+"the sender's layout, colors and fonts."
+msgstr ""
+"閱讀器檢視會以單一純文字格式，只顯示郵件的文字，不含寄件者的版面、顏色與字"
+"型。"
+
+msgid "Reader View"
+msgstr "閱讀器檢視"
+
+msgid "Show quoted text"
+msgstr "顯示引用文字"
+
+msgid "Hide quoted text"
+msgstr "隱藏引用文字"
+
+msgid "Copy Address"
+msgstr "複製地址"
+
+msgid "Double-click to open in a new window"
+msgstr "按兩下即可在新視窗中開啟"
+
+msgid "{n} recipient"
+msgid_plural "{n} recipients"
+msgstr[0] "{n} 位收件者"
+
+msgid "Hide recipients"
+msgstr "隱藏收件者"
+
+msgid "Show recipients"
+msgstr "顯示收件者"
+
+msgid "Click to open this message"
+msgstr "點擊即可開啟此郵件"
+
+msgid "Repeats daily"
+msgstr "每天重複"
+
+msgid "Repeats every {n} days"
+msgstr "每 {n} 天重複"
+
+msgid "Repeats weekly"
+msgstr "每週重複"
+
+msgid "Repeats every {n} weeks"
+msgstr "每 {n} 週重複"
+
+msgid "Repeats monthly"
+msgstr "每月重複"
+
+msgid "Repeats every {n} months"
+msgstr "每 {n} 個月重複"
+
+msgid "Repeats yearly"
+msgstr "每年重複"
+
+msgid "Repeats every {n} years"
+msgstr "每 {n} 年重複"
+
+msgid "Somebody answered this invitation."
+msgstr "有人回覆了此邀請。"
+
+msgid "{name} accepted this invitation."
+msgstr "{name} 已接受此邀請。"
+
+msgid "{name} answered maybe to this invitation."
+msgstr "{name} 回覆了暫定。"
+
+msgid "{name} declined this invitation."
+msgstr "{name} 已拒絕此邀請。"
+
+msgid "Meeting"
+msgstr "會議"
+
+msgid "Updated invitation"
+msgstr "已更新的邀請"
+
+msgid "Invitation"
+msgstr "邀請"
+
+msgid "Organised by {name}"
+msgstr "主辦人：{name}"
+
+msgid "{n} guest"
+msgid_plural "{n} guests"
+msgstr[0] "{n} 位與會者"
+
+msgid "This meeting has been called off."
+msgstr "此會議已取消。"
+
+msgid "You accepted this invitation."
+msgstr "您已接受此邀請。"
+
+msgid "You accepted this invitation on {date}."
+msgstr "您已於 {date} 接受此邀請。"
+
+msgid "You answered maybe to this invitation."
+msgstr "您已回覆暫定。"
+
+msgid "You answered maybe to this invitation on {date}."
+msgstr "您已於 {date} 回覆暫定。"
+
+msgid "You declined this invitation."
+msgstr "您已拒絕此邀請。"
+
+msgid "You declined this invitation on {date}."
+msgstr "您已於 {date} 拒絕此邀請。"
+
+msgid "Tells the organiser you will be there"
+msgstr "告知主辦人您會出席"
+
+msgid "Maybe"
+msgstr "暫定"
+
+msgid "Tells the organiser you might be there"
+msgstr "告知主辦人您可能會出席"
+
+msgid "Decline"
+msgstr "拒絕"
+
+msgid "Tells the organiser you will not be there"
+msgstr "告知主辦人您不會出席"
+
+msgid "Opens the meeting in your calendar application"
+msgstr "在您的行事曆應用程式中開啟此會議"
+
+msgid "Add to Calendar"
+msgstr "加入行事曆"
+
+msgid "Copy Email Address"
+msgstr "複製電子郵件地址"
+
+msgid "Copy Link Address"
+msgstr "複製連結地址"
+
+msgid "Save Image As…"
+msgstr "將圖片另存為…"
+
+msgid "Save Image"
+msgstr "儲存圖片"
+
+msgid "Copy Image Address"
+msgstr "複製圖片地址"
+
+msgid "Encrypted messages are not sent for translation."
+msgstr "加密的郵件不會送去翻譯。"
+
+msgid "The message has not loaded yet."
+msgstr "郵件尚未載入。"
+
+msgid "That key is no longer in your keyring."
+msgstr "該金鑰已不在您的金鑰圈中。"
+
+msgid "Key trusted."
+msgstr "已信任金鑰。"
+
+msgid ""
+"Generate a key of your own first (Settings, OpenPGP): trusting a key means "
+"signing it with yours."
+msgstr ""
+"請先產生您自己的金鑰（「設定」→「OpenPGP」）：信任金鑰即表示以您的金鑰為其簽"
+"章。"
+
+msgid "From:"
+msgstr "寄件者："
+
+msgid "Bcc:"
+msgstr "密件副本："
+
+msgid "Date:"
+msgstr "日期："
+
+msgid "{name} asked for a read receipt."
+msgstr "{name} 要求讀取回條。"
+
+msgid "{name} asked for a read receipt, to be sent to {addr}."
+msgstr "{name} 要求讀取回條，回條將寄至 {addr}。"
+
+msgid "Send Receipt"
+msgstr "寄送回條"
+
+msgid "Tells the sender you opened this message"
+msgstr "告知寄件者您已開啟此郵件"
+
+msgid "Sends nothing and stops asking"
+msgstr "不寄送任何內容，並停止詢問"
+
+msgid "Copied"
+msgstr "已複製"
+
+msgid "Trust this key?"
+msgstr "要信任此金鑰嗎？"
+
+msgid ""
+"Compare the fingerprint with the one {uid} gives you in person or over "
+"another channel. Trusting a key you have not checked lets an impostor's "
+"signature pass as theirs."
+msgstr ""
+"請將指紋與 {uid} 親自或透過其他管道提供的指紋比對。若信任未經核對的金鑰，冒名"
+"者的簽章也會被視為真實。"
+
+msgid "Trust"
+msgstr "信任"
+
+msgid "The sender's key was imported from the message."
+msgstr "寄件者的金鑰已從郵件中匯入。"
+
+msgid "The sender's key was fetched and imported."
+msgstr "已擷取並匯入寄件者的金鑰。"
+
+msgid "The sender's key was already in your keyring."
+msgstr "寄件者的金鑰已在您的金鑰圈中。"
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Fetch the sender's key"
+msgstr "擷取寄件者的金鑰"
+
+msgid "Trust this key…"
+msgstr "信任此金鑰…"
+
+msgid "A pass proves the address wasn't forged — not that the message is safe."
+msgstr "通過檢查只能證明地址未遭偽造，不代表郵件是安全的。"
+
+msgid "This message is a template."
+msgstr "此郵件是範本。"
+
+msgid "Change the template itself"
+msgstr "變更範本本身"
+
+msgid "Start a new message from a copy of the template"
+msgstr "以範本的副本開始新郵件"
+
+msgid "Save…"
+msgstr "儲存…"
+
+msgid "Translating…"
+msgstr "正在翻譯…"
+
+msgid "Could not translate: {why}"
+msgstr "無法翻譯：{why}"
+
+msgid "Translated from {language} by {service}."
+msgstr "已由 {service} 從 {language} 翻譯。"
+
+msgid "Translated by {service}."
+msgstr "由 {service} 翻譯。"
+
+msgid "Showing the original."
+msgstr "正在顯示原文。"
+
+msgid "This message is in {language}."
+msgstr "此郵件使用的語言為 {language}。"
+
+msgid "Unsubscribing…"
+msgstr "正在取消訂閱…"
+
+msgid "Unsubscribing didn't work: {why}"
+msgstr "取消訂閱失敗：{why}"
+
+#. Mail sent well after the request means the list did not
+#. act on it, or that the List-Id covers more than the one
+#. list that was left (#284); the banner must not say
+#. "unsubscribed" over the proof that it was not.
+msgid "You unsubscribed on {date}, but this list is still sending mail."
+msgstr "您已於 {date} 取消訂閱，但此郵寄清單仍在寄送郵件。"
+
+msgid "You unsubscribed from this list on {date}."
+msgstr "您已於 {date} 取消訂閱此郵寄清單。"
+
+#. A message that said so in its headers is from a list;
+#. one whose footer link gave it away only has a link.
+msgid "This message is from a mailing list."
+msgstr "此郵件來自郵寄清單。"
+
+msgid "This message has an unsubscribe link."
+msgstr "此郵件含有取消訂閱連結。"
+
+msgid "Asks the list to stop sending you mail"
+msgstr "要求郵寄清單停止寄信給您"
+
+msgid "Sends an unsubscribe request by email"
+msgstr "以電子郵件寄出取消訂閱要求"
+
+msgid "Unsubscribe…"
+msgstr "取消訂閱…"
+
+msgid "Opens the list's unsubscribe page in your browser"
+msgstr "在瀏覽器中開啟郵寄清單的取消訂閱頁面"
+
+msgid "Clear all"
+msgstr "全部清除"
+
+msgid "Export log"
+msgstr "匯出記錄"
+
+msgid "Collapse status bar"
+msgstr "收合狀態列"
+
+msgid ""
+"Offline: there is no network connection, so mail is not being checked or "
+"sent. Messages you send wait in the Outbox. Everything syncs again once the "
+"network is back."
+msgstr ""
+"離線：沒有網路連線，因此不會檢查或寄送郵件。您寄出的郵件會留在寄件匣中。網路"
+"恢復後，一切會重新同步。"
+
+msgid "Status bar ({n})"
+msgstr "狀態列（{n}）"
+
+msgid "Ask Again"
+msgstr "再次詢問"
+
+msgid "All keys"
+msgstr "所有金鑰"
+
+msgid "Not trusted"
+msgstr "不信任"
+
+msgid "Expired or revoked"
+msgstr "已過期或已撤銷"
+
+msgid "expires {date}"
+msgstr "於 {date} 到期"
+
+msgid "expired {date}"
+msgstr "於 {date} 過期"
+
+msgid "signs and encrypts"
+msgstr "簽署並加密"
+
+msgid "signs only: no encryption subkey"
+msgstr "僅簽署：沒有加密子金鑰"
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "另外 {n} 個地址"
+
+msgid "Export public key…"
+msgstr "匯出公開金鑰…"
+
+msgid "Delete this key"
+msgstr "刪除此金鑰"
+
+msgid "Trust…"
+msgstr "信任…"
+
+msgid "Remove this key"
+msgstr "移除此金鑰"
+
+msgid "2 years"
+msgstr "2 年"
+
+msgid "1 year"
+msgstr "1 年"
+
+msgid "5 years"
+msgstr "5 年"
+
+msgid "GnuPG"
+msgstr "GnuPG"
+
+msgid "The same keyring the gpg command and other mail apps use."
+msgstr "與 gpg 指令及其他郵件應用程式使用的金鑰圈相同。"
+
+msgid "Your keys"
+msgstr "您的金鑰"
+
+msgid ""
+"Your key signs what you send and opens what is encrypted to you. Share its "
+"public half with people who write to you."
+msgstr ""
+"您的金鑰會為您寄出的內容簽章，並開啟加密給您的內容。請將其公開部分分享給寫信"
+"給您的人。"
+
+msgid "Import…"
+msgstr "匯入…"
+
+msgid "Generate…"
+msgstr "產生…"
+
+msgid "Other people's keys"
+msgstr "其他人的金鑰"
+
+msgid ""
+"Keys you encrypt to and check signatures with. Check a fingerprint with its "
+"owner before trusting it."
+msgstr "這些是您用來加密給對方與檢查簽章的金鑰。信任前，請與其擁有者核對指紋。"
+
+msgid "Fetch by address…"
+msgstr "依地址擷取…"
+
+msgid "Search by name, address or key ID"
+msgstr "依姓名、地址或金鑰 ID 搜尋"
+
+msgid "Unchecked keys you encrypt to"
+msgstr "您尚未核對、但會加密給它們的金鑰"
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr "「仍要寄出」已停止對這些金鑰的警告。"
+
+msgid "No keys from other people yet."
+msgstr "尚無其他人的金鑰。"
+
+msgid "GnuPG {version} found."
+msgstr "已找到 GnuPG {version}。"
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr "找不到 GnuPG。請安裝 gnupg 套件，以讀取加密郵件並檢查簽章。"
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr "尚無您自己的金鑰。請為您的地址產生一組。"
+
+msgid "Your key is ready."
+msgstr "您的金鑰已就緒。"
+
+msgid "Could not generate the key: {e}"
+msgstr "無法產生金鑰：{e}"
+
+msgid "No key found: {e}"
+msgstr "找不到金鑰：{e}"
+
+msgid "Generate a Key"
+msgstr "產生金鑰"
+
+msgid ""
+"This will be kept in the GnuPG keyring. The passphrase is asked for when the "
+"key is used."
+msgstr "金鑰將保存在 GnuPG 金鑰圈中。使用金鑰時會要求輸入密碼。"
+
+msgid "Generate"
+msgstr "產生"
+
+msgid "Expires"
+msgstr "到期"
+
+msgid "Passphrase"
+msgstr "密碼"
+
+msgid "Confirm passphrase"
+msgstr "確認密碼"
+
+msgid "The passphrases differ"
+msgstr "兩次輸入的密碼不同"
+
+msgid "Type the same passphrase twice."
+msgstr "請重複輸入相同的密碼兩次。"
+
+msgid "Generating the key…"
+msgstr "正在產生金鑰…"
+
+msgid "Import Key"
+msgstr "匯入金鑰"
+
+msgid "OpenPGP keys"
+msgstr "OpenPGP 金鑰"
+
+msgid "Could not import: {e}"
+msgstr "無法匯入：{e}"
+
+msgid "Export Public Key"
+msgstr "匯出公開金鑰"
+
+msgid "Delete your key?"
+msgstr "要刪除您的金鑰嗎？"
+
+msgid ""
+"{uid} will be removed, secret half included. Mail encrypted to it can never "
+"be read again, unless you have a backup of the key."
+msgstr ""
+"{uid} 將被移除，包括私密部分。除非您有金鑰備份，否則加密給它的郵件將永遠無法"
+"再被讀取。"
+
+msgid "Remove this key?"
+msgstr "要移除此金鑰嗎？"
+
+msgid ""
+"{uid} will be removed from your keyring. It can be imported or fetched again "
+"later."
+msgstr "{uid} 將從您的金鑰圈中移除。之後仍可再次匯入或擷取。"
+
+msgid "Could not delete: {e}"
+msgstr "無法刪除：{e}"
+
+msgid "Fetch a Key"
+msgstr "擷取金鑰"
+
+msgid ""
+"Looks the address up where its provider publishes keys (WKD), then on the "
+"keyservers."
+msgstr ""
+"會先在地址的服務商發布金鑰的位置（WKD）查詢該地址，然後再查詢金鑰伺服器。"
+
+msgid "Fetch"
+msgstr "擷取"
+
+msgid "IMAP/POP3 Account"
+msgstr "IMAP/POP3 帳號"
+
+msgid "Application"
+msgstr "應用程式"
+
+msgid "Credits"
+msgstr "銘謝"
+
+msgid "What's new in {version}"
+msgstr "{version} 的新功能"

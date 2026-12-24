@@ -8731,7 +8731,8 @@ msgstr "Client e-mail"
 
 msgid ""
 "The email client of the Nodalia suite. Open source and private by default."
-msgstr "Le client de messagerie de la suite Nodalia. Open source et privé par défaut."
+msgstr ""
+"Le client de messagerie de la suite Nodalia. Open source et privé par défaut."
 
 msgid "Email;Mail;IMAP;"
 msgstr "Email;Mail;Courrier;Messagerie;IMAP;"
@@ -8858,6 +8859,68 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+msgid "IMAP/POP3 Account"
+msgstr "Compte IMAP/POP3"
+
+msgid "Application"
+msgstr "Application"
+
+msgid "Credits"
+msgstr "Crédits"
+
+msgid "What's new in {version}"
+msgstr "Nouveautés de la version {version}"
+
+msgid "Help"
+msgstr "Aide"
+
+msgid "Desktop window controls"
+msgstr "Commandes de fenêtre du bureau"
+
+msgid "Check for Updates…"
+msgstr "Rechercher des mises à jour…"
+
+msgid ""
+"Use your desktop's buttons instead of Buzón's round ones. Applies after a "
+"restart."
+msgstr ""
+"Utiliser les boutons de fenêtre de votre bureau au lieu des boutons ronds de "
+"Buzón. Prend effet après un redémarrage."
+
+msgid "The check for updates stopped."
+msgstr "La vérification des mises à jour s'est arrêtée."
+
+msgid "Buzón {version} is the latest version"
+msgstr "Buzón {version} est la dernière version"
+
+msgid "Buzón {version} is available"
+msgstr "Buzón {version} est disponible"
+
+msgid "Install and Restart"
+msgstr "Installer et redémarrer"
+
+msgid "Open Download Page"
+msgstr "Ouvrir la page de téléchargement"
+
+msgid "Downloading Buzón {version}…"
+msgstr "Téléchargement de Buzón {version}…"
+
+msgid "The update stopped."
+msgstr "La mise à jour s'est arrêtée."
+
+msgid ""
+"Update Buzón the way you installed it: with your software center, your "
+"package manager or the new release's package."
+msgstr ""
+"Mettez à jour Buzón comme vous l'avez installé : avec votre centre logiciel, "
+"votre gestionnaire de paquets ou le paquet de la nouvelle version."
+
+msgid "{label}: mail error"
+msgstr "{label} : erreur de messagerie"
+
+msgid "The portal answered with response code {code}."
+msgstr "Le portail a répondu avec le code {code}."
 
 #~ msgid "Not spam"
 #~ msgstr "Non indésirable"
@@ -10918,15 +10981,3 @@ msgstr "Hyprlab"
 
 #~ msgid "Filtered folders under All Inboxes"
 #~ msgstr "Dossiers filtrés sous toutes les boîtes"
-
-msgid "IMAP/POP3 Account"
-msgstr "Compte IMAP/POP3"
-
-msgid "Application"
-msgstr "Application"
-
-msgid "Credits"
-msgstr "Crédits"
-
-msgid "What's new in {version}"
-msgstr "Nouveautés de la version {version}"

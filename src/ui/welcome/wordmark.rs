@@ -14,8 +14,7 @@ const WORDMARK_DARK_PNG: &[u8] = include_bytes!("../../../data/welcome/wordmark-
 
 /// The wordmark with the app icon beside it, for the About window and the
 /// wizard: "Buzón" set in Cantarell, dark or white, as an SVG on a 128x42
-/// box (the pixbuf loader tells the formats apart by their bytes). The
-/// wizard always takes the white one, on its blue ground.
+/// box (the pixbuf loader tells the formats apart by their bytes).
 const ABOUT_WORDMARK_SVG: &[u8] = include_bytes!("../../../data/about/wordmark-black.svg");
 
 const ABOUT_WORDMARK_DARK_SVG: &[u8] = include_bytes!("../../../data/about/wordmark-white.svg");
@@ -26,11 +25,8 @@ pub(crate) enum Wordmark {
     /// The script lettering alone (the carry-over notice).
     Plain,
     /// The Cantarell lettering with the app icon beside it, dark or white
-    /// by scheme (the About window).
+    /// by scheme (the About window and the wizard's floating wordmark).
     WithIcon,
-    /// The same art, always with white lettering (the wizard's floating
-    /// wordmark, on the blue ground).
-    WithIconWhite,
 }
 
 impl Wordmark {
@@ -39,7 +35,7 @@ impl Wordmark {
             (Wordmark::Plain, false) => WORDMARK_PNG,
             (Wordmark::Plain, true) => WORDMARK_DARK_PNG,
             (Wordmark::WithIcon, false) => ABOUT_WORDMARK_SVG,
-            (Wordmark::WithIcon, true) | (Wordmark::WithIconWhite, _) => ABOUT_WORDMARK_DARK_SVG,
+            (Wordmark::WithIcon, true) => ABOUT_WORDMARK_DARK_SVG,
         }
     }
 
@@ -47,7 +43,7 @@ impl Wordmark {
     fn aspect(self) -> f64 {
         match self {
             Wordmark::Plain => 293.0 / 1024.0,
-            Wordmark::WithIcon | Wordmark::WithIconWhite => 42.0 / 128.0,
+            Wordmark::WithIcon => 42.0 / 128.0,
         }
     }
 }
@@ -131,7 +127,7 @@ pub(super) fn bind_wordmark_to_position(
     carousel.connect_position_notify(move |car| {
         let p = car.position().clamp(0.0, 1.0);
         let s = HERO_SIZE + (SMALL_SIZE - HERO_SIZE) * p;
-        frame.set_size_request(s as i32, wordmark_height_of(Wordmark::WithIconWhite, s));
+        frame.set_size_request(s as i32, wordmark_height_of(Wordmark::WithIcon, s));
         holder.set_margin_top((HERO_TOP as f64 + (SMALL_TOP - HERO_TOP as f64) * p) as i32);
         // The small form also keeps 16px of air below itself; the hero's
         // spacing is the tagline's own margin, so this fades in with p.
