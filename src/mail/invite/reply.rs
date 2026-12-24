@@ -4,7 +4,8 @@ use gtk::glib;
 
 use crate::models::Invite;
 
-use super::ics::{escape, fold};
+use buzon_formats::content_line::fold;
+use buzon_formats::text_value::escape;
 
 /// The iCalendar document that answers an invitation (RFC 5546 §3.2.3): the
 /// same event, `METHOD:REPLY`, with the organizer and exactly one attendee —

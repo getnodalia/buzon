@@ -37,12 +37,11 @@ use gtk::glib;
 
 use crate::models::{Invite, InvitePerson};
 
-mod ics;
 mod reply;
 mod tz;
 
-pub(crate) use ics::fold;
-use ics::{unfold, Line};
+pub(crate) use buzon_formats::content_line::fold;
+use buzon_formats::content_line::{unfold, Line};
 pub(crate) use reply::reply_ics;
 use tz::{Observance, TimeZoneSpec};
 

@@ -2,8 +2,8 @@
 //! uses means nothing to the system: each observance's yearly rule and the
 //! offset in force at a moment.
 
-use super::ics::Line;
 use super::Stamp;
+use buzon_formats::content_line::Line;
 
 /// A zone the document defines itself, for when its name means nothing to
 /// the system.
