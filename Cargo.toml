@@ -20,6 +20,7 @@ beta = []
 
 [dependencies]
 buzon-formats = { path = "crates/buzon-formats" }
+buzon-net = { path = "crates/buzon-net" }
 # v4_14 for GtkPrintDialog: printing needs an async dialog, because the older
 # blocking one spins a nested main loop and glib's future executor aborts when
 # re-entered (see MessageViewInput::Print). The GNOME 50 runtime has GTK 4.20.

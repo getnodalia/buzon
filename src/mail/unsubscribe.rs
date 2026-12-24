@@ -34,12 +34,10 @@
 use crate::mail::mail_header::unfold;
 use crate::models::Unsubscribe;
 
-mod action;
 mod body;
 mod html;
 mod text;
 
-pub(crate) use action::{one_click_post, parse_mailto, MailtoTarget};
 use body::BodyFindings;
 use html::scan_html;
 use text::scan_text;
@@ -186,7 +184,7 @@ fn from_headers(
         for handle in handles_of(value) {
             let lower = handle.to_ascii_lowercase();
             if lower.starts_with("mailto:") {
-                if mailto.is_none() && parse_mailto(&handle).is_some() {
+                if mailto.is_none() && buzon_formats::mailto::parse(&handle, "").is_some() {
                     mailto = Some(handle);
                 }
             } else if lower.starts_with("https://") {

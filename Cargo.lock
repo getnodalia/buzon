@@ -364,6 +364,7 @@ dependencies = [
  "async-native-tls",
  "base64 0.23.1",
  "buzon-formats",
+ "buzon-net",
  "cairo-rs",
  "cfb",
  "chrono",
@@ -420,6 +421,13 @@ dependencies = [
  "base64 0.23.1",
  "mail-parser",
  "serde",
+]
+
+[[package]]
+name = "buzon-net"
+version = "0.1.0"
+dependencies = [
+ "ureq 2.12.1",
 ]
 
 [[package]]

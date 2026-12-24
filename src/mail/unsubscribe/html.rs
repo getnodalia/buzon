@@ -1,7 +1,6 @@
 //! The HTML body: every anchor, scored. A small hand-rolled tag reader,
 //! enough for anchors, their attributes and their text.
 
-use super::action::parse_mailto;
 use super::body::{has_strong, link_score, squash, BodyFindings};
 use buzon_formats::html::unescape as unescape_html;
 
@@ -75,7 +74,7 @@ pub(super) fn scan_html(html: &str) -> BodyFindings {
             let sq = squash(&format!("{text} {href}"));
             if (has_strong(&sq) || has_strong(&squash(&context)))
                 && out.mailto.is_none()
-                && parse_mailto(&href).is_some()
+                && buzon_formats::mailto::parse(&href, "").is_some()
             {
                 out.mailto = Some(href);
             }

@@ -1,0 +1,10 @@
+[package]
+name = "buzon-net"
+version = "0.1.0"
+edition = "2021"
+description = "Buzón's requests over the network, written from the public standards"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+ureq = "2"

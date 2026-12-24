@@ -8,6 +8,7 @@ pub mod content_line;
 pub mod flowed;
 pub mod folder_name;
 pub mod html;
+pub mod mailto;
 pub mod message_file;
 pub mod mime_base64;
 pub mod percent;
