@@ -16,6 +16,7 @@
 //! restart is offered — see [`launch_restart_helper`].
 
 use std::path::PathBuf;
+use std::sync::OnceLock;
 
 use nodalia_app_icon::{apps::BUZON, texts, Style};
 
@@ -39,12 +40,17 @@ impl IconChoice {
     }
 
     /// The art. The default is the file the build installs, which in the
-    /// beta is not the crate's.
+    /// beta is not the crate's; the others get its margin and shadow, so
+    /// the dock shows every choice at the same size.
     fn png(&self) -> &'static [u8] {
+        static OTHERS: [OnceLock<Vec<u8>>; 3] = [const { OnceLock::new() }; 3];
         if self.id == DEFAULT_ID {
-            DEFAULT_PNG
-        } else {
-            BUZON.png(self.style)
+            return DEFAULT_PNG;
+        }
+        let bare = || BUZON.png(self.style).to_vec();
+        match OTHERS.get(self.style as usize) {
+            Some(art) => art.get_or_init(|| BUZON.desktop_png(self.style).unwrap_or_else(bare)),
+            None => BUZON.png(self.style),
         }
     }
 }
@@ -479,6 +485,10 @@ mod tests {
         for choice in catalog() {
             assert_eq!(effective(choice.id), choice.id);
             assert!(!choice.label().is_empty());
+            // The margin the installed icon has, on every drawing.
+            let art = gtk::gdk_pixbuf::Pixbuf::from_read(png_for(choice.id)).unwrap();
+            assert_eq!(art.width(), 512);
+            assert_eq!(art.read_pixel_bytes()[3], 0);
         }
     }
 
