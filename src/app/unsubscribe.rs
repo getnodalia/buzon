@@ -97,21 +97,19 @@ impl AppModel {
     /// when the message offers neither.
     fn unsubscribe_mail_target(
         info: &crate::models::Unsubscribe,
-    ) -> Option<crate::mail::unsubscribe::MailtoTarget> {
+    ) -> Option<buzon_formats::mailto::Mailto> {
         if let Some(t) = info
             .mailto
             .as_deref()
-            .and_then(crate::mail::unsubscribe::parse_mailto)
+            .and_then(|uri| buzon_formats::mailto::parse(uri, "Unsubscribe"))
         {
             return Some(t);
         }
-        info.reply
-            .as_ref()
-            .map(|r| crate::mail::unsubscribe::MailtoTarget {
-                to: r.to.clone(),
-                subject: r.subject.clone(),
-                body: r.subject.clone(),
-            })
+        info.reply.as_ref().map(|r| buzon_formats::mailto::Mailto {
+            to: r.to.clone(),
+            subject: r.subject.clone(),
+            body: r.subject.clone(),
+        })
     }
 
     /// The mail in an account from `addr` that leaving a list can take with
@@ -269,8 +267,8 @@ impl AppModel {
         if let Some(url) = info.one_click.clone() {
             let s = sender.clone();
             let info = Box::new(info);
-            std::thread::spawn(
-                move || match crate::mail::unsubscribe::one_click_post(&url) {
+            std::thread::spawn(move || {
+                match buzon_net::one_click::post(&url, crate::services::logo::USER_AGENT) {
                     Ok(()) => s.input(AppMsg::UnsubscribeDone {
                         message,
                         result: Ok(true),
@@ -298,8 +296,8 @@ impl AppModel {
                         message,
                         result: Err(why),
                     }),
-                },
-            );
+                }
+            });
             return;
         }
         if info.mailto.is_some() || info.reply.is_some() {
