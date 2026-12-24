@@ -85,6 +85,15 @@ fn native_language_name(code: &str) -> &str {
         "zh_CN" => "简体中文",
         "zh_TW" => "繁體中文",
         "ko" => "한국어",
+        "ar" => "العربية",
+        "bg" => "Български",
+        "bs" => "Bosanski",
+        "he" => "עברית",
+        "id" => "Bahasa Indonesia",
+        "ka" => "ქართული",
+        "ro" => "Română",
+        "sr" => "Српски",
+        "vi" => "Tiếng Việt",
         other => other,
     }
 }

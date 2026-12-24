@@ -8615,7 +8615,9 @@ msgstr "Client e-mail"
 
 msgid ""
 "The email client of the Nodalia suite. Open source and private by default."
-msgstr "Il client di posta della suite Nodalia. Open source e privato per impostazione predefinita."
+msgstr ""
+"Il client di posta della suite Nodalia. Open source e privato per "
+"impostazione predefinita."
 
 msgid "Email;Mail;IMAP;"
 msgstr "Email;Posta;IMAP;"
@@ -8741,6 +8743,68 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+msgid "IMAP/POP3 Account"
+msgstr "Account IMAP/POP3"
+
+msgid "Application"
+msgstr "Applicazione"
+
+msgid "Credits"
+msgstr "Riconoscimenti"
+
+msgid "What's new in {version}"
+msgstr "Novità della versione {version}"
+
+msgid "Help"
+msgstr "Guida"
+
+msgid "Desktop window controls"
+msgstr "Controlli della finestra del desktop"
+
+msgid "Check for Updates…"
+msgstr "Verifica aggiornamenti…"
+
+msgid ""
+"Use your desktop's buttons instead of Buzón's round ones. Applies after a "
+"restart."
+msgstr ""
+"Usa i pulsanti del desktop invece di quelli tondi di Buzón. Si applica dopo "
+"il riavvio."
+
+msgid "The check for updates stopped."
+msgstr "Il controllo degli aggiornamenti si è interrotto."
+
+msgid "Buzón {version} is the latest version"
+msgstr "Buzón {version} è l'ultima versione"
+
+msgid "Buzón {version} is available"
+msgstr "Buzón {version} è disponibile"
+
+msgid "Install and Restart"
+msgstr "Installa e riavvia"
+
+msgid "Open Download Page"
+msgstr "Apri la pagina di download"
+
+msgid "Downloading Buzón {version}…"
+msgstr "Download di Buzón {version} in corso…"
+
+msgid "The update stopped."
+msgstr "L'aggiornamento si è interrotto."
+
+msgid ""
+"Update Buzón the way you installed it: with your software center, your "
+"package manager or the new release's package."
+msgstr ""
+"Aggiorna Buzón nel modo in cui l'hai installato: con il centro software, il "
+"gestore dei pacchetti o il pacchetto della nuova versione."
+
+msgid "{label}: mail error"
+msgstr "{label}: errore di posta"
+
+msgid "The portal answered with response code {code}."
+msgstr "Il portale ha risposto con il codice {code}."
 
 #~ msgid "Hide the preview text"
 #~ msgstr "Nascondi il testo di anteprima"
@@ -10230,15 +10294,3 @@ msgstr "Hyprlab"
 
 #~ msgid "Could not delete messages: {e}"
 #~ msgstr "Impossibile eliminare i messaggi: {e}"
-
-msgid "IMAP/POP3 Account"
-msgstr "Account IMAP/POP3"
-
-msgid "Application"
-msgstr "Applicazione"
-
-msgid "Credits"
-msgstr "Riconoscimenti"
-
-msgid "What's new in {version}"
-msgstr "Novità della versione {version}"

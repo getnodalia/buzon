@@ -8774,7 +8774,8 @@ msgstr "E-Mail-Client"
 
 msgid ""
 "The email client of the Nodalia suite. Open source and private by default."
-msgstr "Der E-Mail-Client der Nodalia-Suite. Quelloffen und standardmäßig privat."
+msgstr ""
+"Der E-Mail-Client der Nodalia-Suite. Quelloffen und standardmäßig privat."
 
 msgid "Email;Mail;IMAP;"
 msgstr "E-Mail; E-Mail; IMAP;"
@@ -8900,6 +8901,68 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+msgid "IMAP/POP3 Account"
+msgstr "IMAP/POP3-Konto"
+
+msgid "Application"
+msgstr "Anwendung"
+
+msgid "Credits"
+msgstr "Mitwirkende"
+
+msgid "What's new in {version}"
+msgstr "Neu in {version}"
+
+msgid "Help"
+msgstr "Hilfe"
+
+msgid "Desktop window controls"
+msgstr "Fensterknöpfe des Desktops"
+
+msgid "Check for Updates…"
+msgstr "Nach Updates suchen…"
+
+msgid ""
+"Use your desktop's buttons instead of Buzón's round ones. Applies after a "
+"restart."
+msgstr ""
+"Verwende die Fensterknöpfe deines Desktops statt der runden von Buzón. Gilt "
+"nach einem Neustart."
+
+msgid "The check for updates stopped."
+msgstr "Die Suche nach Updates wurde abgebrochen."
+
+msgid "Buzón {version} is the latest version"
+msgstr "Buzón {version} ist die neueste Version"
+
+msgid "Buzón {version} is available"
+msgstr "Buzón {version} ist verfügbar"
+
+msgid "Install and Restart"
+msgstr "Installieren und neu starten"
+
+msgid "Open Download Page"
+msgstr "Download-Seite öffnen"
+
+msgid "Downloading Buzón {version}…"
+msgstr "Buzón {version} wird heruntergeladen…"
+
+msgid "The update stopped."
+msgstr "Das Update wurde abgebrochen."
+
+msgid ""
+"Update Buzón the way you installed it: with your software center, your "
+"package manager or the new release's package."
+msgstr ""
+"Aktualisiere Buzón so, wie du es installiert hast: über dein Software-"
+"Center, deinen Paketmanager oder das Paket der neuen Version."
+
+msgid "{label}: mail error"
+msgstr "{label}: E-Mail-Fehler"
+
+msgid "The portal answered with response code {code}."
+msgstr "Das Portal hat mit dem Antwortcode {code} geantwortet."
 
 #~ msgid "Remote content can tell a sender when and where you read."
 #~ msgstr ""
@@ -10542,15 +10605,3 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Das Buzón-Symbol oder ein einfacher Umschlag in Weiß oder Schwarz, um zum "
 #~ "Panel zu passen."
-
-msgid "IMAP/POP3 Account"
-msgstr "IMAP/POP3-Konto"
-
-msgid "Application"
-msgstr "Anwendung"
-
-msgid "Credits"
-msgstr "Mitwirkende"
-
-msgid "What's new in {version}"
-msgstr "Neu in {version}"
