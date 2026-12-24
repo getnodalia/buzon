@@ -65,6 +65,7 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Messages kept as files: telling and naming them | `buzon-formats::message_file` | RFC 5322, RFC 2046 |
 | `mailto:` links as unsubscribing uses them | `buzon-formats::mailto` | RFC 6068 |
 | One-click unsubscribing | `buzon-net::one_click` | RFC 8058 |
+| Outlook `.msg` files into messages | `buzon-formats::outlook_msg` | MS-CFB, MS-OXMSG, MS-OXPROPS |
 
 ## Parity checklist
 
