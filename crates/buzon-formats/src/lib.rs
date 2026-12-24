@@ -11,6 +11,7 @@ pub mod html;
 pub mod mailto;
 pub mod message_file;
 pub mod mime_base64;
+pub mod outlook_msg;
 pub mod percent;
 pub mod receipt;
 pub mod text_value;

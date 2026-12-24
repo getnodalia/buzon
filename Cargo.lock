@@ -366,7 +366,6 @@ dependencies = [
  "buzon-formats",
  "buzon-net",
  "cairo-rs",
- "cfb",
  "chrono",
  "css-inline",
  "dirs",
@@ -420,6 +419,8 @@ name = "buzon-formats"
 version = "0.1.0"
 dependencies = [
  "base64 0.23.1",
+ "cfb",
+ "chrono",
  "mail-parser",
  "serde",
 ]

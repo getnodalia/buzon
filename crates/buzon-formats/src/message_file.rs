@@ -6,8 +6,6 @@
 
 use std::path::Path;
 
-/// How every OLE compound file starts, which is what a `.msg` is ([MS-CFB]).
-const COMPOUND_FILE: [u8; 8] = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
 /// How much of a file without a suffix is read looking for headers.
 const HEAD: usize = 16 * 1024;
 /// The longest file name made from a subject, in characters, suffix aside.
@@ -29,7 +27,7 @@ pub fn has_message_suffix(name: &str) -> bool {
 pub fn is_message(name: &str, data: &[u8]) -> bool {
     match extension(name) {
         Some(e) if e.eq_ignore_ascii_case("eml") => true,
-        Some(e) if e.eq_ignore_ascii_case("msg") => data.starts_with(&COMPOUND_FILE),
+        Some(e) if e.eq_ignore_ascii_case("msg") => crate::outlook_msg::is_msg(data),
         Some(_) => false,
         None => starts_with_headers(data),
     }
@@ -116,7 +114,7 @@ mod tests {
     #[test]
     fn a_suffix_or_a_header_block_makes_a_message() {
         assert!(is_message("a.EML", b"anything"));
-        assert!(is_message("a.msg", &COMPOUND_FILE));
+        assert!(is_message("a.msg", b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"));
         assert!(!is_message("a.msg", b"From: a\nTo: b\n"));
         assert!(!is_message("a.txt", b"From: a\nTo: b\n"));
         assert!(is_message("mail", b"From: Jos\xe9\nTo: b\n"));
