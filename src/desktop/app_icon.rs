@@ -1,7 +1,7 @@
 //! The app icon the user chose, and how it reaches the desktop.
 //!
-//! The app ships one icon, Buzón's Nodalia portrait, and keeps a gallery
-//! for alternative artwork inside the binary. The
+//! The app ships one icon, Buzón's face, and carries the other two drawings
+//! of Nodalia's set (`nodalia-app-icon`) as a gallery inside the binary. The
 //! beta ships the default's `.Devel` twin, GNOME's development-build
 //! styling (the hazard stripe). A choice is applied by writing that artwork
 //! over the app's icon name in the user's own icon directory
@@ -17,7 +17,7 @@
 
 use std::path::PathBuf;
 
-use crate::i18n::i18n_noop;
+use nodalia_app_icon::{apps::BUZON, texts, Style};
 
 mod launcher;
 mod restart;
@@ -26,11 +26,27 @@ use launcher::Launcher;
 pub(crate) use launcher::{launcher_settle_remaining, sync_mime_cache};
 pub(crate) use restart::{launch_restart_helper, run_restart_helper, RESTART_FLAG};
 
-/// One gallery entry: the id stored in settings, its label, and the art.
+/// One gallery entry: the id stored in settings and which drawing it is.
 pub(crate) struct IconChoice {
     pub(crate) id: &'static str,
-    pub(crate) label: &'static str,
-    png: &'static [u8],
+    style: Style,
+}
+
+impl IconChoice {
+    /// The drawing's name, which the icon crate carries in Buzón's languages.
+    pub(crate) fn label(&self) -> &'static str {
+        texts(&crate::i18n::language_code()).style(self.style)
+    }
+
+    /// The art. The default is the file the build installs, which in the
+    /// beta is not the crate's.
+    fn png(&self) -> &'static [u8] {
+        if self.id == DEFAULT_ID {
+            DEFAULT_PNG
+        } else {
+            BUZON.png(self.style)
+        }
+    }
 }
 
 /// The id meaning "whatever this build ships".
@@ -49,14 +65,21 @@ const DEFAULT_PNG: &[u8] =
 const DEFAULT_PNG: &[u8] =
     include_bytes!("../../data/icons/hicolor/512x512/apps/dev.danielmiguelt.Buzon.Beta.png");
 
-/// The gallery, in display order. The labels are written out rather than
-/// passed through a macro, where the translation template's extractor never
-/// saw them.
-const CATALOG: &[IconChoice] = &[IconChoice {
-    id: DEFAULT_ID,
-    label: i18n_noop("Default"),
-    png: DEFAULT_PNG,
-}];
+/// The gallery, in display order.
+const CATALOG: &[IconChoice] = &[
+    IconChoice {
+        id: DEFAULT_ID,
+        style: Style::Face,
+    },
+    IconChoice {
+        id: "work",
+        style: Style::Work,
+    },
+    IconChoice {
+        id: "piece",
+        style: Style::Piece,
+    },
+];
 
 /// Every choice the gallery offers.
 pub(crate) fn catalog() -> impl Iterator<Item = &'static IconChoice> {
@@ -78,7 +101,7 @@ pub(crate) fn png_for(id: &str) -> &'static [u8] {
     CATALOG
         .iter()
         .find(|c| c.id == id)
-        .map(|c| c.png)
+        .map(IconChoice::png)
         .unwrap_or(DEFAULT_PNG)
 }
 
@@ -393,7 +416,7 @@ fn is_alt_art(path: &std::path::Path) -> bool {
     };
     CATALOG
         .iter()
-        .any(|c| c.id != DEFAULT_ID && c.png == bytes.as_slice())
+        .any(|c| c.id != DEFAULT_ID && c.png() == bytes.as_slice())
 }
 
 /// The artwork re-encoded at `size`.
@@ -447,6 +470,16 @@ mod tests {
     fn a_retired_icon_choice_lands_on_one_still_offered() {
         assert_eq!(effective(DEFAULT_ID), DEFAULT_ID);
         assert_eq!(effective("envelope-wave"), DEFAULT_ID);
+    }
+
+    #[test]
+    fn the_gallery_offers_three_named_drawings() {
+        let art: std::collections::HashSet<_> = catalog().map(|c| png_for(c.id)).collect();
+        assert_eq!(art.len(), 3);
+        for choice in catalog() {
+            assert_eq!(effective(choice.id), choice.id);
+            assert!(!choice.label().is_empty());
+        }
     }
 
     #[test]

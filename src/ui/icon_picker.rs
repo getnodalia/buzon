@@ -4,7 +4,6 @@
 
 use std::rc::Rc;
 
-use crate::i18n::i18n;
 use gtk::prelude::*;
 
 /// The gallery as one row that scrolls sideways, its edges fading into the
@@ -119,7 +118,7 @@ fn build(selected: &str, tile: i32, per_line: u32, on_pick: Rc<dyn Fn(&str)>) ->
         pic.set_can_shrink(true);
         pic.set_content_fit(gtk::ContentFit::Contain);
         cell.append(&pic);
-        let label = gtk::Label::new(Some(&i18n(choice.label)));
+        let label = gtk::Label::new(Some(choice.label()));
         label.add_css_class("icon-gallery-label");
         // Two-word names ("Yellow & blue") wrap onto a second line where
         // the cell is narrow (the wizard's card) rather than ellipsizing.
@@ -135,7 +134,7 @@ fn build(selected: &str, tile: i32, per_line: u32, on_pick: Rc<dyn Fn(&str)>) ->
         label.set_justify(gtk::Justification::Center);
         label.set_ellipsize(gtk::pango::EllipsizeMode::End);
         cell.append(&label);
-        cell.set_tooltip_text(Some(&i18n(choice.label)));
+        cell.set_tooltip_text(Some(choice.label()));
 
         let child = gtk::FlowBoxChild::new();
         child.set_child(Some(&cell));
