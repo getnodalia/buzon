@@ -67,6 +67,8 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | One-click unsubscribing | `buzon-net::one_click` | RFC 8058 |
 | Outlook `.msg` files into messages | `buzon-formats::outlook_msg` | MS-CFB, MS-OXMSG, MS-OXPROPS |
 | Right-to-left marking of what is sent | `buzon-formats::direction` | HTML `dir`, UAX #9 (first strong character) |
+| The words that announce an attachment | `buzon-formats::attachment_reminder` | Behaviour of the app |
+| Links without trackers and redirectors | `buzon-formats::link_clean` | RFC 3986 and the trackers' own parameter names |
 
 ## Parity checklist
 

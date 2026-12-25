@@ -111,10 +111,9 @@ impl AppModel {
             fold_quote: self.fold_quote,
             reply_header: self.reply_header.clone(),
             undo_send_secs: self.undo_send_secs,
-            attachment_keywords: self
-                .attachment_keywords
-                .clone()
-                .unwrap_or_else(|| crate::mail::attachment_reminder::DEFAULT_KEYWORDS.to_string()),
+            attachment_keywords: self.attachment_keywords.clone().unwrap_or_else(|| {
+                buzon_formats::attachment_reminder::DEFAULT_KEYWORDS.to_string()
+            }),
             notifications: self.notifications_enabled,
             notification_content: self.notification_content,
             notify_receipts: self.notify_receipts,

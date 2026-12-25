@@ -194,7 +194,7 @@ fn only_web_and_mail_links_reach_the_desktop() {
 }
 
 /// The Privacy switch decides whether a clicked link loses its trackers;
-/// what comes off is `crate::mail::link_clean`'s own table.
+/// what comes off is `buzon_formats::link_clean`'s own table.
 #[test]
 fn opened_links_lose_their_trackers_while_the_switch_is_on() {
     let link = "https://shop.example/item?id=7&utm_source=news";
