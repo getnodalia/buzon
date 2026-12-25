@@ -6,7 +6,7 @@
      stayed at the left edge (#524). So the blocks the style sheet lays out
      that way say dir="auto" while the message is written. What the
      document hands back has it taken out again: the sent message gets a
-     direction written for it (crate::mail::direction). */
+     direction written for it (buzon_formats::direction). */
   var AUTO_DIR = 'body>div,body>p,li';
   /* Not in the message a reply or a forward quotes: it is somebody
      else's, and goes out as it came. */

@@ -921,9 +921,9 @@ impl Component for Compose {
                 ComposeInput::ShowPreview(body) => {
                     let html = match self.format {
                         ComposeFormat::Markdown => {
-                            crate::mail::direction::stamp(&crate::mail::markdown::to_html(&body))
+                            buzon_formats::direction::stamp(&crate::mail::markdown::to_html(&body))
                         }
-                        ComposeFormat::Html => crate::mail::direction::stamp(&body),
+                        ComposeFormat::Html => buzon_formats::direction::stamp(&body),
                         _ => body,
                     };
                     self.editor.show_preview(Some(&html));

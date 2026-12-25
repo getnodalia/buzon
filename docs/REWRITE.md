@@ -66,6 +66,7 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | `mailto:` links as unsubscribing uses them | `buzon-formats::mailto` | RFC 6068 |
 | One-click unsubscribing | `buzon-net::one_click` | RFC 8058 |
 | Outlook `.msg` files into messages | `buzon-formats::outlook_msg` | MS-CFB, MS-OXMSG, MS-OXPROPS |
+| Right-to-left marking of what is sent | `buzon-formats::direction` | HTML `dir`, UAX #9 (first strong character) |
 
 ## Parity checklist
 

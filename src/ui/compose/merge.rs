@@ -122,7 +122,7 @@ impl Compose {
                 ..fields.clone()
             });
             if self.format != ComposeFormat::Plain {
-                out.html = crate::mail::direction::stamp(&out.html);
+                out.html = buzon_formats::direction::stamp(&out.html);
             }
             out.send_at = None;
             out.merged = true;
