@@ -5,6 +5,7 @@
 //! network, the disk or the interface. See `docs/REWRITE.md`.
 
 pub mod content_line;
+pub mod direction;
 pub mod flowed;
 pub mod folder_name;
 pub mod html;

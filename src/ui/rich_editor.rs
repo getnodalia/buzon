@@ -683,7 +683,7 @@ mod pinned_tests {
     fn embedded_scripts_are_unchanged() {
         assert_eq!(fnv(HISTORY_SCRIPT), (1287, 0x8e997368982bb599));
         assert_eq!(fnv(EMOJI_SCRIPT), (1621, 0x3a37ec9c1b3c8d10));
-        assert_eq!(fnv(LINES_SCRIPT), (5153, 0x9254a485a160a58f));
+        assert_eq!(fnv(LINES_SCRIPT), (5155, 0x2e8319545f105e5e));
         assert_eq!(fnv(PASTE_SCRIPT), (43618, 0x9117092ed759bde0));
     }
 
