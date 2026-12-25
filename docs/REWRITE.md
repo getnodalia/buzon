@@ -69,6 +69,8 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Right-to-left marking of what is sent | `buzon-formats::direction` | HTML `dir`, UAX #9 (first strong character) |
 | The words that announce an attachment | `buzon-formats::attachment_reminder` | Behaviour of the app |
 | Links without trackers and redirectors | `buzon-formats::link_clean` | RFC 3986 and the trackers' own parameter names |
+| Addresses written out in text, in Markdown messages | `buzon-formats::find_urls` | Behaviour of the app |
+| Unfolding header values | `buzon-formats::header_value` | RFC 5322 §2.2.3 |
 
 ## Parity checklist
 

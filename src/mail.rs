@@ -3,7 +3,6 @@
 
 pub(crate) mod attribution;
 pub(crate) mod invite;
-mod mail_header;
 pub(crate) mod markdown;
 pub(crate) mod merge;
 pub(crate) mod pgp;
