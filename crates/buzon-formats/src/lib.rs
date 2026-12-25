@@ -4,11 +4,13 @@
 //! Mail formats, written from the public standards. Nothing here touches the
 //! network, the disk or the interface. See `docs/REWRITE.md`.
 
+pub mod attachment_reminder;
 pub mod content_line;
 pub mod direction;
 pub mod flowed;
 pub mod folder_name;
 pub mod html;
+pub mod link_clean;
 pub mod mailto;
 pub mod message_file;
 pub mod mime_base64;

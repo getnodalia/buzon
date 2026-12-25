@@ -1,6 +1,6 @@
 //! The attachment reminder at Send: a message whose text mentions an
 //! attachment, with nothing attached, is asked about first. The words are
-//! set in Settings → Composing; see [`crate::mail::attachment_reminder`].
+//! set in Settings → Composing; see [`buzon_formats::attachment_reminder`].
 
 use std::cell::RefCell;
 
@@ -9,8 +9,8 @@ use super::Compose;
 use super::ComposeWidgets;
 use crate::config::ComposeFormat;
 use crate::i18n::{i18n, i18n_f};
-use crate::mail::attachment_reminder::{keywords, mentioned, without_signature};
 use crate::ui::rich_editor::SourceKind;
+use buzon_formats::attachment_reminder::{keywords, mentioned, without_signature};
 use ndl::prelude::*;
 use relm4::prelude::*;
 

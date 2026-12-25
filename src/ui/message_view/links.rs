@@ -47,10 +47,10 @@ pub(crate) fn set_clean_links(on: bool) {
 
 /// The address to open or copy for a link in a message: without its trackers and
 /// redirectors while the Privacy switch is on (see
-/// [`crate::mail::link_clean`]).
+/// [`buzon_formats::link_clean`]).
 pub(super) fn link_to_open(uri: &str) -> String {
     if CLEAN_LINKS.with(std::cell::Cell::get) {
-        crate::mail::link_clean::clean_link(uri)
+        buzon_formats::link_clean::clean_link(uri)
     } else {
         uri.to_string()
     }
