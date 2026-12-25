@@ -31,8 +31,8 @@
 //! with the sender check into the cache (see [`crate::mail::verify`]); nothing here
 //! touches the network until the user asks.
 
-use crate::mail::mail_header::unfold;
 use crate::models::Unsubscribe;
+use buzon_formats::header_value::unfold;
 
 mod body;
 mod html;
@@ -306,7 +306,7 @@ mod tests {
     use super::*;
     use crate::models::ReplyRoute;
 
-    /// Header unfolding (`crate::mail::mail_header::unfold`), on the corpus both
+    /// Header unfolding (`buzon_formats::header_value::unfold`), on the corpus both
     /// header readers were pinned with before their copies were merged.
     #[test]
     fn folded_header_values_become_one_line() {

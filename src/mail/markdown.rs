@@ -16,7 +16,6 @@
 
 mod dom;
 mod emoji;
-mod linkify;
 mod outgoing;
 mod render;
 #[cfg(test)]

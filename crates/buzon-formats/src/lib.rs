@@ -7,8 +7,10 @@
 pub mod attachment_reminder;
 pub mod content_line;
 pub mod direction;
+pub mod find_urls;
 pub mod flowed;
 pub mod folder_name;
+pub mod header_value;
 pub mod html;
 pub mod link_clean;
 pub mod mailto;
