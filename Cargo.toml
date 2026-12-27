@@ -54,7 +54,7 @@ pangocairo = "0.22"
 # unavailable". zbus waits for the answer. "async-io", not "tokio": keyring's
 # blocking calls are made from inside the worker's tokio runtime, where zbus's
 # tokio block_on would panic; async-io's blocks the thread like dbus did.
-keyring = { version = "3", default-features = false, features = ["async-secret-service", "async-io", "crypto-rust"] }
+keyring = { version = "4", default-features = false, features = ["async-secret-service", "async-io", "crypto-rust"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
