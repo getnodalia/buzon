@@ -2286,7 +2286,7 @@ dependencies = [
 [[package]]
 name = "nodalia-gtk"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=3b61a3812f12654b0d363a2c85019fd2543b91e2#3b61a3812f12654b0d363a2c85019fd2543b91e2"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=48b31a2c56e357e1d02616ac48fe7f03220eba20#48b31a2c56e357e1d02616ac48fe7f03220eba20"
 dependencies = [
  "gtk4",
  "pango",
