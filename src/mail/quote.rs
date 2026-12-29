@@ -257,11 +257,11 @@ pub(crate) fn body_is_pre_wrap(html: &str) -> bool {
 /// images already embedded in the message. No scripts or handlers, ever.
 fn sanitize_forward_html(html: &str) -> String {
     use std::collections::HashSet;
-    let inliner = css_inline::CSSInliner::options()
-        .load_remote_stylesheets(false)
-        .keep_style_tags(false)
-        .keep_link_tags(false)
-        .keep_at_rules(false)
+    // Email HTML is untrusted: never load linked stylesheets from the network or disk.
+    let inliner = css_inline::CssInliner::options()
+        .style_tags(css_inline::TagHandling::Inline)
+        .link_tags(css_inline::TagHandling::Remove)
+        .keep_uninlined_css(css_inline::KeepUninlinedCss::None)
         .build();
     let inlined = inliner.inline(html).unwrap_or_else(|e| {
         tracing::debug!("quote: could not inline the message's styles: {e}");
@@ -674,6 +674,22 @@ mod tests {
         // The body's ground moves onto a wrapper.
         assert!(
             clean.starts_with("<div style=\"background-color:#eeeeee;margin:0;\">"),
+            "{clean}"
+        );
+    }
+
+    #[test]
+    fn quoted_message_inlines_styles_without_loading_linked_files() {
+        let html = r#"<html><head>
+            <link rel="stylesheet" href="file:///nonexistent-buzon-test.css">
+            <style>.bar{color:red}</style></head>
+            <body><div class="bar">Order placed</div></body></html>"#;
+        let clean = super::sanitize_forward_html(html);
+        // A failed attempt to load the linked file would fall back to the original
+        // HTML and lose the inlined color.
+        assert!(clean.contains("color:red;"), "{clean}");
+        assert!(
+            !clean.contains("<link") && !clean.contains("<style"),
             "{clean}"
         );
     }
