@@ -8,7 +8,7 @@ use ndl::prelude::*;
 
 use super::super::{PrefInput, PrefOutput, ViewSender};
 use crate::i18n::i18n;
-use crate::mail::attachment_reminder::{normalized, DEFAULT_KEYWORDS};
+use buzon_formats::attachment_reminder::{normalized, DEFAULT_KEYWORDS};
 
 /// The page, and the rows on it that the window reaches later.
 #[derive(Debug)]

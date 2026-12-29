@@ -65,6 +65,12 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Messages kept as files: telling and naming them | `buzon-formats::message_file` | RFC 5322, RFC 2046 |
 | `mailto:` links as unsubscribing uses them | `buzon-formats::mailto` | RFC 6068 |
 | One-click unsubscribing | `buzon-net::one_click` | RFC 8058 |
+| Outlook `.msg` files into messages | `buzon-formats::outlook_msg` | MS-CFB, MS-OXMSG, MS-OXPROPS |
+| Right-to-left marking of what is sent | `buzon-formats::direction` | HTML `dir`, UAX #9 (first strong character) |
+| The words that announce an attachment | `buzon-formats::attachment_reminder` | Behaviour of the app |
+| Links without trackers and redirectors | `buzon-formats::link_clean` | RFC 3986 and the trackers' own parameter names |
+| Addresses written out in text, in Markdown messages | `buzon-formats::find_urls` | Behaviour of the app |
+| Unfolding header values | `buzon-formats::header_value` | RFC 5322 §2.2.3 |
 
 ## Parity checklist
 

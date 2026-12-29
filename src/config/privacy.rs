@@ -47,7 +47,7 @@ pub(crate) struct PrivacyFile {
     pub(crate) remote_ahead: bool,
     /// Whether a link opened from a message loses its tracking parameters
     /// (`utm_*`, `fbclid`, …) and known redirectors (Google's `/url`,
-    /// Facebook's `l.php`) first; see [`crate::mail::link_clean`]. On unless
+    /// Facebook's `l.php`) first; see [`buzon_formats::link_clean`]. On unless
     /// switched off: a site that needs one of them is the rare case.
     #[serde(default = "default_on")]
     pub(crate) clean_links: bool,

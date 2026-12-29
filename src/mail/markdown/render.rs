@@ -1,7 +1,7 @@
 //! Markdown source to the HTML part of a message.
 
 use super::emoji::emoji;
-use super::linkify::{find_urls, UrlKind};
+use buzon_formats::find_urls::{find_urls, UrlKind};
 use buzon_formats::html::escape as escape_html;
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 

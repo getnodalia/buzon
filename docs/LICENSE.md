@@ -16,6 +16,10 @@ The wordmarks in `data/about/` and `data/welcome/` are the word "Buzón" set in
 1.1) and converted to outlines by `tools/gen-wordmarks.py`; no font file is
 shipped.
 
+## Interface fonts
+
+Nodalia GTK registers Arco 1.250 and Arco Mono on the application Pango map. Nodalia Emoji 1.0 by The Nodalia Project Authors uses the same SIL OFL 1.1 licence as Arco. The [Nodalia Design adapter](https://github.com/getnodalia/nodalia-design/tree/48b31a2c56e357e1d02616ac48fe7f03220eba20/packages/gtk/crate/fonts/nodalia-emoji) bundles the Foundation colour font. Keep the OFL and Unicode data notices with the distributed fonts. See [notices](../NODALIA-FONTS.md).
+
 ## Trademarks
 
 The Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile marks shown

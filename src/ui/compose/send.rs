@@ -601,7 +601,7 @@ impl Compose {
         // another language, or be copied onto each paragraph split from
         // it. HTML written by hand keeps every `dir` it gives.
         if self.format != ComposeFormat::Plain {
-            out.html = crate::mail::direction::stamp(&out.html);
+            out.html = buzon_formats::direction::stamp(&out.html);
         }
         // A draft goes once it is sent; a template stays to be used
         // again.

@@ -12,7 +12,7 @@ impl Compose {
             return;
         }
         let html = crate::mail::quote::editable_copy_html(
-            &crate::mail::attachment_reminder::without_signature(&html),
+            &buzon_formats::attachment_reminder::without_signature(&html),
         );
         if let Some(kind) = self.editor.source_kind() {
             let text = match kind {

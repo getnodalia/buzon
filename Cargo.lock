@@ -366,7 +366,6 @@ dependencies = [
  "buzon-formats",
  "buzon-net",
  "cairo-rs",
- "cfb",
  "chrono",
  "css-inline",
  "dirs",
@@ -420,7 +419,11 @@ name = "buzon-formats"
 version = "0.1.0"
 dependencies = [
  "base64 0.23.1",
+ "cfb",
+ "chrono",
+ "html5ever",
  "mail-parser",
+ "markup5ever_rcdom",
  "serde",
 ]
 
@@ -2283,7 +2286,7 @@ dependencies = [
 [[package]]
 name = "nodalia-gtk"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=d168ae9a2ad1d8b7183175969e4b7e2c55777b2e#d168ae9a2ad1d8b7183175969e4b7e2c55777b2e"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=48b31a2c56e357e1d02616ac48fe7f03220eba20#48b31a2c56e357e1d02616ac48fe7f03220eba20"
 dependencies = [
  "gtk4",
  "pango",

@@ -29,7 +29,7 @@ gtk = { package = "gtk4", version = "0.11", features = ["v4_20"] }
 nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "39bd314b7a2cb09b6634251e7f200e9ddbad7ec3" }
 # The Nodalia Design Language: the theme and every widget of the interface.
 # Both crates come from one commit of nodalia-design.
-nodalia-gtk = { git = "https://github.com/getnodalia/nodalia-design", rev = "d168ae9a2ad1d8b7183175969e4b7e2c55777b2e", features = ["relm4"] }
+nodalia-gtk = { git = "https://github.com/getnodalia/nodalia-design", rev = "48b31a2c56e357e1d02616ac48fe7f03220eba20", features = ["relm4"] }
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "d168ae9a2ad1d8b7183175969e4b7e2c55777b2e" }
 relm4 = { version = "0.11", default-features = false, features = ["macros"] }
 # v2_44 for WebKitEditorState::changed: the composer's undo (#200) has to know
@@ -114,7 +114,6 @@ wayland-scanner = "0.31"
 # Message translation (#327): which language a message is in is found here,
 # offline, so a Translate offer sends nothing until it is clicked.
 whatlang = "0.18"
-cfb = "0.16.0"
 # Whether an X server can attach this process's shared memory, before GTK
 # picks a renderer (#547): libxcb is opened at run time, and the segment made
 # with shmget. Both crates are already in the graph.

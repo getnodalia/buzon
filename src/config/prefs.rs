@@ -569,7 +569,7 @@ pub(super) fn default_undo_send_secs() -> u32 {
 pub(crate) fn load_attachment_keywords() -> String {
     load_privacy()
         .attachment_keywords
-        .unwrap_or_else(|| crate::mail::attachment_reminder::DEFAULT_KEYWORDS.to_string())
+        .unwrap_or_else(|| buzon_formats::attachment_reminder::DEFAULT_KEYWORDS.to_string())
 }
 
 /// The address book chosen for new contacts (empty: automatic).
