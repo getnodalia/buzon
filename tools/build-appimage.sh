@@ -290,7 +290,7 @@ echo "$fonts" | grep -v "^$probe/fonts/" | grep . && { echo "fallback fonts reac
 echo "    fallback fonts: $(echo "$fonts" | grep -c .), sans-serif is $(HOME=$(mktemp -d) FONTCONFIG_FILE="$probe/fontconfig/fallback.conf" fc-match -f '%{family[0]}' sans-serif)"
 echo 'BUZON_FONT_FALLBACK_CONF=${SHARUN_DIR}/share/buzon/fontconfig/fallback.conf' >> "$APPDIR/.env"
 
-# Pin the message catalogues rather than leave them to be found: src/i18n.rs
+# Pin the message catalogues rather than leave them to be found: crates/buzon-i18n
 # looks beside the binary, which happens to land in the right place in the
 # bundle's layout, and a layout change upstream should not silently turn the
 # app monolingual.

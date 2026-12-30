@@ -1,0 +1,10 @@
+[package]
+name = "buzon-i18n"
+version = "0.1.0"
+edition = "2021"
+description = "Buzón's translations: the interface language, gettext lookups and writing direction"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+gettext-rs = { version = "0.8.0", features = ["gettext-system"] }
