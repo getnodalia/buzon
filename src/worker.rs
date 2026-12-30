@@ -64,7 +64,7 @@ pub(crate) use conn_test::{test_alias_smtp_blocking, test_connection_blocking, C
 pub(crate) use folders::folder_order;
 pub(crate) use folders::{chip_counts_all, snoozed_counts};
 use graph::run_graph;
-pub(crate) use headers::{clean_display_name, decode_header, unescape_quoted_str};
+pub(crate) use headers::{clean_display_name, decode_header};
 pub(crate) use imap::fetch_mode::readable_error;
 pub(crate) use imap::gmail::has_gmail_labels;
 pub(crate) use imap::keywords::is_system_keyword;

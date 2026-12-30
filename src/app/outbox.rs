@@ -124,7 +124,7 @@ impl AppModel {
             return;
         }
         message.body = crate::worker::extract_body(&item.raw);
-        message.date = crate::models::OutboxItem::waiting_label(item.queued_at);
+        message.date = crate::models::waiting_label(item.queued_at);
         self.attachments = crate::worker::extract_attachments_of(&item.raw);
         self.attachments_loading = false;
         self.sync_attachment_drawer();
