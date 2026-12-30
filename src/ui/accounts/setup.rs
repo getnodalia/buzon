@@ -276,7 +276,11 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
         .push_row
         .set_list_factory(Some(&non_ellipsizing_factory()));
     let sort_labels: Vec<String> = std::iter::once(i18n("Follow Settings"))
-        .chain(crate::config::FolderSort::ALL.iter().map(|s| s.label()))
+        .chain(
+            crate::config::FolderSort::ALL
+                .iter()
+                .map(|&s| crate::config::folder_sort_label(s)),
+        )
         .collect();
     let sort_labels: Vec<&str> = sort_labels.iter().map(String::as_str).collect();
     widgets
@@ -310,7 +314,7 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
         .set_list_factory(Some(&non_ellipsizing_factory()));
     let offline_labels: Vec<String> = crate::config::OfflineMail::ALL
         .iter()
-        .map(|o| o.label())
+        .map(|&o| crate::config::offline_mail_label(o))
         .collect();
     let offline_labels: Vec<&str> = offline_labels.iter().map(String::as_str).collect();
     widgets
@@ -336,7 +340,7 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
     widgets.form.offline_attachments_row.set_sensitive(false);
     let reply_labels: Vec<String> = crate::config::ReplyCopies::ALL
         .iter()
-        .map(|c| c.label())
+        .map(|&c| crate::config::reply_copies_label(c))
         .collect();
     let reply_labels: Vec<&str> = reply_labels.iter().map(String::as_str).collect();
     widgets

@@ -73,7 +73,7 @@ fn account_identities(
         format!("{} <{}>", cfg.name, cfg.email)
     };
     let cfg = Some(cfg);
-    let (signatures, default) = cfg.map(|c| c.signature_set()).unwrap_or_default();
+    let (signatures, default) = cfg.map(crate::config::signature_set).unwrap_or_default();
     let signature = default
         .map(|i| signatures[i].html.clone())
         .unwrap_or_default();

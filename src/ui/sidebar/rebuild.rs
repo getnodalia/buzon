@@ -486,8 +486,7 @@ impl Sidebar {
             unified_rows.push(UnifiedRow::Kind(FolderKind::Inbox));
         }
         unified_rows.extend(
-            self.unified_kinds
-                .listed()
+            crate::config::unified_kinds_listed(self.unified_kinds)
                 .into_iter()
                 .map(UnifiedRow::Kind),
         );

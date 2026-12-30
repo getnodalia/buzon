@@ -315,7 +315,7 @@ impl AppModel {
         } else {
             config::Forwarded::Queued
         };
-        self.forwarded_log.record(f.key, f.date, state);
+        config::record_forwarded(&mut self.forwarded_log, f.key, f.date, state);
         if !sent {
             self.notice_error(i18n_f(
                 "The forward of filter {rule} is waiting in the Outbox",

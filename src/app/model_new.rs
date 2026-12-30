@@ -513,7 +513,7 @@ impl AppModel {
             },
             filter_run: None,
             filter_moved: Default::default(),
-            forwarded_log: config::ForwardedLog::load(),
+            forwarded_log: config::load_forwarded_log(),
             auto_forwards: Vec::new(),
             auto_forward_inflight: Default::default(),
             auto_forward_tickets: Default::default(),

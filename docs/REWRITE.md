@@ -81,6 +81,7 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Meeting invitation parsing and iTIP replies | `buzon-formats::invite` | RFC 5545, RFC 5546 |
 | Sender verification and provider vouching | `buzon-formats::verify` | RFC 8601, RFC 8058 §4 |
 | OpenPGP detection, protected headers, Autocrypt and GnuPG status/keyring parsing | `buzon-formats::pgp` | RFC 3156, RFC 9788, Autocrypt |
+| Accounts, preferences, filters, smart folders, tags, focus mode, state, toolbar, window, remembered lists and settings bundles | `buzon-config` | TOML 1.0, `~/.config/buzon` schemas |
 
 ## Parity checklist
 

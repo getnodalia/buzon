@@ -363,6 +363,7 @@ dependencies = [
  "async-imap",
  "async-native-tls",
  "base64 0.23.1",
+ "buzon-config",
  "buzon-formats",
  "buzon-net",
  "cairo-rs",
@@ -412,6 +413,18 @@ dependencies = [
  "whatlang",
  "zbus 4.4.0",
  "zip",
+]
+
+[[package]]
+name = "buzon-config"
+version = "0.1.0"
+dependencies = [
+ "buzon-formats",
+ "dirs",
+ "getrandom 0.4.3",
+ "serde",
+ "toml 0.9.12+spec-1.1.0",
+ "tracing",
 ]
 
 [[package]]
