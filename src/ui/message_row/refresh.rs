@@ -237,7 +237,7 @@ impl Row {
             _ if single => w
                 .date
                 .set_label(&crate::models::date_short(msg.timestamp, &msg.date)),
-            _ => w.date.set_label(&msg.datetime_list()),
+            _ => w.date.set_label(&crate::models::datetime_list(msg)),
         }
         // Snoozed mail says when it comes back instead (#527).
         let until = shared.snoozed.borrow().until(msg);
@@ -261,7 +261,7 @@ impl Row {
         }
         // Sent mail that asked for a read receipt (#520): grey checkmarks,
         // green once one came back.
-        let mark = shared.receipt_marks.borrow().of(msg);
+        let mark = crate::models::receipt_mark_of(&shared.receipt_marks.borrow(), msg);
         w.receipt.set_visible(mark.is_some());
         w.receipt.set_css_classes(match &mark {
             Some(m) if m.read => &["read-receipt", "read"],
@@ -397,7 +397,7 @@ impl Row {
                 .meta
                 .people
                 .clone()
-                .unwrap_or_else(|| msg.shown_from_name().into_owned());
+                .unwrap_or_else(|| crate::models::shown_from_name(msg).into_owned());
             w.people.set_tooltip_text(Some(&people));
             w.people.set_label(&people);
             w.people.set_css_classes(weight);

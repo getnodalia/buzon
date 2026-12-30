@@ -210,7 +210,7 @@ pub(super) fn print_message_header_html(m: &Message) -> String {
     };
     format!(
         "<div class=\"buzon-print-msghdr\">{from} — {date}</div>",
-        date = escape_html(&m.datetime_full())
+        date = escape_html(&crate::models::datetime_full(m))
     )
 }
 
@@ -258,7 +258,7 @@ pub(super) fn print_header_html(message: Option<&Message>) -> String {
         to = row(&i18n("To:"), &m.to),
         cc = row(&i18n("Cc:"), &m.cc),
         bcc = row(&i18n("Bcc:"), &m.bcc),
-        date = row(&i18n("Date:"), &m.datetime_full()),
+        date = row(&i18n("Date:"), &crate::models::datetime_full(m)),
     )
 }
 

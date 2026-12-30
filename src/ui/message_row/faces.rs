@@ -115,11 +115,11 @@ impl Row {
             if let Some((name, addr)) = &data.meta.from {
                 return crate::contacts::shown_name(name, addr).into_owned();
             }
-            return data.msg.shown_from_name().into_owned();
+            return crate::models::shown_from_name(&data.msg).into_owned();
         }
         let names = recipient_names(&data.msg.to);
         if names.is_empty() {
-            data.msg.shown_from_name().into_owned()
+            crate::models::shown_from_name(&data.msg).into_owned()
         } else {
             format!("{} {names}", crate::i18n::i18n("To:"))
         }
@@ -139,7 +139,7 @@ impl Row {
         if let Some((name, addr)) = &data.meta.from {
             return crate::contacts::shown_name(name, addr).into_owned();
         }
-        data.msg.shown_from_name().into_owned()
+        crate::models::shown_from_name(&data.msg).into_owned()
     }
 
     /// The address face lookups run against — the first recipient's in a

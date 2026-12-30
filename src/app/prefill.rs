@@ -184,7 +184,10 @@ pub(super) fn sender_lines(m: &Message) -> String {
     };
     [
         i18n_f("From: {from}", &[("from", &from)]),
-        i18n_f("Date: {date}", &[("date", &m.datetime_full())]),
+        i18n_f(
+            "Date: {date}",
+            &[("date", &crate::models::datetime_full(m))],
+        ),
     ]
     .join("\n")
 }

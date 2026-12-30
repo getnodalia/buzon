@@ -363,8 +363,10 @@ dependencies = [
  "async-imap",
  "async-native-tls",
  "base64 0.23.1",
+ "buzon-cache",
  "buzon-config",
  "buzon-formats",
+ "buzon-models",
  "buzon-net",
  "cairo-rs",
  "chrono",
@@ -416,6 +418,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "buzon-cache"
+version = "0.1.0"
+dependencies = [
+ "buzon-config",
+ "buzon-formats",
+ "buzon-models",
+ "getrandom 0.4.3",
+ "rfc2047-decoder",
+ "rusqlite",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "buzon-config"
 version = "0.1.0"
 dependencies = [
@@ -440,6 +456,16 @@ dependencies = [
  "mail-parser",
  "markup5ever_rcdom",
  "pulldown-cmark",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "buzon-models"
+version = "0.1.0"
+dependencies = [
+ "buzon-config",
+ "buzon-formats",
  "serde",
  "serde_json",
 ]

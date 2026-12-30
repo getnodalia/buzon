@@ -437,10 +437,11 @@ pub(super) fn show_quota(
         widgets.form.quota_group.set_visible(false);
         return;
     };
-    widgets
-        .form
-        .quota_row
-        .set_subtitle(&format!("{} \u{b7} {}", q.used_line(), q.free_line()));
+    widgets.form.quota_row.set_subtitle(&format!(
+        "{} \u{b7} {}",
+        crate::models::quota_used_line(q),
+        crate::models::quota_free_line(q)
+    ));
     // GTK's own offsets mark a *low* value as the warning, which is a fuel
     // gauge's sense, not a mailbox's: here the warning is a full one.
     let bar = &widgets.form.quota_bar;

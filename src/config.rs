@@ -101,36 +101,6 @@ pub(crate) use secrets::*;
 use crate::i18n::{i18n, i18n_noop};
 use crate::models::FolderKind;
 
-fn to_config_kind(kind: FolderKind) -> buzon_config::FolderKind {
-    match kind {
-        FolderKind::Inbox => buzon_config::FolderKind::Inbox,
-        FolderKind::Starred => buzon_config::FolderKind::Starred,
-        FolderKind::Sent => buzon_config::FolderKind::Sent,
-        FolderKind::Drafts => buzon_config::FolderKind::Drafts,
-        FolderKind::Templates => buzon_config::FolderKind::Templates,
-        FolderKind::Snoozed => buzon_config::FolderKind::Snoozed,
-        FolderKind::Archive => buzon_config::FolderKind::Archive,
-        FolderKind::Junk => buzon_config::FolderKind::Junk,
-        FolderKind::Trash => buzon_config::FolderKind::Trash,
-        FolderKind::Custom => buzon_config::FolderKind::Custom,
-    }
-}
-
-fn from_config_kind(kind: buzon_config::FolderKind) -> FolderKind {
-    match kind {
-        buzon_config::FolderKind::Inbox => FolderKind::Inbox,
-        buzon_config::FolderKind::Starred => FolderKind::Starred,
-        buzon_config::FolderKind::Sent => FolderKind::Sent,
-        buzon_config::FolderKind::Drafts => FolderKind::Drafts,
-        buzon_config::FolderKind::Templates => FolderKind::Templates,
-        buzon_config::FolderKind::Snoozed => FolderKind::Snoozed,
-        buzon_config::FolderKind::Archive => FolderKind::Archive,
-        buzon_config::FolderKind::Junk => FolderKind::Junk,
-        buzon_config::FolderKind::Trash => FolderKind::Trash,
-        buzon_config::FolderKind::Custom => FolderKind::Custom,
-    }
-}
-
 /// Construct the local "On This Computer" account with localized name.
 pub(crate) fn local_account() -> AccountConfig {
     buzon_config::accounts::local_account_named(i18n("On This Computer"))
@@ -243,41 +213,37 @@ pub(crate) fn reply_copies_label(copies: ReplyCopies) -> String {
 
 /// True when `kinds` includes `kind`.
 pub(crate) fn unified_kinds_has(kinds: UnifiedKinds, kind: FolderKind) -> bool {
-    kinds.has_kind(to_config_kind(kind))
+    kinds.has_kind(kind)
 }
 
 /// Enabled unified [`FolderKind`] values in sidebar order.
 pub(crate) fn unified_kinds_listed(kinds: UnifiedKinds) -> Vec<FolderKind> {
-    kinds
-        .listed_kinds()
-        .into_iter()
-        .map(from_config_kind)
-        .collect()
+    kinds.listed_kinds()
 }
 
 /// True when `chips` enables an unread chip for `kind`.
 pub(crate) fn unified_chips_has(chips: UnifiedChips, kind: FolderKind) -> bool {
-    chips.has_kind(to_config_kind(kind))
+    chips.has_kind(kind)
 }
 
 /// True when `fold` collapses unified `kind` in rail mode.
 pub(crate) fn rail_fold_kind(fold: RailFold, kind: FolderKind) -> bool {
-    fold.folds_folder_kind(to_config_kind(kind))
+    fold.folds_folder_kind(kind)
 }
 
 /// Map a [`SmartFolderKind`] to its [`FolderKind`].
 pub(crate) fn smart_folder_kind(kind: SmartFolderKind) -> FolderKind {
-    from_config_kind(kind.folder_kind())
+    kind.folder_kind()
 }
 
 /// True when `grant` permits assistant access to folder `path` of role `kind`.
 pub(crate) fn folder_allowed(grant: &AccountGrant, path: &str, kind: FolderKind) -> bool {
-    grant.folder_allowed_kind(path, to_config_kind(kind))
+    grant.folder_allowed_kind(path, kind)
 }
 
 /// True when `full` assistant access covers `kind` automatically.
 pub(crate) fn full_covers(kind: FolderKind) -> bool {
-    AccountGrant::full_covers_kind(to_config_kind(kind))
+    AccountGrant::full_covers_kind(kind)
 }
 
 // Keep `xtr` extracting static English column and toolbar labels stored in `buzon-config`.

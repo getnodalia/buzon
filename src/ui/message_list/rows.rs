@@ -56,7 +56,7 @@ fn newest_line(
         )
     } else if count > 1 {
         (
-            Some(newest_here.datetime_list()),
+            Some(crate::models::datetime_list(newest_here)),
             Some((newest_here.from_name.clone(), newest_here.from_addr.clone())),
             Some(newest_here.preview.clone()),
             Some((newest_here.timestamp, newest_here.date.clone())),

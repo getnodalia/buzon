@@ -39,7 +39,7 @@ pub(crate) fn render_raw(raw: &[u8]) -> (String, crate::models::SenderCheck, boo
 
 /// The reader's stand-in for a message that could not be decrypted.
 fn pgp_notice(status: &crate::models::PgpStatus) -> String {
-    let mut text = status.summary();
+    let mut text = crate::models::pgp_summary(status);
     for n in &status.notes {
         text.push('\n');
         text.push_str(n);

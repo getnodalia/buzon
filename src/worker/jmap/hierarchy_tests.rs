@@ -70,10 +70,15 @@ fn live_mailboxes_nest_move_and_keep_their_names() {
         let h = FolderHierarchy::slashed(s.top_level);
         let pid = std::process::id();
         let top = h
-            .child("", &h.leaf_for(&format!("h554 a/b {pid}")).unwrap())
+            .child(
+                "",
+                &crate::models::leaf_for(&h, &format!("h554 a/b {pid}")).unwrap(),
+            )
             .unwrap();
         w.on_create_folder(top.clone()).await;
-        let child = h.child(&top, &h.leaf_for("Café").unwrap()).unwrap();
+        let child = h
+            .child(&top, &crate::models::leaf_for(&h, "Café").unwrap())
+            .unwrap();
         w.on_create_folder(child.clone()).await;
         assert!(w.state.folders.contains_key(&top), "{top:?} listed");
         assert!(w.state.folders.contains_key(&child), "{child:?} listed");
@@ -105,7 +110,10 @@ fn live_mailboxes_nest_move_and_keep_their_names() {
 
         // Out to the top under a new name: one Mailbox/set.
         let moved = h
-            .child("", &h.leaf_for(&format!("h554 moved {pid}")).unwrap())
+            .child(
+                "",
+                &crate::models::leaf_for(&h, &format!("h554 moved {pid}")).unwrap(),
+            )
             .unwrap();
         w.on_rename_folder(child.clone(), moved.clone()).await;
         assert!(w.state.folders.contains_key(&moved), "{moved:?} listed");

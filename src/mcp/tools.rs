@@ -436,7 +436,7 @@ impl Mail {
                 args.folder.unwrap_or_default()
             ));
         }
-        let hits = cache.find_messages(&scopes, &query, limit, offset);
+        let hits = crate::cache::find_messages(&cache, &scopes, &query, limit, offset);
         let out: Vec<SummaryOut> = hits
             .into_iter()
             .filter_map(|(account_id, path, m)| {

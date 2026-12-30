@@ -279,7 +279,11 @@ impl AppModel {
                     heading,
                     subject: indicator::clip(&m.subject, 60),
                     preview: indicator::clip(&m.preview, 70),
-                    icon: indicator::sender_icon(&m.shown_from_name(), &m.from_addr, texture),
+                    icon: indicator::sender_icon(
+                        &crate::models::shown_from_name(m),
+                        &m.from_addr,
+                        texture,
+                    ),
                 }
             })
             .collect()

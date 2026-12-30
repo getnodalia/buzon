@@ -82,6 +82,8 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Sender verification and provider vouching | `buzon-formats::verify` | RFC 8601, RFC 8058 §4 |
 | OpenPGP detection, protected headers, Autocrypt and GnuPG status/keyring parsing | `buzon-formats::pgp` | RFC 3156, RFC 9788, Autocrypt |
 | Accounts, preferences, filters, smart folders, tags, focus mode, state, toolbar, window, remembered lists and settings bundles | `buzon-config` | TOML 1.0, `~/.config/buzon` schemas |
+| Domain models (accounts, folders, hierarchy, messages, attachments, outbox, receipts, verdicts) | `buzon-models` | Behaviour of the app, RFC 3501 / RFC 5545 / stored enum codes |
+| Local SQLite/SQLCipher 4 cache, migrations (v0–v24), FTS5 body index, threading, outbox, offline retention, gallery, address history, assistant scoped search and smart scans | `buzon-cache` | SQLite 3 / SQLCipher 4, FTS5, `~/.local/share/buzon/cache.db` schema (also fixes empty-`keep` SQL syntax bug in `remove_downloaded_sparing`) |
 
 ## Parity checklist
 

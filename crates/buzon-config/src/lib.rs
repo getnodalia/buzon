@@ -48,6 +48,24 @@ pub enum FolderKind {
     Custom,
 }
 
+impl FolderKind {
+    /// Symbolic icon name representing this folder role.
+    pub fn icon(self) -> &'static str {
+        match self {
+            Self::Inbox => "mail-inbox-symbolic",
+            Self::Starred => "starred-symbolic",
+            Self::Sent => "mail-send-symbolic",
+            Self::Drafts => "document-edit-symbolic",
+            Self::Templates => "folder-templates-symbolic",
+            Self::Snoozed => "alarm-symbolic",
+            Self::Archive => "mail-archive-symbolic",
+            Self::Junk => "mail-mark-junk-symbolic",
+            Self::Trash => "user-trash-symbolic",
+            Self::Custom => "folder-symbolic",
+        }
+    }
+}
+
 static TEMP_SERIAL: AtomicU32 = AtomicU32::new(0);
 static STABLE_FLATPAK_DATA: OnceLock<bool> = OnceLock::new();
 

@@ -362,7 +362,7 @@ fn circle_html(m: &Message, dark: bool) -> String {
             .map(|uri| format!("<img class=\"buzon-ava\" src=\"{uri}\" alt=\"\">"))
     };
     own.or_else(face).unwrap_or_else(|| {
-        let initial = crate::ui::initials::word_initials(&m.shown_from_name())
+        let initial = crate::ui::initials::word_initials(&crate::models::shown_from_name(m))
             .first()
             .copied()
             .or_else(|| m.from_addr.trim().chars().next())
@@ -553,7 +553,7 @@ fn card_html(cards: &Cards<'_>, m: &Message, ava_html: &str, body: String) -> St
         // display name is attacker-controlled (and RFC 2047-decoded,
         // so any byte sequence can be delivered), and this document
         // is the trusted wrapper — not a sandboxed message frame.
-        from = escape_html(&m.shown_from_name()),
+        from = escape_html(&crate::models::shown_from_name(m)),
         // An initials circle, tinted per sender address, so who
         // wrote each card — and which cards are your own replies —
         // reads at a glance (#22). Nothing is linked: a picture
@@ -575,7 +575,7 @@ fn card_html(cards: &Cards<'_>, m: &Message, ava_html: &str, body: String) -> St
                 escape_html(&m.from_addr).replace('"', "&quot;")
             )
         },
-        date = escape_html(&m.datetime_full()),
+        date = escape_html(&crate::models::datetime_full(m)),
         // Everyone the message went to, tucked behind a small chip so
         // a card's header stays one line tall until asked. Escaped
         // like the sender: recipient headers are attacker-controlled.

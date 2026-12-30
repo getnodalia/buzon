@@ -19,7 +19,7 @@ impl AppModel {
         self.sidebars_emit(SidebarInput::SetOutboxCount(items.len() as u32));
         if self.showing_outbox {
             self.message_list.emit(MessageListInput::SetMessages {
-                messages: items.iter().map(|i| i.as_message()).collect(),
+                messages: items.iter().map(crate::models::outbox_as_message).collect(),
             });
         }
     }
@@ -98,7 +98,7 @@ impl AppModel {
     /// Render a queued message in the reader. Its bytes are stored with it, so
     /// this is a local render — the same one the worker would produce.
     pub(super) fn show_outbox_message(&mut self, item: &crate::models::OutboxItem) {
-        let mut message = item.as_message();
+        let mut message = crate::models::outbox_as_message(item);
         // A message on its way out has no bytes yet (#434): it shows as
         // its card in Sent will.
         let outgoing = self

@@ -27,7 +27,11 @@ pub(super) fn build_cell(
     cell.add_css_class("gallery-cell");
     cell.set_hexpand(true);
     cell.set_halign(gtk::Align::Fill);
-    cell.set_tooltip_text(Some(&format!("{} — {}", item.name, item.human_size())));
+    cell.set_tooltip_text(Some(&format!(
+        "{} — {}",
+        item.name,
+        crate::models::gallery_item_human_size(item)
+    )));
 
     // Lock the thumbnail section to a 4:3 aspect ratio; its width tracks the
     // (responsive) column width and the height follows, filling the cell.
@@ -147,11 +151,11 @@ fn append_cell_labels(cell: &gtk::Box, item: &GalleryItem) {
     }
 
     let mut meta = vec![folder_label(item)];
-    let date = item.date_label();
+    let date = crate::models::gallery_item_date_label(item);
     if !date.is_empty() {
         meta.push(date);
     }
-    meta.push(item.human_size());
+    meta.push(crate::models::gallery_item_human_size(item));
     let sub = gtk::Label::new(Some(&meta.join(" · ")));
     sub.set_ellipsize(gtk::pango::EllipsizeMode::End);
     sub.set_max_width_chars(18);
