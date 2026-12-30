@@ -63,8 +63,8 @@ impl KeyShow {
         match self {
             KeyShow::All => true,
             KeyShow::Trusted => key.fully_vouched(),
-            KeyShow::NotTrusted => key.usable() && !key.fully_vouched(),
-            KeyShow::Unusable => !key.usable(),
+            KeyShow::NotTrusted => pgp::is_usable(key) && !key.fully_vouched(),
+            KeyShow::Unusable => !pgp::is_usable(key),
         }
     }
 }
@@ -96,7 +96,7 @@ pub(super) fn key_row(
             i18n("signs only: no encryption subkey")
         });
     } else {
-        parts.push(key.validity.label());
+        parts.push(pgp::validity_label(key.validity));
     }
     if key.uids.len() > 1 {
         parts.push(ni18n_f(
@@ -108,7 +108,7 @@ pub(super) fn key_row(
     }
     row.set_subtitle(&gtk::glib::markup_escape_text(&parts.join(" · ")));
     row.set_tooltip_text(Some(&key.fingerprint_display()));
-    if !key.usable() {
+    if !pgp::is_usable(key) {
         row.add_css_class("dim-label");
     }
     let action = |icon: &str, tip: &str| {
@@ -140,7 +140,7 @@ pub(super) fn key_row(
             seal.set_tooltip_text(Some(&i18n("Trusted")));
             seal.add_css_class("accent");
             row.add_suffix(&seal);
-        } else if key.usable() {
+        } else if pgp::is_usable(key) {
             let trust = gtk::Button::with_label(&i18n("Trust…"));
             trust.set_valign(gtk::Align::Center);
             trust.add_css_class("flat");

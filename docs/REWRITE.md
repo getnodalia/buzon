@@ -79,6 +79,8 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Reader View HTML normalization and block extraction | `buzon-formats::reader` | HTML |
 | Mailing-list unsubscribe detection | `buzon-formats::unsubscribe` | RFC 2369, RFC 8058 |
 | Meeting invitation parsing and iTIP replies | `buzon-formats::invite` | RFC 5545, RFC 5546 |
+| Sender verification and provider vouching | `buzon-formats::verify` | RFC 8601, RFC 8058 §4 |
+| OpenPGP detection, protected headers, Autocrypt and GnuPG status/keyring parsing | `buzon-formats::pgp` | RFC 3156, RFC 9788, Autocrypt |
 
 ## Parity checklist
 

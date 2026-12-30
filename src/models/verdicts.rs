@@ -68,52 +68,7 @@ impl SenderTrust {
     }
 }
 
-/// How far the user's keyring trusts an OpenPGP signing key (#133).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub(crate) enum PgpTrust {
-    /// Fully or ultimately trusted: a key the user vouched for.
-    Full,
-    Marginal,
-    /// In the keyring, but never assessed.
-    Unknown,
-    /// Explicitly distrusted.
-    Never,
-}
-
-/// The verdict on an OpenPGP signature (#133).
-#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub(crate) enum PgpSignature {
-    /// Not signed (or nothing gpg could say about it).
-    #[default]
-    None,
-    Good {
-        signer: String,
-        key_id: String,
-        trust: PgpTrust,
-        /// The signing key carries no user id with the From address: the
-        /// signature is sound, but proves only that the key's owner wrote
-        /// it, not the person the From names.
-        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-        from_mismatch: bool,
-    },
-    /// The signature does not match the content.
-    Bad {
-        signer: String,
-    },
-    /// Signed with a key the keyring does not hold.
-    NoKey {
-        key_id: String,
-    },
-    ExpiredKey {
-        signer: String,
-    },
-    RevokedKey {
-        signer: String,
-    },
-    ExpiredSignature {
-        signer: String,
-    },
-}
+pub(crate) use buzon_formats::pgp::{PgpSignature, PgpTrust};
 
 /// What OpenPGP made of a message (#133): encrypted or not, decrypted or
 /// not, and the signature's standing. Carried on the sender check so it
@@ -299,8 +254,12 @@ impl PgpStatus {
     }
 }
 
-pub(crate) use buzon_formats::invite::{Invite, InvitePerson};
-pub(crate) use buzon_formats::unsubscribe::{ReplyRoute, Unsubscribe};
+pub(crate) use buzon_formats::invite::Invite;
+#[cfg_attr(not(test), allow(unused_imports))]
+pub(crate) use buzon_formats::invite::InvitePerson;
+#[cfg_attr(not(test), allow(unused_imports))]
+pub(crate) use buzon_formats::unsubscribe::ReplyRoute;
+pub(crate) use buzon_formats::unsubscribe::Unsubscribe;
 
 /// An answer to an invitation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]

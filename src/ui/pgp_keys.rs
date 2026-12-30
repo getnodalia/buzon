@@ -814,7 +814,7 @@ impl PgpKeys {
         let Some(key) = self.others.iter().find(|k| k.fingerprint == fpr).cloned() else {
             return;
         };
-        if self.own.iter().all(|k| !(k.usable() && k.can_sign)) {
+        if self.own.iter().all(|k| !(pgp::is_usable(k) && k.can_sign)) {
             self.toast(&i18n(
                 "Generate a key of your own first: trusting a key means signing it with yours.",
             ));
@@ -853,7 +853,7 @@ impl PgpKeys {
         let signer = self
             .own
             .iter()
-            .find(|k| k.usable() && k.can_sign)
+            .find(|k| pgp::is_usable(k) && k.can_sign)
             .map(|k| k.fingerprint.clone());
         sender.oneshot_command(async move {
             let r = tokio::task::spawn_blocking(move || {

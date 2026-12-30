@@ -326,7 +326,7 @@ fn fill_pgp_key_row(widgets: &AccountsWindowWidgets, chosen: Option<&str>) {
             }
             crate::mail::pgp::list_keys(&crate::mail::pgp::Gpg::system(), true)
                 .into_iter()
-                .filter(|k| k.usable() && k.can_sign)
+                .filter(|k| crate::mail::pgp::is_usable(k) && k.can_sign)
                 .collect::<Vec<_>>()
         })
         .await
