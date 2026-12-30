@@ -6,7 +6,7 @@ use crate::models::Message;
 use crate::ui::compose::ComposePrefill;
 
 use crate::mail::attribution::attribution;
-use crate::mail::quote::{body_is_plain_text, quoted_original};
+use buzon_formats::quote::{body_is_plain_text, quoted_original};
 
 /// A reply's subject: the original's, with one "Re:" in front.
 pub(super) fn reply_subject(subject: &str) -> String {

@@ -206,7 +206,7 @@ pub(super) fn auto_direction(doc: &str) -> String {
     } else {
         doc.to_string()
     };
-    let plain = if crate::mail::quote::body_is_pre_wrap(&doc) {
+    let plain = if buzon_formats::quote::body_is_pre_wrap(&doc) {
         "body,.buzon-plain"
     } else if lower.contains("buzon-plain") {
         ".buzon-plain"

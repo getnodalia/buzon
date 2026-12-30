@@ -366,7 +366,7 @@ pub(crate) fn translate(
         texts
             .pop()
             .map(|t| {
-                crate::mail::markdown::plain_text(&t)
+                buzon_formats::markdown::plain_text(&t)
                     .split_whitespace()
                     .collect::<Vec<_>>()
                     .join(" ")

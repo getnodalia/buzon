@@ -103,8 +103,8 @@ impl MessageView {
                  if(l){{l.className='buzon-sens on';l.title={title:?};\
                  l.style.setProperty('--buzon-sens',{color:?});\
                  var t=l.querySelector('.buzon-sens-text');if(t)t.textContent={text:?};}}",
-                title = l.summary(),
-                text = l.short_label(),
+                title = crate::mail::sensitivity::summary(l),
+                text = crate::mail::sensitivity::short_label(l),
                 color = l.color,
             ),
             None => String::new(),

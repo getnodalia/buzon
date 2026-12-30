@@ -17,8 +17,8 @@ use super::prefill::{
     stage_attachments,
 };
 use super::uri_queue::parse_mailto;
-use crate::mail::quote::editable_copy_html;
 use crate::ui::keymap::WindowCompose;
+use buzon_formats::quote::editable_copy_html;
 
 impl AppModel {
     /// Where a just-saved draft is, by its Message-ID, among the Drafts
@@ -177,7 +177,7 @@ impl AppModel {
             to: m.to.clone(),
             cc: m.cc.clone(),
             subject: m.subject.clone(),
-            written_plain: crate::mail::quote::body_is_plain_text(&body_html),
+            written_plain: buzon_formats::quote::body_is_plain_text(&body_html),
             body_html,
             from_address: m.from_addr.clone(),
             attachments: extra.attach,
@@ -375,7 +375,7 @@ impl AppModel {
                 cc: m.cc.clone(),
                 subject: m.subject.clone(),
                 body_html: editable_copy_html(&m.body),
-                written_plain: crate::mail::quote::body_is_plain_text(&m.body),
+                written_plain: buzon_formats::quote::body_is_plain_text(&m.body),
                 attachments,
                 from_address: if template {
                     m.from_addr.clone()

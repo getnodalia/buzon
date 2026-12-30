@@ -504,7 +504,7 @@ impl Component for Compose {
             }
             ComposeFormat::Html => editor.set_source(
                 SourceKind::Html,
-                &crate::mail::markdown::pretty_html(&content),
+                &buzon_formats::markdown::pretty_html(&content),
             ),
             ComposeFormat::Rich | ComposeFormat::Plain => {}
         }
@@ -920,9 +920,9 @@ impl Component for Compose {
 
                 ComposeInput::ShowPreview(body) => {
                     let html = match self.format {
-                        ComposeFormat::Markdown => {
-                            buzon_formats::direction::stamp(&crate::mail::markdown::to_html(&body))
-                        }
+                        ComposeFormat::Markdown => buzon_formats::direction::stamp(
+                            &buzon_formats::markdown::to_html(&body),
+                        ),
                         ComposeFormat::Html => buzon_formats::direction::stamp(&body),
                         _ => body,
                     };

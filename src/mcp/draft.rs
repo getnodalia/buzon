@@ -217,7 +217,7 @@ pub(crate) fn text_html(text: &str) -> String {
         .split("\n\n")
         .map(|p| p.trim_matches('\n'))
         .filter(|p| !p.trim().is_empty())
-        .map(|p| format!("<div>{}</div>", crate::mail::quote::escaped_lines(p)))
+        .map(|p| format!("<div>{}</div>", buzon_formats::quote::escaped_lines(p)))
         .collect();
     paragraphs.join("<div><br></div>")
 }

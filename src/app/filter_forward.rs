@@ -6,9 +6,9 @@
 
 use crate::config;
 use crate::i18n::i18n_f;
-use crate::mail::quote::quoted_original;
 use crate::models::Message;
 use crate::worker::{MailRequest, OutgoingMessage};
+use buzon_formats::quote::quoted_original;
 
 use super::conversation::{body_key, BodyKey};
 use super::filter_actions::ForwardJob;
@@ -56,8 +56,8 @@ pub(super) fn forward_outgoing(
     attachments: Vec<String>,
 ) -> OutgoingMessage {
     let html =
-        crate::mail::markdown::sanitize_outgoing(&quoted_original(&forward_header(m), &m.body));
-    let body = crate::mail::markdown::html_to_text(&html);
+        buzon_formats::markdown::sanitize_outgoing(&quoted_original(&forward_header(m), &m.body));
+    let body = buzon_formats::markdown::html_to_text(&html);
     OutgoingMessage {
         from_account_id: m.account_id,
         from_alias: None,

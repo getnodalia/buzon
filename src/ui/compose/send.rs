@@ -230,14 +230,14 @@ impl Compose {
             ComposeFormat::Rich => (body, text),
             ComposeFormat::Plain => (String::new(), text),
             ComposeFormat::Markdown => {
-                let html = crate::mail::markdown::sanitize_outgoing(
-                    &crate::mail::markdown::to_html(&body),
+                let html = buzon_formats::markdown::sanitize_outgoing(
+                    &buzon_formats::markdown::to_html(&body),
                 );
                 (html, body)
             }
             ComposeFormat::Html => {
-                let text = crate::mail::markdown::html_to_text(&body);
-                (crate::mail::markdown::sanitize_outgoing(&body), text)
+                let text = buzon_formats::markdown::html_to_text(&body);
+                (buzon_formats::markdown::sanitize_outgoing(&body), text)
             }
         }
     }

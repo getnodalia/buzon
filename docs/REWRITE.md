@@ -71,6 +71,14 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Links without trackers and redirectors | `buzon-formats::link_clean` | RFC 3986 and the trackers' own parameter names |
 | Addresses written out in text, in Markdown messages | `buzon-formats::find_urls` | Behaviour of the app |
 | Unfolding header values | `buzon-formats::header_value` | RFC 5322 §2.2.3 |
+| Reply attribution templates | `buzon-formats::attribution` | Behaviour of the app |
+| Sensitivity labels (`msip_labels` and `Sensitivity`) | `buzon-formats::sensitivity` | Microsoft Purview, RFC 2156 |
+| Mail merge CSV parsing, placeholders and draft stand-ins | `buzon-formats::merge` | RFC 4180, RFC 5322 |
+| Markdown rendering, HTML-to-Markdown and outgoing sanitization | `buzon-formats::markdown` | CommonMark, GFM, HTML |
+| Quoting replies and forwards, plain-text detection | `buzon-formats::quote` | HTML, CSS inline styling |
+| Reader View HTML normalization and block extraction | `buzon-formats::reader` | HTML |
+| Mailing-list unsubscribe detection | `buzon-formats::unsubscribe` | RFC 2369, RFC 8058 |
+| Meeting invitation parsing and iTIP replies | `buzon-formats::invite` | RFC 5545, RFC 5546 |
 
 ## Parity checklist
 

@@ -418,13 +418,17 @@ dependencies = [
 name = "buzon-formats"
 version = "0.1.0"
 dependencies = [
+ "ammonia",
  "base64 0.23.1",
  "cfb",
  "chrono",
+ "css-inline",
  "html5ever",
  "mail-parser",
  "markup5ever_rcdom",
+ "pulldown-cmark",
  "serde",
+ "serde_json",
 ]
 
 [[package]]

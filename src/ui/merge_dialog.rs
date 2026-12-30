@@ -12,7 +12,10 @@ use ndl::prelude::*;
 use crate::config::ComposeFormat;
 use crate::contacts::Contact;
 use crate::i18n::{i18n, i18n_f, ni18n_f};
-use crate::mail::merge::{group_table, parse_csv, Letter, Missing, Place, Table};
+use crate::mail::merge::{
+    address_column, group_table, letter_for, parse_csv, preview_text, sendable, Letter, Missing,
+    Place, Table,
+};
 
 /// What the dialog opens with.
 pub(crate) struct Start {
@@ -52,7 +55,7 @@ fn merge(start: &Start, table: &Table, blank: bool) -> Merged {
         ..Default::default()
     };
     if letter.to.trim().is_empty() {
-        match table.address_column() {
+        match address_column(table) {
             Some(col) => letter.to = format!("{{{{{}}}}}", table.columns[col]),
             None => return needs_field(),
         }
@@ -71,8 +74,8 @@ fn merge(start: &Start, table: &Table, blank: bool) -> Merged {
         ..Default::default()
     };
     for row in 0..table.rows.len() {
-        let one = table.letter_for(&letter, row, start.format, blank);
-        if one.sendable() {
+        let one = letter_for(table, &letter, row, start.format, blank);
+        if sendable(&one) {
             merged.letters.push(one);
         } else {
             merged.skipped += 1;
@@ -355,7 +358,7 @@ pub(crate) fn show(
             };
             to.set_label(&letter.to);
             subject.set_label(&letter.subject);
-            body.set_label(letter.preview_text(start.format).trim());
+            body.set_label(preview_text(letter, start.format).trim());
             count.set_label(&i18n_f(
                 "{n} of {total}",
                 &[("n", &(i + 1).to_string()), ("total", &n.to_string())],

@@ -125,7 +125,7 @@ fn gather(raw: &[u8]) -> Evidence {
     let Some(parsed) = MessageParser::default().parse(raw) else {
         return ev;
     };
-    ev.unsubscribe = crate::mail::unsubscribe::detect(&parsed);
+    ev.unsubscribe = buzon_formats::unsubscribe::detect(&parsed);
     ev.invite = crate::mail::invite::detect(&parsed).map(Box::new);
     ev.label = crate::mail::sensitivity::detect(&parsed);
     ev.receipt = buzon_formats::receipt::detect(&parsed);

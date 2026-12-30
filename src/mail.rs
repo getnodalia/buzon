@@ -3,11 +3,7 @@
 
 pub(crate) mod attribution;
 pub(crate) mod invite;
-pub(crate) mod markdown;
 pub(crate) mod merge;
 pub(crate) mod pgp;
-pub(crate) mod quote;
-pub(crate) mod reader;
 pub(crate) mod sensitivity;
-pub(crate) mod unsubscribe;
 pub(crate) mod verify;
