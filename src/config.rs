@@ -282,8 +282,8 @@ pub(crate) fn full_covers(kind: FolderKind) -> bool {
 
 // Keep `xtr` extracting static English column and toolbar labels stored in `buzon-config`.
 #[allow(dead_code)]
-fn _pot_markers() -> &'static [&'static str] {
-    &[
+fn _pot_markers() -> [&'static str; 23] {
+    [
         i18n_noop("Star"),
         i18n_noop("Replied"),
         i18n_noop("Sender"),
