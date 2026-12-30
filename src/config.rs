@@ -6,6 +6,7 @@
 
 #[cfg(test)]
 pub(crate) mod golden;
+mod secret_store;
 mod secrets;
 
 #[allow(unused_imports)]

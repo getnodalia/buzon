@@ -356,15 +356,6 @@ pub(crate) fn pgp_short_label(status: &PgpStatus) -> String {
     }
 }
 
-#[cfg(test)]
-pub(crate) mod test_util {
-    use super::Message;
-
-    pub(crate) fn msg(account_id: u32, folder_id: u32, uid: u32) -> Message {
-        Message::with_ids(account_id, folder_id, uid)
-    }
-}
-
 // Keep `xtr` extracting static English strings stored in `buzon-models`.
 #[allow(dead_code)]
 fn _pot_markers() -> [&'static str; 10] {
@@ -380,4 +371,13 @@ fn _pot_markers() -> [&'static str; 10] {
         i18n_noop("Starred"),
         i18n_noop("This message hasn't been checked."),
     ]
+}
+
+#[cfg(test)]
+pub(crate) mod test_util {
+    use super::Message;
+
+    pub(crate) fn msg(account_id: u32, folder_id: u32, uid: u32) -> Message {
+        Message::with_ids(account_id, folder_id, uid)
+    }
 }
