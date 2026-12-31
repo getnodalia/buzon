@@ -2,7 +2,8 @@
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
 //! The Preferences window: its pages at the left, the chosen page at the right,
-//! and a search that looks through all of them.
+//! and a search that looks through all of them. An account's settings are the
+//! same window with the account's own pages.
 
 use buzon_i18n::i18n;
 use egui::{
@@ -25,6 +26,8 @@ pub struct Page {
 }
 
 pub struct Model {
+    /// "Preferences", or the name of the account being set up.
+    pub title: String,
     pub pages: Vec<Page>,
     pub current: u64,
     pub search: String,
@@ -59,7 +62,7 @@ pub fn show(ui: &mut Ui, look: &Look, model: &mut Model) -> Outcome {
     text(
         ui,
         pos2(nav.left() + 20.0, nav.top() + 30.0),
-        &i18n("Preferences"),
+        &model.title,
         look.strong(16.0),
         look.ink,
         NAV - 30.0,

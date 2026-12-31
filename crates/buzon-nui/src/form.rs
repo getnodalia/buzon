@@ -5,8 +5,8 @@
 //! one control. Preferences, accounts, filters and contacts are all made of it.
 
 use egui::{
-    pos2, vec2, CornerRadius, CursorIcon, FontSelection, Margin, Rect, Response, Role, Sense,
-    Stroke, StrokeKind, TextEdit, Ui, UiBuilder, WidgetInfo,
+    pos2, vec2, Color32, CornerRadius, CursorIcon, FontSelection, Margin, Rect, Response, Role,
+    Sense, Stroke, StrokeKind, TextEdit, Ui, UiBuilder, WidgetInfo,
 };
 
 use crate::look::Look;
@@ -32,6 +32,12 @@ pub enum Control {
         shown: String,
     },
     Button(String),
+    /// Several buttons side by side, such as a key's "Trust" and "Delete".
+    Buttons(Vec<String>),
+    /// Room for something the host draws, such as the HTML editor of a signature.
+    Host(f32),
+    /// Colours to pick one from, and which is chosen.
+    Colours(Vec<Color32>, usize),
     /// A fact, or a row that only leads somewhere else.
     Value(String),
     Open,
@@ -43,6 +49,8 @@ pub struct Row {
     pub subtitle: String,
     pub control: Control,
     pub enabled: bool,
+    /// The colour of a tag, shown before its name.
+    pub dot: Option<Color32>,
 }
 
 impl Row {
@@ -53,7 +61,13 @@ impl Row {
             subtitle: String::new(),
             control,
             enabled: true,
+            dot: None,
         }
+    }
+
+    pub fn dot(mut self, colour: Color32) -> Self {
+        self.dot = Some(colour);
+        self
     }
 
     pub fn about(mut self, subtitle: impl Into<String>) -> Self {
@@ -75,9 +89,11 @@ pub enum Action {
     Changed(u64),
     Slide(u64, f32),
     Press(u64),
+    /// One of a row of several buttons.
+    PressAt(u64, usize),
 }
 
-/// Where the host puts a password entry.
+/// Where the host puts something of its own: a password entry, an editor.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Secret {
     pub row: u64,
@@ -88,6 +104,8 @@ pub struct Secret {
 pub struct Outcome {
     pub actions: Vec<Action>,
     pub secrets: Vec<Secret>,
+    /// The rooms of [`Control::Host`] rows.
+    pub hosted: Vec<Secret>,
 }
 
 pub fn show(ui: &mut Ui, look: &Look, sections: &mut [Section], outcome: &mut Outcome) {
@@ -153,6 +171,28 @@ pub fn show(ui: &mut Ui, look: &Look, sections: &mut [Section], outcome: &mut Ou
 
 fn draw(ui: &mut Ui, look: &Look, row: &mut Row, outcome: &mut Outcome) -> Rect {
     let width = ui.available_width();
+    if let Control::Host(height) = row.control {
+        let (rect, _) = ui.allocate_exact_size(vec2(width, height + 34.0), Sense::hover());
+        text(
+            ui,
+            pos2(rect.left() + 16.0, rect.top() + 18.0),
+            &row.title,
+            look.medium(13.5),
+            look.ink,
+            width - 32.0,
+        );
+        let room = Rect::from_min_max(
+            pos2(rect.left() + 16.0, rect.top() + 32.0),
+            pos2(rect.right() - 16.0, rect.bottom() - 10.0),
+        );
+        ui.painter()
+            .rect_filled(room, CornerRadius::same(12), look.sunken);
+        outcome.hosted.push(Secret {
+            row: row.id,
+            rect: room,
+        });
+        return rect;
+    }
     let control = control_width(ui, look, &row.control, width);
     let room = (width - control - 48.0).max(80.0);
     let subtitle = (!row.subtitle.is_empty()).then(|| {
@@ -164,7 +204,12 @@ fn draw(ui: &mut Ui, look: &Look, row: &mut Row, outcome: &mut Outcome) -> Rect 
         .map_or(48.0, |g| (g.size().y + 38.0).max(56.0));
     let (rect, _) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
     let ink = if row.enabled { look.ink } else { look.faint };
-    let x = rect.left() + 16.0;
+    let mut x = rect.left() + 16.0;
+    if let Some(colour) = row.dot {
+        ui.painter()
+            .circle_filled(pos2(x + 5.0, rect.center().y), 5.0, colour);
+        x += 20.0;
+    }
     match subtitle {
         Some(galley) => {
             let top = rect.center().y - (galley.size().y + 20.0) / 2.0;
@@ -215,6 +260,43 @@ fn draw(ui: &mut Ui, look: &Look, row: &mut Row, outcome: &mut Outcome) -> Rect 
                 outcome.actions.push(Action::Press(row.id));
             }
         }
+        Control::Buttons(labels) => {
+            let mut right = at.right();
+            for (i, label) in labels.iter().enumerate().rev() {
+                let width = line(ui, label, look.medium(12.5), look.ink, 200.0).size().x + 28.0;
+                let one =
+                    Rect::from_min_max(pos2(right - width, at.top()), pos2(right, at.bottom()));
+                if button(ui, look, one, id.with(i), label, None, row.enabled).clicked() {
+                    outcome.actions.push(Action::PressAt(row.id, i));
+                }
+                right -= width + 6.0;
+            }
+        }
+        Control::Colours(colours, chosen) => {
+            let mut x = at.right() - 12.0;
+            for (i, colour) in colours.iter().enumerate().rev() {
+                let centre = pos2(x, at.center().y);
+                let dot = Rect::from_center_size(centre, vec2(24.0, 24.0));
+                let response = ui.interact(dot, id.with(i), Sense::click());
+                let on = i == *chosen;
+                let name = format!("{title} {}", i + 1);
+                response.widget_info(|| {
+                    WidgetInfo::selected(Role::RadioButton, row.enabled, on, &name)
+                });
+                ui.painter().circle_filled(centre, 9.0, *colour);
+                if on || response.has_focus() {
+                    ui.painter()
+                        .circle_stroke(centre, 12.0, Stroke::new(1.5, look.ink));
+                }
+                if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                    *chosen = i;
+                    outcome.actions.push(Action::PressAt(row.id, i));
+                }
+                x -= 28.0;
+            }
+        }
+        // Drawn whole above.
+        Control::Host(_) => {}
         Control::Value(value) => {
             let galley = line(ui, value, look.regular(13.0), look.quiet, at.width());
             ui.painter().galley(
@@ -251,7 +333,12 @@ fn draw(ui: &mut Ui, look: &Look, row: &mut Row, outcome: &mut Outcome) -> Rect 
                         .frame(egui::Frame::NONE)
                         .hint_text(hint.as_str())
                         .font(FontSelection::FontId(look.regular(13.0)))
-                        .margin(Margin::symmetric(0, 3))
+                        .margin(Margin {
+                            left: 0,
+                            right: 0,
+                            top: 7,
+                            bottom: 0,
+                        })
                         .desired_width(f32::INFINITY),
                 );
                 response.widget_info(|| WidgetInfo::labeled(Role::TextInput, true, &title));
@@ -331,6 +418,9 @@ fn control_width(ui: &Ui, look: &Look, control: &Control, row: f32) -> f32 {
                 + 2.0
         }
         Control::Open => 16.0,
+        Control::Buttons(labels) => labels.iter().map(|l| label(l, 34.0)).sum(),
+        Control::Host(_) => 0.0,
+        Control::Colours(colours, _) => colours.len() as f32 * 28.0,
         Control::Text { .. } | Control::Secret => (row * 0.44).min(320.0),
         Control::Slider { .. } => 220.0,
     }

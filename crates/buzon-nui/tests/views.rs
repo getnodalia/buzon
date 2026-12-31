@@ -6,8 +6,8 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use buzon_nui::{form, list, look, reader};
-use egui::{vec2, Role, Ui};
+use buzon_nui::{filter_editor, form, list, look, palette, reader};
+use egui::{vec2, Key, Role, Ui};
 use egui_kittest::kittest::Queryable;
 use egui_kittest::Harness;
 
@@ -108,4 +108,53 @@ fn a_switch_flips_and_says_so() {
     screen.get_by_label("Desktop notifications").click();
     screen.run();
     assert_eq!(*actions.borrow(), [form::Action::Toggle(3, true)]);
+}
+
+#[test]
+fn the_palette_runs_what_the_arrows_chose() {
+    let command = |id, name: &str| palette::Command {
+        id,
+        name: name.into(),
+        icon: "archive",
+        hint: String::new(),
+    };
+    let mut model = palette::Model {
+        found: vec![command(1, "Archive"), command(2, "Delete")],
+        ..Default::default()
+    };
+    let actions = Rc::new(RefCell::new(Vec::new()));
+    let seen = Rc::clone(&actions);
+    let mut screen = harness(move |ui, look| {
+        palette::show(ui, look, &mut model, &mut seen.borrow_mut());
+    });
+    screen.key_press(Key::ArrowDown);
+    screen.run();
+    screen.key_press(Key::Enter);
+    screen.run();
+    assert_eq!(*actions.borrow(), [palette::Action::Run(2)]);
+}
+
+#[test]
+fn a_filter_that_is_not_ready_does_not_save() {
+    let mut model = filter_editor::Model {
+        title: "Edit Filter".into(),
+        name: String::new(),
+        account: None,
+        all: true,
+        conditions: Vec::new(),
+        steps: Vec::new(),
+        has_steps: true,
+        problem: "Text to match".into(),
+    };
+    let actions = Rc::new(RefCell::new(Vec::new()));
+    let seen = Rc::clone(&actions);
+    let mut screen = harness(move |ui, look| {
+        filter_editor::show(ui, look, &mut model, &mut seen.borrow_mut());
+    });
+    screen.get_by_label("Save").click();
+    screen.run();
+    assert!(actions.borrow().is_empty());
+    screen.get_by_label("Cancel").click();
+    screen.run();
+    assert_eq!(*actions.borrow(), [filter_editor::Action::Cancel]);
 }
