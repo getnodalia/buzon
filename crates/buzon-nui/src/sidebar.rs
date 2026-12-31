@@ -144,12 +144,15 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
 
     // Writing is the one thing the sidebar asks for.
     let new = Rect::from_min_max(pos2(left, top), pos2(right - 40.0, top + 40.0));
-    if pill(ui, look, new, Some("mail"), &i18n("New Message"), true).clicked() {
+    let write = pill(ui, look, new, Some("mail"), &i18n("New Message"), true);
+    if write.clicked() {
         actions.push(Action::Compose);
     }
+    // As on the GTK row, the other button starts from a template.
+    let mut template = write.secondary_clicked();
     let more = egui::pos2(right - 17.0, new.center().y);
     ui.painter().circle_filled(more, 17.0, look.paper);
-    if icon_button(
+    template |= icon_button(
         ui,
         look,
         more,
@@ -157,8 +160,8 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
         &i18n("New Message from Template…"),
         false,
     )
-    .clicked()
-    {
+    .clicked();
+    if template {
         actions.push(Action::ComposeFromTemplate);
     }
 

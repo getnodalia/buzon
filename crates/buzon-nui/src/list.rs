@@ -10,7 +10,9 @@ use egui::{
 };
 
 use crate::look::Look;
-use crate::widgets::{avatar, avatar_in, icon, icon_button, paragraph, tag, text, text_right};
+use crate::widgets::{
+    avatar, avatar_in, icon, icon_button, paragraph, tag, tag_width, text, text_right,
+};
 
 pub const WIDTH: f32 = 372.0;
 const HEADER: f32 = 62.0;
@@ -46,7 +48,8 @@ pub struct Item {
     pub forwarded: bool,
     /// Messages in the conversation, shown from two up.
     pub count: usize,
-    pub tag: Option<(String, Color32)>,
+    /// What it is filed under, the first the most telling.
+    pub tags: Vec<(String, Color32)>,
     /// The colour of its account or category, when rows are marked with it.
     pub edge: Option<Color32>,
     pub chosen: bool,
@@ -231,7 +234,7 @@ pub fn show(ui: &mut Ui, look: &Look, model: &mut Model, actions: &mut Vec<Actio
                     rect.width() - 40.0,
                 );
                 for item in &day.items {
-                    let response = row(ui, look, item, 1).0;
+                    let response = row(ui, look, item, 1, false).0;
                     if response.clicked() {
                         actions.push(Action::Open(item.id));
                     }
@@ -358,6 +361,8 @@ pub struct Rows<'a> {
     pub lines: u8,
     /// The month of a row, named beside the scroll bar while it is dragged.
     pub month: &'a dyn Fn(usize) -> Option<String>,
+    /// Tags go on a line of their own under the text.
+    pub tags_below: bool,
 }
 
 /// Where the list is scrolled to.
@@ -372,19 +377,22 @@ pub struct Scrolled {
 
 const GAP: f32 = 2.0;
 const HEAD: f32 = 28.0;
+/// The line tags take when they go under the text.
+const TAGS: f32 = 22.0;
 
 /// The top of row `at`, from the top of the list.
 fn top_of(rows: &Rows, at: usize) -> f32 {
     let heads = rows.heads.partition_point(|(row, _)| *row <= at);
-    at as f32 * (height(rows.lines) + GAP) + heads as f32 * HEAD
+    at as f32 * (height(rows.lines, rows.tags_below) + GAP) + heads as f32 * HEAD
 }
 
 /// How tall a row is with `lines` lines of the message's text.
-fn height(lines: u8) -> f32 {
-    match lines {
+fn height(lines: u8, tags_below: bool) -> f32 {
+    let text = match lines {
         0 => ROW - 18.0,
         n => ROW + f32::from(n - 1) * LINE,
-    }
+    };
+    text + if tags_below { TAGS } else { 0.0 }
 }
 
 /// The row drawn at `pos` in the last frame, for what starts a drag on it.
@@ -426,7 +434,7 @@ pub fn rows(
     actions: &mut Vec<Action>,
 ) -> Scrolled {
     let body = ui.max_rect();
-    let tall = height(list.lines);
+    let tall = height(list.lines, list.tags_below);
     let total = match list.len {
         0 => 0.0,
         len => top_of(list, len - 1) + tall,
@@ -474,7 +482,7 @@ pub fn rows(
                 });
                 let (response, dot, chevron) = ui
                     .scope_builder(UiBuilder::new().id_salt(at).max_rect(rect), |ui| {
-                        row(ui, look, &item, list.lines)
+                        row(ui, look, &item, list.lines, list.tags_below)
                     })
                     .inner;
                 let id = at as u64;
@@ -622,8 +630,9 @@ fn row(
     look: &Look,
     item: &Item,
     lines: u8,
+    tags_below: bool,
 ) -> (Response, Option<Response>, Option<Response>) {
-    let tall = height(lines);
+    let tall = height(lines, tags_below);
     let (outer, response) =
         ui.allocate_exact_size(vec2(ui.available_width(), tall), Sense::click());
     response.widget_info(|| {
@@ -723,8 +732,13 @@ fn row(
     text(ui, pos2(x, top), &item.sender, who, look.ink, end - x);
 
     let mut end = rect.right() - 12.0;
-    if let Some((name, dot)) = &item.tag {
-        end -= tag(ui, look, pos2(end, middle + 1.0), name, *dot) + 6.0;
+    if tags_below {
+        // Under the text, from the left.
+        let y = rect.bottom() - 13.0;
+        tags(ui, look, item, pos2(x, y), rect.right() - 12.0 - x);
+    } else {
+        // Beside the subject, which keeps room enough to be read.
+        end -= tags(ui, look, item, pos2(end, middle + 1.0), x - end + SUBJECT);
     }
     let width = text(
         ui,
@@ -802,6 +816,69 @@ fn row(
         chevron,
     )
 }
+
+/// The least a subject is left beside its tags.
+const SUBJECT: f32 = 150.0;
+
+/// The row's tags, as many as fit, and how many more there are. A negative
+/// `room` counts from the right: they end at `at`, and take what is left of the
+/// row beyond the subject's. Answers the width taken.
+fn tags(ui: &Ui, look: &Look, item: &Item, at: Pos2, room: f32) -> f32 {
+    if item.tags.is_empty() {
+        return 0.0;
+    }
+    let leftward = room < 0.0;
+    let room = room.abs();
+    // A long name is cut as the GTK chips cut it.
+    let names: Vec<String> = item.tags.iter().map(|(name, _)| short(name)).collect();
+    // How many fit, keeping room to say there are more; the first always shows.
+    let mut taken = 0.0;
+    let mut shown = 0;
+    for name in &names {
+        let wide = tag_width(ui, look, name) + 6.0;
+        let more = if shown + 1 < item.tags.len() {
+            MORE
+        } else {
+            0.0
+        };
+        if shown > 0 && taken + wide + more > room {
+            break;
+        }
+        taken += wide;
+        shown += 1;
+    }
+    let rest = item.tags.len() - shown;
+    if rest > 0 {
+        taken += MORE;
+    }
+    let mut end = if leftward { at.x } else { at.x + taken - 6.0 };
+    if rest > 0 {
+        text_right(
+            ui,
+            pos2(end, at.y),
+            &format!("+{rest}"),
+            look.medium(11.5),
+            look.faint,
+        );
+        end -= MORE;
+    }
+    for (name, (_, dot)) in names.iter().zip(&item.tags).take(shown).rev() {
+        end -= tag(ui, look, pos2(end, at.y), name, *dot) + 6.0;
+    }
+    taken
+}
+
+/// A tag's name in no more than fourteen characters.
+fn short(name: &str) -> String {
+    const LONG: usize = 14;
+    match name.char_indices().nth(LONG) {
+        Some(_) => name.chars().take(LONG - 1).chain(['…']).collect(),
+        None => name.to_owned(),
+    }
+}
+
+/// The room "+2" takes after the tags that fit.
+const MORE: f32 = 24.0;
 
 /// The circle: initials, your own emoji, or the sender's picture.
 pub(crate) fn face(ui: &Ui, look: &Look, at: Pos2, item: &Item) {

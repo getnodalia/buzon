@@ -180,6 +180,7 @@ fn draw(
         reveal: view.reveal.take(),
         lines: row_look.preview_lines.min(6) as u8,
         month: &month,
+        tags_below: row_look.pills_below,
     };
     let cursor = shared.cursor();
     let mut actions = Vec::new();
@@ -272,11 +273,15 @@ fn item_of(data: &RowData, look: &RowLook, shared: &RowShared) -> Item {
             crate::models::Pill::Label(_) => None,
         })
     });
-    // A result of a search across folders says where it is (#374); else the
-    // message's first tag or label.
-    let tag = match look.folder_pills.get(&(msg.account_id, msg.folder_id)) {
-        Some(folder) => Some((folder.clone(), Color32::GRAY)),
-        None => pills.into_iter().next().map(|pill| match pill {
+    // A result of a search across folders says where it is first (#374), then
+    // its tags and labels.
+    let folder = look
+        .folder_pills
+        .get(&(msg.account_id, msg.folder_id))
+        .map(|folder| (folder.clone(), Color32::GRAY));
+    let tags: Vec<(String, Color32)> = folder
+        .into_iter()
+        .chain(pills.into_iter().map(|pill| match pill {
             crate::models::Pill::Tag(t) => (
                 t.name.clone(),
                 Color32::from_hex(&t.color).unwrap_or(Color32::GRAY),
@@ -285,8 +290,8 @@ fn item_of(data: &RowData, look: &RowLook, shared: &RowShared) -> Item {
                 let hue = crate::config::TAG_COLORS[crate::models::label_hue(&name)];
                 (name, Color32::from_hex(hue).unwrap_or(Color32::GRAY))
             }
-        }),
-    };
+        }))
+        .collect();
     let receipt =
         crate::models::receipt_mark_of(&shared.receipt_marks.borrow(), msg).map(|m| m.read);
     Item {
@@ -308,7 +313,7 @@ fn item_of(data: &RowData, look: &RowLook, shared: &RowShared) -> Item {
         replied,
         forwarded,
         count: meta.count,
-        tag,
+        tags,
         child: meta.is_child,
         folds: (look.thread_expansion && meta.expandable).then_some(meta.expanded),
         importance: match msg.importance {

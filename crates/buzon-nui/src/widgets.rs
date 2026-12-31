@@ -234,6 +234,14 @@ pub(crate) fn avatar_in(
 }
 
 /// A label or a tag: its colour as a dot, its name beside it. Returns its width.
+pub(crate) fn tag_width(ui: &Ui, look: &Look, name: &str) -> f32 {
+    ui.painter()
+        .layout_no_wrap(name.to_owned(), look.medium(11.5), look.quiet)
+        .size()
+        .x
+        + 26.0
+}
+
 pub(crate) fn tag(ui: &Ui, look: &Look, right_middle: Pos2, name: &str, dot: Color32) -> f32 {
     let galley = ui
         .painter()
