@@ -5,13 +5,14 @@
 
 use buzon_i18n::i18n;
 use egui::{
-    pos2, vec2, CornerRadius, CursorIcon, FontSelection, Rect, Role, ScrollArea, Sense, Stroke,
-    TextEdit, Ui, UiBuilder, WidgetInfo,
+    pos2, vec2, CornerRadius, CursorIcon, FontSelection, Id, Pos2, Rect, Role, ScrollArea, Sense,
+    Stroke, TextEdit, Ui, UiBuilder, WidgetInfo,
 };
 
 use crate::form;
+use crate::list;
 use crate::look::Look;
-use crate::widgets::{avatar, icon, icon_button, pill, text};
+use crate::widgets::{avatar, icon, icon_button, paragraph, pill, text};
 
 const LIST: f32 = 320.0;
 
@@ -276,4 +277,207 @@ pub fn show(ui: &mut Ui, look: &Look, model: &mut Model, controls: f32) -> Outco
         });
     });
     outcome
+}
+
+/// One line of the address book's list.
+pub enum Row {
+    /// A person or a group.
+    Entry {
+        name: String,
+        detail: String,
+        face: list::Face,
+        chosen: bool,
+    },
+    /// What the lines under it are.
+    Heading(String),
+    /// A directory that did not answer, and why.
+    Failure { name: String, why: String },
+    /// Said in place of an empty list.
+    Note(String),
+}
+
+impl Row {
+    /// How tall the line is.
+    pub fn height(&self) -> f32 {
+        match self {
+            Row::Entry { .. } => 52.0,
+            Row::Heading(_) => 34.0,
+            Row::Failure { .. } => 60.0,
+            Row::Note(_) => 64.0,
+        }
+    }
+}
+
+/// Where the lines were drawn, for what asks between frames.
+fn placed() -> Id {
+    Id::unique("buzon-contact-rows")
+}
+
+/// The line drawn at `pos` in the last frame, for what starts a drag on it.
+pub fn row_at(ctx: &egui::Context, pos: Pos2) -> Option<usize> {
+    ctx.data(|d| {
+        d.get_temp::<Vec<(usize, Rect)>>(placed())
+            .and_then(|rows| rows.into_iter().find(|(_, r)| r.contains(pos)))
+    })
+    .map(|(at, _)| at)
+}
+
+/// The lines, filling `ui`. A line's id in the actions is its position;
+/// `reveal` scrolls to one.
+pub fn rows(
+    ui: &mut Ui,
+    look: &Look,
+    lines: &[Row],
+    reveal: Option<usize>,
+    actions: &mut Vec<list::Action>,
+) {
+    let body = ui.max_rect();
+    let mut tops = Vec::with_capacity(lines.len());
+    let total = lines.iter().fold(0.0, |y, line| {
+        tops.push(y);
+        y + line.height()
+    });
+    let mut seen = Vec::new();
+    ScrollArea::vertical()
+        .auto_shrink([false, false])
+        .show_viewport(ui, |ui, viewport| {
+            ui.set_height(total);
+            let start = ui.min_rect().top();
+            let (left, width) = (ui.min_rect().left(), ui.available_width());
+            let first = tops
+                .partition_point(|top| *top < viewport.top())
+                .saturating_sub(1);
+            for (at, line) in lines.iter().enumerate().skip(first) {
+                if tops[at] > viewport.bottom() {
+                    break;
+                }
+                let rect =
+                    Rect::from_min_size(pos2(left, start + tops[at]), vec2(width, line.height()));
+                seen.push((at, rect.intersect(body)));
+                contact_row(ui, look, at, rect, line, actions);
+            }
+            if let Some(at) = reveal.filter(|at| *at < lines.len()) {
+                let rect = Rect::from_min_size(
+                    pos2(left, start + tops[at]),
+                    vec2(width, lines[at].height()),
+                );
+                ui.scroll_to_rect(rect, None);
+            }
+        });
+    ui.data_mut(|d| d.insert_temp(placed(), seen));
+}
+
+fn contact_row(
+    ui: &mut Ui,
+    look: &Look,
+    at: usize,
+    rect: Rect,
+    line: &Row,
+    actions: &mut Vec<list::Action>,
+) {
+    let inner = rect.shrink2(vec2(8.0, 2.0));
+    let wide = inner.width() - 24.0;
+    match line {
+        Row::Heading(title) => {
+            text(
+                ui,
+                pos2(inner.left() + 12.0, rect.bottom() - 13.0),
+                title,
+                look.medium(12.0),
+                look.quiet,
+                wide,
+            );
+        }
+        Row::Note(words) => {
+            let galley = ui
+                .painter()
+                .layout(words.clone(), look.regular(12.5), look.quiet, wide);
+            let pos = rect.center() - galley.size() / 2.0;
+            ui.painter().galley(pos, galley, look.quiet);
+        }
+        Row::Failure { name, why } => {
+            icon(
+                ui.painter(),
+                pos2(inner.left() + 28.0, rect.center().y),
+                18.0,
+                "warning",
+                look.accent,
+            );
+            let x = inner.left() + 56.0;
+            text(
+                ui,
+                pos2(x, inner.top() + 10.0),
+                name,
+                look.medium(13.0),
+                look.ink,
+                inner.right() - 12.0 - x,
+            );
+            paragraph(
+                ui,
+                pos2(x, inner.top() + 20.0),
+                why,
+                look.regular(12.0),
+                look.quiet,
+                vec2(inner.right() - 12.0 - x, 34.0),
+            );
+        }
+        Row::Entry {
+            name,
+            detail,
+            face,
+            chosen,
+        } => {
+            let response = ui.interact(inner, ui.scope_id().with(("contact", at)), Sense::click());
+            response.widget_info(|| {
+                WidgetInfo::selected(Role::Button, true, *chosen, format!("{name}, {detail}"))
+            });
+            let radius = CornerRadius::same(12);
+            if *chosen {
+                ui.painter().rect_filled(inner, radius, look.accent_soft);
+            } else if response.hovered() {
+                ui.painter().rect_filled(inner, radius, look.hover);
+            }
+            let item = list::Item {
+                sender: name.clone(),
+                face: face.clone(),
+                ..list::Item::default()
+            };
+            list::face(ui, look, pos2(inner.left() + 28.0, inner.center().y), &item);
+            let x = inner.left() + 56.0;
+            let room = inner.right() - 12.0 - x;
+            let middle = inner.center().y;
+            if detail.is_empty() {
+                text(ui, pos2(x, middle), name, look.medium(13.5), look.ink, room);
+            } else {
+                text(
+                    ui,
+                    pos2(x, middle - 9.0),
+                    name,
+                    look.medium(13.5),
+                    look.ink,
+                    room,
+                );
+                text(
+                    ui,
+                    pos2(x, middle + 9.0),
+                    detail,
+                    look.regular(12.0),
+                    look.quiet,
+                    room,
+                );
+            }
+            if response.secondary_clicked() {
+                if let Some(p) = response.interact_pointer_pos() {
+                    actions.push(list::Action::Context(at as u64, p.x, p.y));
+                }
+            } else if response.clicked() {
+                let held = ui.input(|i| i.modifiers);
+                actions.push(list::Action::Pick {
+                    id: at as u64,
+                    toggle: held.command,
+                    range: held.shift,
+                });
+            }
+        }
+    }
 }

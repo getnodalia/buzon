@@ -395,7 +395,10 @@ impl ContactsPage {
     ) -> Flow {
         let entries = self.row_menu(idx, &sender);
         if !entries.is_empty() {
-            show_context_menu(&widgets.list, x, y, entries);
+            match &self.nui {
+                Some(nui) => show_context_menu(nui.widget(), x, y, entries),
+                None => show_context_menu(&widgets.list, x, y, entries),
+            }
         }
         Flow::Continue(())
     }

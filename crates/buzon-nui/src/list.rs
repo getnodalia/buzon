@@ -69,6 +69,8 @@ pub enum Face {
     Picture(egui::TextureHandle),
     /// Circles are switched off.
     Hidden,
+    /// Several people, as one.
+    Group,
 }
 
 pub struct Search {
@@ -679,7 +681,7 @@ fn row(
 }
 
 /// The circle: initials, your own emoji, or the sender's picture.
-fn face(ui: &Ui, look: &Look, at: Pos2, item: &Item) {
+pub(crate) fn face(ui: &Ui, look: &Look, at: Pos2, item: &Item) {
     const RADIUS: f32 = 16.0;
     match &item.face {
         Face::Initials => avatar(ui, look, at, RADIUS, &item.sender),
@@ -701,5 +703,9 @@ fn face(ui: &Ui, look: &Look, at: Pos2, item: &Item) {
                 .paint_at(ui, rect);
         }
         Face::Hidden => {}
+        Face::Group => {
+            ui.painter().circle_filled(at, RADIUS, look.sunken);
+            icon(ui.painter(), at, 16.0, "users", look.quiet);
+        }
     }
 }

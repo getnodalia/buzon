@@ -6,6 +6,7 @@
 mod surface;
 
 use buzon_nui::look::Look;
+use ndl::prelude::*;
 
 pub(crate) use surface::Surface;
 
@@ -37,5 +38,82 @@ impl Themed {
             ui.ctx().request_repaint();
             look
         })
+    }
+}
+
+/// The longest side kept of a picture: the circle is 32 points across.
+const PICTURE: usize = 96;
+
+/// `texture` as one of egui's, uploaded once and kept with its context.
+pub(crate) fn upload(
+    ctx: &egui::Context,
+    email: &str,
+    texture: &gtk::gdk::Texture,
+) -> Option<egui::TextureHandle> {
+    let id = egui::Id::unique(("buzon-face", email));
+    let from = texture.as_ptr() as usize;
+    if let Some((of, handle)) = ctx.data(|d| d.get_temp::<(usize, egui::TextureHandle)>(id)) {
+        if of == from {
+            return Some(handle);
+        }
+    }
+    let mut download = gtk::gdk::TextureDownloader::new(texture);
+    download.set_format(gtk::gdk::MemoryFormat::R8g8b8a8Premultiplied);
+    let (bytes, stride) = download.download_bytes();
+    let width = usize::try_from(texture.width()).ok()?;
+    let height = usize::try_from(texture.height()).ok()?;
+    let image = shrink(&bytes, stride, width, height)?;
+    let handle = ctx.load_texture(email, image, egui::TextureOptions::LINEAR);
+    ctx.data_mut(|d| d.insert_temp(id, (from, handle.clone())));
+    Some(handle)
+}
+
+/// Premultiplied RGBA averaged down until neither side passes [`PICTURE`].
+fn shrink(bytes: &[u8], stride: usize, width: usize, height: usize) -> Option<egui::ColorImage> {
+    let step = width.max(height).div_ceil(PICTURE).max(1);
+    let (w, h) = (width / step, height / step);
+    if w == 0 || h == 0 {
+        return None;
+    }
+    let mut out = Vec::with_capacity(w * h * 4);
+    for y in 0..h {
+        for x in 0..w {
+            let mut sum = [0usize; 4];
+            for row in 0..step {
+                let at = (y * step + row) * stride + x * step * 4;
+                for pixel in bytes.get(at..at + step * 4)?.as_chunks::<4>().0 {
+                    for (total, value) in sum.iter_mut().zip(pixel) {
+                        *total += usize::from(*value);
+                    }
+                }
+            }
+            out.extend(sum.map(|total| (total / (step * step)) as u8));
+        }
+    }
+    Some(egui::ColorImage::from_rgba_premultiplied([w, h], &out))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_large_picture_is_averaged_down() {
+        // 192 by 192, left half black and right half white, with padded rows.
+        let stride = 192 * 4 + 8;
+        let mut bytes = vec![0u8; stride * 192];
+        for row in bytes.chunks_mut(stride) {
+            row[96 * 4..192 * 4].fill(255);
+        }
+        let image = shrink(&bytes, stride, 192, 192).unwrap();
+        assert_eq!(image.size, [96, 96]);
+        assert_eq!(image.pixels[0].to_array(), [0; 4]);
+        assert_eq!(image.pixels[95].to_array(), [255; 4]);
+    }
+
+    #[test]
+    fn a_short_buffer_is_no_picture() {
+        assert!(shrink(&[0; 12], 8, 2, 2).is_none());
+        assert!(shrink(&[], 0, 0, 0).is_none());
     }
 }

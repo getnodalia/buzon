@@ -316,6 +316,8 @@ pub(crate) struct ContactsPage {
     pub(super) pending: Option<Vec<ContactDetails>>,
     /// The photos handed to a decoding thread that has not finished them.
     pub(super) decoding: std::collections::HashSet<u64>,
+    /// The list in Nodalia UI, when asked for.
+    pub(super) nui: Option<super::nui::NuiList>,
 }
 
 #[derive(Debug)]
