@@ -18,6 +18,12 @@ use crate::Icon;
 pub const WIDTH: f32 = 236.0;
 const ROW: f32 = 32.0;
 
+mod rail;
+
+/// What [`row_at`] answers for the rail's refresh and new-message buttons.
+pub const REFRESH: u64 = u64::MAX;
+pub const COMPOSE: u64 = u64::MAX - 1;
+
 /// A line of the sidebar.
 pub enum Entry {
     /// A folder or a view. `depth` indents it under an account.
@@ -27,6 +33,8 @@ pub enum Entry {
         id: u64,
         name: String,
         open: bool,
+        /// What stands for it in the rail.
+        icon: Icon,
     },
     /// An account, above its folders.
     Account {
@@ -38,6 +46,10 @@ pub enum Entry {
         colour: Option<Color32>,
         /// A picture or an emoji of its own, in place of the initials.
         face: Face,
+        /// New mail in its inbox while it is folded away.
+        unread: usize,
+        /// The list shows one of its folders, folded out of sight.
+        chosen: bool,
     },
     Gap,
 }
@@ -67,6 +79,14 @@ pub struct Model {
     pub bare: bool,
     /// Where something dragged over the sidebar would land.
     pub mark: Option<Mark>,
+    /// Folded to a column of icons.
+    pub rail: bool,
+    /// The rail marks unread mail with a dot rather than a number.
+    pub dots: bool,
+    /// Mail is being fetched; the rail's refresh button turns.
+    pub busy: bool,
+    /// The network is down.
+    pub offline: bool,
 }
 
 /// Where a drop would land.
@@ -132,6 +152,10 @@ fn note(ui: &Ui, id: u64, rect: Rect) {
 
 pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) {
     ui.data_mut(|d| d.insert_temp(placed(), Vec::<(u64, Rect)>::new()));
+    if model.rail {
+        rail::show(ui, look, model, actions);
+        return;
+    }
     let area = ui.max_rect();
     let (left, right) = (area.left() + 10.0, area.right() - 10.0);
 
@@ -180,7 +204,7 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
                     Entry::Gap => {
                         ui.add_space(12.0);
                     }
-                    Entry::Group { id, name, open } => {
+                    Entry::Group { id, name, open, .. } => {
                         group(ui, look, *id, name, *open, actions);
                     }
                     Entry::Account {
@@ -190,6 +214,8 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
                         open,
                         colour,
                         face,
+                        unread,
+                        ..
                     } => account(
                         ui,
                         look,
@@ -197,7 +223,7 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
                         face,
                         name,
                         address,
-                        *open,
+                        (*open, *unread),
                         actions,
                     ),
                 }
@@ -413,7 +439,7 @@ fn account(
     own: &Face,
     name: &str,
     address: &str,
-    open: bool,
+    (open, unread): (bool, usize),
     actions: &mut Vec<Action>,
 ) {
     let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 42.0), Sense::click());
@@ -441,7 +467,17 @@ fn account(
         (_, Some(colour)) => avatar_in(ui, look, face, 12.0, name, colour),
         _ => avatar(ui, look, face, 12.0, name),
     }
-    let width = rect.width() - 62.0;
+    let mut width = rect.width() - 62.0;
+    if unread > 0 {
+        let count = text_right(
+            ui,
+            pos2(rect.right() - 30.0, y),
+            &unread.to_string(),
+            look.strong(12.0),
+            look.accent,
+        );
+        width -= count + 6.0;
+    }
     text(
         ui,
         pos2(rect.left() + 36.0, y - 8.0),

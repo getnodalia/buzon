@@ -47,6 +47,8 @@ struct Line {
     contacts: Option<DropOn>,
     /// The folded account a drag resting here opens.
     expand: Option<u32>,
+    /// Its name, shown in the rail, where there is no room for it.
+    tip: String,
 }
 
 /// A folder's place in its account's list, as a dragged folder needs it.
@@ -74,19 +76,27 @@ impl Shown {
         self.lines.len() as u64 - 1
     }
 
-    fn row(&mut self, mut row: Row, line: Line) {
+    fn row(&mut self, mut row: Row, mut line: Line) {
+        line.tip.clone_from(&row.name);
         row.id = self.line(line);
         self.model.entries.push(Entry::Row(row));
     }
 
-    fn place(&mut self, mut row: Row, line: Line) {
+    fn place(&mut self, mut row: Row, mut line: Line) {
+        line.tip.clone_from(&row.name);
         row.id = self.line(line);
         self.model.places.push(row);
     }
 
-    fn group(&mut self, name: String, open: bool, line: Line) {
+    fn group(&mut self, name: String, open: bool, icon: &'static str, mut line: Line) {
+        line.tip.clone_from(&name);
         let id = self.line(line);
-        self.model.entries.push(Entry::Group { id, name, open });
+        self.model.entries.push(Entry::Group {
+            id,
+            name,
+            open,
+            icon,
+        });
     }
 
     fn gap(&mut self) {
@@ -137,6 +147,7 @@ impl NuiSidebar {
 
         wire_drop(&surface, &shown, &mark, sender);
         wire_drag(&surface, &shown);
+        wire_rail(&surface, &shown, sender);
 
         let redraw = Rc::downgrade(&surface);
         ndl::StyleManager::default().connect_dark_notify(move |_| {
@@ -424,6 +435,67 @@ fn wire_drag(surface: &Rc<Surface>, shown: &Rc<RefCell<Shown>>) {
     surface.area.add_controller(drag);
 }
 
+/// The rail's names, shown on hover, and what a long press does there: fold
+/// what is under a row or an account, or show the status bar from Refresh.
+fn wire_rail(surface: &Rc<Surface>, shown: &Rc<RefCell<Shown>>, sender: &ComponentSender<Sidebar>) {
+    let target = Rc::downgrade(surface);
+    let lines = shown.clone();
+    surface.area.set_has_tooltip(true);
+    surface
+        .area
+        .connect_query_tooltip(move |_, x, y, keyboard, tooltip| {
+            let shown = lines.borrow();
+            let Some(surface) = target.upgrade().filter(|_| shown.model.rail && !keyboard) else {
+                return false;
+            };
+            let at = egui::pos2(x as f32, y as f32);
+            let text = match sidebar::row_at(&surface.context(), at) {
+                Some(sidebar::REFRESH) => i18n("Refresh or long-press for Status Bar"),
+                Some(sidebar::COMPOSE) => i18n("New Message"),
+                Some(id) => match shown.lines.get(id as usize) {
+                    Some(line) => line.tip.clone(),
+                    None => return false,
+                },
+                None => return false,
+            };
+            tooltip.set_text(Some(&text));
+            true
+        });
+
+    let long = gtk::GestureLongPress::new();
+    long.set_touch_only(false);
+    long.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let target = Rc::downgrade(surface);
+    let lines = shown.clone();
+    let sender = sender.clone();
+    long.connect_pressed(move |gesture, x, y| {
+        let Some(surface) = target.upgrade().filter(|_| lines.borrow().model.rail) else {
+            return;
+        };
+        let at = egui::pos2(x as f32, y as f32);
+        let act: Option<Act> = match sidebar::row_at(&surface.context(), at) {
+            Some(sidebar::REFRESH) => {
+                let sender = sender.clone();
+                Some(Rc::new(move || {
+                    let _ = sender.output(SidebarOutput::StatusBarRequested);
+                }))
+            }
+            Some(id) => lines
+                .borrow()
+                .lines
+                .get(id as usize)
+                .and_then(|line| line.fold.clone()),
+            None => None,
+        };
+        if let Some(act) = act {
+            // Claimed, so the release is not also a click.
+            gesture.set_state(gtk::EventSequenceState::Claimed);
+            act();
+        }
+    });
+    surface.area.add_controller(long);
+}
+
 fn icon_of(kind: FolderKind) -> &'static str {
     match kind {
         FolderKind::Inbox => "inbox",
@@ -460,7 +532,7 @@ impl Sidebar {
     /// the GTK one holds now.
     pub(super) fn sync_nui(&self, classic: &gtk::Overlay, sender: &ComponentSender<Self>) {
         let Some(nui) = &self.nui else { return };
-        let show = !self.collapsed && !self.sections.is_empty();
+        let show = !self.sections.is_empty();
         classic.set_visible(!show);
         nui.widget().set_visible(show);
         if show {
@@ -474,6 +546,10 @@ impl Sidebar {
         use crate::config::SectionPlacement::{AboveAccounts, BelowAccounts};
         let mut out = Shown::default();
         out.model.bare = true;
+        out.model.rail = self.collapsed;
+        out.model.dots = self.rail_dots;
+        out.model.busy = self.busy;
+        out.model.offline = self.offline;
 
         let mut unified = Vec::new();
         if self.show_unified {
@@ -882,12 +958,39 @@ impl Sidebar {
             !section.folder_order.is_empty(),
             section.hierarchy.top_level,
         );
+        // In the rail the avatar stands for the folded inbox: a click opens
+        // it, unless clicks fold, and then a long press does nothing more.
+        let choose = if self.collapsed && !self.account_click_folds {
+            send(sender, move || SidebarInput::RailAvatarClicked(id))
+        } else {
+            send(sender, move || SidebarInput::ToggleCollapseLocal(id))
+        };
+        let tip = if self.account_click_folds {
+            account_name(section)
+        } else {
+            format!(
+                "{}\n{}",
+                account_name(section),
+                i18n("Long-press to expand or collapse")
+            )
+        };
         let line = out.line(Line {
+            choose: Some(choose),
             fold: Some(send(sender, move || SidebarInput::ToggleCollapseLocal(id))),
             menu: Some(menu(sender, items)),
             expand: folded.then_some(id),
+            tip,
             ..Line::default()
         });
+        let unread = if folded {
+            inbox_id.map_or(0, |inbox| self.count(self.unread_of(id, inbox)))
+        } else {
+            0
+        };
+        // Folded, the rail still shows where the list came from.
+        let chosen = self.collapsed
+            && folded
+            && matches!(&self.selected, Sel::Folder(a, _) | Sel::AccountFiltered(a, _) if *a == id);
         // Its own Gravatar, picture or emoji, as the classic header shows.
         let email = &section.account.email;
         let picture = account_gravatar(email).or_else(|| {
@@ -917,6 +1020,8 @@ impl Sidebar {
             },
             open: !folded,
             colour: colour(&section.color),
+            unread,
+            chosen,
         });
         if folded {
             return;
@@ -984,6 +1089,7 @@ impl Sidebar {
             out.group(
                 i18n("Tags"),
                 open,
+                "tag",
                 Line {
                     fold: Some(send(sender, move || {
                         SidebarInput::ToggleTagsExpand(Slot::Account(id))
@@ -1008,6 +1114,7 @@ impl Sidebar {
             out.group(
                 name,
                 section.custom_expanded,
+                if section.gmail { "tag" } else { "folder" },
                 Line {
                     fold: Some(send(sender, move || {
                         SidebarInput::ToggleCustomFoldersLocal(id)
