@@ -196,9 +196,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         };
         let listed: HashSet<u32> = messages.iter().map(|m| m.uid).collect();
         let hits = graph_body_hits(&self.state.base, token, inbox_gid, &needles, &listed);
-        if !hits.is_empty() {
-            self.emit(WorkerEvent::BodyHits { folder_id, hits });
-        }
+        self.emit(WorkerEvent::BodyHits { folder_id, hits });
     }
 
     fn auto_empty(&mut self, token: &str) {
@@ -398,6 +396,22 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         }
     }
 
+    /// An indexing step that could not start: wait, and after three of them
+    /// stop the folder saying it is still loading.
+    fn backfill_stalled(&mut self) {
+        self.state.backfill_wait = Some(Instant::now() + GRAPH_BACKFILL_BACKOFF);
+        let Some(job) = self.state.backfill.front_mut() else {
+            return;
+        };
+        job.failures = job.failures.saturating_add(1);
+        if job.failures >= 3 && !job.told {
+            job.told = true;
+            if let Some(&(folder_id, _)) = self.state.folders.get(&job.path) {
+                self.emit(WorkerEvent::BackfillDone { folder_id });
+            }
+        }
+    }
+
     async fn offline_step(&mut self) {
         let Some(ref c) = self.cache else {
             self.offline.rest(RECHECK);
@@ -513,7 +527,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                             }
                         }
                     } else {
-                        self.state.backfill_wait = Some(Instant::now() + GRAPH_BACKFILL_BACKOFF);
+                        self.backfill_stalled();
                     }
                 }
                 _ = index_pause(self.offline.wait()), if can_offline => {
@@ -533,6 +547,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
     }
 
     async fn handle(&mut self, req: MailRequest) {
+        let opened = matches!(req, MailRequest::LoadMessages { .. });
         match req {
             MailRequest::LoadMessages { folder_id, path }
             | MailRequest::SyncFolder { folder_id, path } => {
@@ -546,6 +561,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                     }
                 }
                 let Some(token) = self.token(false).await else {
+                    self.emit(WorkerEvent::BackfillDone { folder_id });
                     return;
                 };
                 self.emit(WorkerEvent::Status(i18n("Syncing…")));
@@ -580,7 +596,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         self.emit(WorkerEvent::FolderSynced { folder_id });
                         if self
                             .state
-                            .index_after_load(&path, complete, true, now_unix())
+                            .index_after_load(&path, complete, opened, now_unix())
                         {
                             self.emit(WorkerEvent::BackfillDone { folder_id });
                         }
@@ -590,6 +606,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                             "Could not fetch mail: {e}",
                             &[("e", &e)],
                         )));
+                        self.emit(WorkerEvent::BackfillDone { folder_id });
                     }
                 }
             }
@@ -653,24 +670,29 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 let Some(token) = self.token(false).await else {
                     return;
                 };
-                if let Some(gid) = graph_resolve(
+                let Some(gid) = graph_resolve(
                     &token,
                     &path,
                     uid,
                     &mut self.state,
                     now_unix(),
                     label_from_timestamp,
-                ) {
-                    match graph_fetch_raw(&self.state.base, &token, &gid) {
-                        Ok(raw) => {
-                            let text = String::from_utf8_lossy(&raw).into_owned();
-                            self.emit(WorkerEvent::Source { text });
-                        }
-                        Err(e) => self.emit(WorkerEvent::net_error(i18n_f(
-                            "Could not load source: {e}",
-                            &[("e", &e)],
-                        ))),
+                ) else {
+                    self.emit(WorkerEvent::net_error(i18n_f(
+                        "Could not load source: {e}",
+                        &[("e", "the message is no longer on the server")],
+                    )));
+                    return;
+                };
+                match graph_fetch_raw(&self.state.base, &token, &gid) {
+                    Ok(raw) => {
+                        let text = String::from_utf8_lossy(&raw).into_owned();
+                        self.emit(WorkerEvent::Source { text });
                     }
+                    Err(e) => self.emit(WorkerEvent::net_error(i18n_f(
+                        "Could not load source: {e}",
+                        &[("e", &e)],
+                    ))),
                 }
             }
             MailRequest::LoadAttachments {
@@ -697,31 +719,36 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 let Some(token) = self.token(false).await else {
                     return;
                 };
-                if let Some(gid) = graph_resolve(
+                let Some(gid) = graph_resolve(
                     &token,
                     &path,
                     uid,
                     &mut self.state,
                     now_unix(),
                     label_from_timestamp,
-                ) {
-                    match graph_fetch_raw(&self.state.base, &token, &gid) {
-                        Ok(raw) => {
-                            let items = extract_attachments(&raw);
-                            if let Some(ref c) = self.cache {
-                                c.save_attachments(self.account_id, &path, uid, &items);
-                            }
-                            self.emit(WorkerEvent::Attachments {
-                                path,
-                                message_id,
-                                items,
-                            });
+                ) else {
+                    self.emit(WorkerEvent::net_error(i18n_f(
+                        "Could not load attachments: {e}",
+                        &[("e", "the message is no longer on the server")],
+                    )));
+                    return;
+                };
+                match graph_fetch_raw(&self.state.base, &token, &gid) {
+                    Ok(raw) => {
+                        let items = extract_attachments(&raw);
+                        if let Some(ref c) = self.cache {
+                            c.save_attachments(self.account_id, &path, uid, &items);
                         }
-                        Err(e) => self.emit(WorkerEvent::net_error(i18n_f(
-                            "Could not load attachments: {e}",
-                            &[("e", &e)],
-                        ))),
+                        self.emit(WorkerEvent::Attachments {
+                            path,
+                            message_id,
+                            items,
+                        });
                     }
+                    Err(e) => self.emit(WorkerEvent::net_error(i18n_f(
+                        "Could not load attachments: {e}",
+                        &[("e", &e)],
+                    ))),
                 }
             }
             MailRequest::ExportRaw {
@@ -1021,6 +1048,12 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             }
             MailRequest::EmptyFolder { folder_id, path } => {
                 if let Some(token) = self.token(false).await {
+                    if !self.state.folders.contains_key(&path) {
+                        self.emit(WorkerEvent::error(i18n_f(
+                            "Could not empty the folder: {e}",
+                            &[("e", &format!("unknown folder {path}"))],
+                        )));
+                    }
                     if let Some((_, gfid)) = self.state.folders.get(&path).cloned() {
                         match graph_list_ids(&self.state.base, &token, &gfid) {
                             Ok(ids) => {
@@ -1366,11 +1399,18 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                     );
                     return;
                 };
-                self.emit(WorkerEvent::Status(saving_text(template)));
+                // An autosave is silent.
+                if autosave.is_none() {
+                    self.emit(WorkerEvent::Status(saving_text(template)));
+                }
+                let mut folder_id = folder_id;
                 let move_dest = if template {
                     self.ensure_folder(&token, &path);
                     match self.state.folders.get(&path) {
-                        Some((_, gid)) => Some(gid.clone()),
+                        Some((id, gid)) => {
+                            folder_id = *id;
+                            Some(gid.clone())
+                        }
                         None => {
                             draft_not_saved(
                                 autosave,
@@ -1471,7 +1511,11 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         &self.account,
                         &message,
                         sent_path.as_deref(),
-                        &i18n("Could not reach the server"),
+                        &if reaches_internet() {
+                            i18n("Could not reach the server")
+                        } else {
+                            super::offline_text()
+                        },
                         false,
                         &self.emit,
                     );
