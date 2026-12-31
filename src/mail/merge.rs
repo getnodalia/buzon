@@ -8,7 +8,7 @@ use std::io::Read;
 use std::path::Path;
 
 pub(crate) use buzon_formats::merge::{
-    draft_field_address, is_field, CsvError, GroupColumns, Letter, Missing, Place, Table,
+    is_field, CsvError, GroupColumns, Letter, Missing, Place, Table,
 };
 
 use crate::config::ComposeFormat;

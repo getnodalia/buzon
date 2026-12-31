@@ -417,38 +417,26 @@ impl Maildir {
     }
 
     /// Creates a new Maildir++ folder at `path`.
-    pub fn create_folder(&self, path: &str) -> io::Result<()> {
-        check_path(path)?;
+    pub fn create_folder(&self, path: &str) -> Result<(), String> {
+        check_path(path).map_err(|e| e.to_string())?;
         let dir = folder_dir(&self.root, path);
         if dir.join("cur").is_dir() {
-            return Err(io::Error::new(
-                io::ErrorKind::AlreadyExists,
-                format!("folder already exists: {path}"),
-            ));
+            return Err(format!("folder already exists: {path}"));
         }
-        ensure_maildir_subdirs(&dir)
+        ensure_maildir_subdirs(&dir).map_err(|e| e.to_string())
     }
 
     /// Renames `old` and all of its nested subfolders to `new`, updating in-memory indices.
-    pub fn rename_folder(&mut self, old: &str, new: &str) -> io::Result<()> {
-        check_path(new)?;
+    pub fn rename_folder(&mut self, old: &str, new: &str) -> Result<(), String> {
+        check_path(new).map_err(|e| e.to_string())?;
         if old == INBOX {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "INBOX cannot be renamed",
-            ));
+            return Err("INBOX cannot be renamed".into());
         }
         if !self.has_folder(old) {
-            return Err(io::Error::new(
-                io::ErrorKind::NotFound,
-                format!("folder not found: {old}"),
-            ));
+            return Err(format!("folder not found: {old}"));
         }
         if self.has_folder(new) {
-            return Err(io::Error::new(
-                io::ErrorKind::AlreadyExists,
-                format!("folder already exists: {new}"),
-            ));
+            return Err(format!("folder already exists: {new}"));
         }
 
         let prefix = format!("{old}/");
@@ -467,7 +455,8 @@ impl Maildir {
             fs::rename(
                 folder_dir(&self.root, &src_path),
                 folder_dir(&self.root, &dst_path),
-            )?;
+            )
+            .map_err(|e| e.to_string())?;
             self.indices.remove(&src_path);
             self.indices.remove(&dst_path);
         }
@@ -475,27 +464,18 @@ impl Maildir {
     }
 
     /// Deletes an empty non-INBOX folder without touching its subfolders.
-    pub fn delete_folder(&mut self, path: &str) -> io::Result<()> {
+    pub fn delete_folder(&mut self, path: &str) -> Result<(), String> {
         if path == INBOX {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "INBOX cannot be deleted",
-            ));
+            return Err("INBOX cannot be deleted".into());
         }
         if !self.has_folder(path) {
-            return Err(io::Error::new(
-                io::ErrorKind::NotFound,
-                format!("folder not found: {path}"),
-            ));
+            return Err(format!("folder not found: {path}"));
         }
         if self.counts(path).0 > 0 {
-            return Err(io::Error::new(
-                io::ErrorKind::DirectoryNotEmpty,
-                "folder still holds mail",
-            ));
+            return Err("folder still holds mail".into());
         }
         let dir = folder_dir(&self.root, path);
-        fs::remove_dir_all(&dir)?;
+        fs::remove_dir_all(&dir).map_err(|e| e.to_string())?;
         self.indices.remove(path);
         Ok(())
     }
