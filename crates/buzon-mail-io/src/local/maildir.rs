@@ -228,6 +228,12 @@ fn write_keywords(dir: &Path, map: &HashMap<u8, String>) -> io::Result<()> {
     )
 }
 
+/// The Maildir system flags alone. The lower case letters are this folder's
+/// names for tags and mean something else in the next folder.
+fn system_flags(flags: &str) -> String {
+    flags.chars().filter(char::is_ascii_uppercase).collect()
+}
+
 /// Maps lowercase flag letters `'a'..='z'` in `flags` to keyword names via `keywords_map`.
 pub fn keywords_of(flags: &str, keywords_map: &HashMap<u8, String>) -> Vec<String> {
     let mut out = Vec::new();
@@ -585,7 +591,7 @@ impl Maildir {
                 let flags_raw = split_name(filename).1;
                 Entry {
                     uid,
-                    flags: flags_raw.to_string(),
+                    flags: system_flags(flags_raw),
                     keywords: keywords_of(flags_raw, &kw_map),
                 }
             })
@@ -643,7 +649,7 @@ impl Maildir {
         let kw_map = read_keywords(&folder_dir(&self.root, path));
         Ok(Entry {
             uid,
-            flags: flags_raw.to_string(),
+            flags: system_flags(flags_raw),
             keywords: keywords_of(flags_raw, &kw_map),
         })
     }

@@ -4,8 +4,6 @@
 //! Application configuration facade over [`buzon_config`], keeping localized labels,
 //! Secret Service keyring persistence, `FolderKind` adapters, and clock hooks in `src/`.
 
-#[cfg(test)]
-pub(crate) mod golden;
 mod secret_store;
 mod secrets;
 
