@@ -10641,3 +10641,24 @@ msgid "Show {n} earlier message"
 msgid_plural "Show {n} earlier messages"
 msgstr[0] "Mostrar {n} mensaje anterior"
 msgstr[1] "Mostrar {n} mensajes anteriores"
+
+msgid "Preferences"
+msgstr "Preferencias"
+
+msgid "Add your account"
+msgstr "Añade tu cuenta"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Choose a contact to see their details."
+msgstr "Elige un contacto para ver sus datos."
+
+msgid "No Attachments"
+msgstr "No hay archivos adjuntos"
+
+msgid "Where is your mail?"
+msgstr "¿Dónde está tu correo?"
+
+msgid "Write"
+msgstr "Escribir"

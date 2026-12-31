@@ -16,19 +16,35 @@ use crate::look::Look;
 pub type Icon = &'static str;
 
 pub(crate) fn icon(painter: &Painter, center: Pos2, size: f32, name: Icon, ink: Color32) {
-    if let Some(found) = icons::get(name) {
-        let rect = Rect::from_center_size(center, vec2(size, size));
-        icons::paint(
-            painter,
-            rect,
-            found,
-            icons::Style {
-                ink,
-                accent: None,
-                bold: true,
-                stroke: None,
-            },
+    // Nodalia's system icons: the suite drawing in `ink`, with its node in the
+    // accent. In any other colour (a chosen row, a filled button) it is all one.
+    let accent = painter
+        .ctx()
+        .global_style()
+        .visuals
+        .text_cursor
+        .stroke
+        .color;
+    let rect = Rect::from_center_size(center, vec2(size, size));
+    if name == "menu" {
+        menu_icon(painter, rect, ink, accent);
+    } else if let Some(found) = icons::get(name) {
+        icons::suite::paint_tool(painter, rect, found, ink, accent);
+    } else if let Some(drawing) = icons::suite::get(name) {
+        icons::suite::paint_drawing(painter, rect, drawing, ink, accent);
+    }
+}
+
+/// The system set's menu, which the suite drawings leave to the desktop: three
+/// bars, the last one carrying the colour.
+fn menu_icon(painter: &Painter, rect: Rect, ink: Color32, accent: Color32) {
+    let unit = rect.width() / 24.0;
+    for (y, colour) in [(5.5, ink), (12.0, ink), (18.5, accent)] {
+        let bar = Rect::from_min_max(
+            rect.min + vec2(2.0, y - 1.3) * unit,
+            rect.min + vec2(22.0, y + 1.3) * unit,
         );
+        painter.rect_filled(bar, CornerRadius::same(2), colour);
     }
 }
 

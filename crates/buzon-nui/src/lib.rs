@@ -9,10 +9,17 @@
 //! (see [`reader::Body`]) for the host to put a web view there.
 
 pub mod composer;
+pub mod contacts;
+pub mod dialog;
+pub mod form;
+pub mod gallery;
 pub mod list;
 pub mod look;
+pub mod menu;
+pub mod preferences;
 pub mod reader;
 pub mod sidebar;
+pub mod welcome;
 mod widgets;
 pub mod window;
 
