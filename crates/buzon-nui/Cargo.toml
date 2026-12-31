@@ -1,0 +1,14 @@
+[package]
+name = "buzon-nui"
+description = "Buzón's interface on Nodalia UI: the look and the views, without any toolkit around them."
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+buzon-i18n = { path = "../buzon-i18n" }
+egui = { version = "0.37", features = ["default_fonts"] }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b", features = ["egui"] }
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b", features = ["color-emoji"] }

@@ -10603,3 +10603,41 @@ msgstr "Créditos"
 
 msgid "What's new in {version}"
 msgstr "Novedades de la versión {version}"
+
+msgid "Main menu"
+msgstr "Menú principal"
+
+msgid "Show or hide the sidebar"
+msgstr "Mostrar u ocultar la barra lateral"
+
+msgid "Privacy protection"
+msgstr "Protección de privacidad"
+
+msgid "Bulleted List"
+msgstr "Lista con viñetas"
+
+msgid "Numbered List"
+msgstr "Lista numerada"
+
+msgid "Insert Image"
+msgstr "Insertar imagen"
+
+msgid "Assistant"
+msgstr "Asistente"
+
+msgid "Reply to {name}…"
+msgstr "Responder a {name}…"
+
+msgid "Minimize"
+msgstr "Minimizar"
+
+msgid "Maximize"
+msgstr "Maximizar"
+
+msgid "Restore"
+msgstr "Restaurar"
+
+msgid "Show {n} earlier message"
+msgid_plural "Show {n} earlier messages"
+msgstr[0] "Mostrar {n} mensaje anterior"
+msgstr[1] "Mostrar {n} mensajes anteriores"
