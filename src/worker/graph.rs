@@ -3,6 +3,7 @@
 
 //! Thin Microsoft Graph Mail worker adapter over [`buzon_graph`].
 
+use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 use std::time::{Duration, Instant};
 
@@ -71,6 +72,7 @@ pub(super) async fn run_graph(
         state: GraphState::new(account.folder_roles.clone(), account.hidden_folders.clone()),
         offline: Offline::default(),
         last_auto_empty: None,
+        status_up: Cell::new(false),
         emit: wrapped_emit,
     };
     worker.run(rx).await;
@@ -83,11 +85,16 @@ struct GraphWorker<E: Fn(WorkerEvent)> {
     state: GraphState,
     offline: Offline,
     last_auto_empty: Option<Instant>,
+    /// Set while a status line is up, so the request that put it up takes it down.
+    status_up: Cell<bool>,
     emit: E,
 }
 
 impl<E: Fn(WorkerEvent)> GraphWorker<E> {
     fn emit(&self, ev: WorkerEvent) {
+        if let WorkerEvent::Status(ref text) = ev {
+            self.status_up.set(!text.is_empty());
+        }
         (self.emit)(ev);
     }
 
@@ -99,10 +106,19 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             Some(tok) => Some(tok),
             None => {
                 if !quiet {
+                    let email = [("email", self.account.email.as_str())];
+                    // Without a GNOME Online Accounts id it is Buzón's own
+                    // Microsoft sign-in, renewed in Buzón's settings.
                     let msg = if self.account.goa_id.is_some() {
-                        i18n("Could not sign in with GNOME Online Accounts.")
+                        i18n_f(
+                            "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again.",
+                            &email,
+                        )
                     } else {
-                        i18n("Could not sign in to Microsoft 365.")
+                        i18n_f(
+                            "Microsoft did not accept the saved sign-in for {email}. Open Buzón's Settings → Mail Accounts and sign in to it again.",
+                            &email,
+                        )
                     };
                     self.emit(WorkerEvent::net_error(msg));
                 }
@@ -464,7 +480,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 biased;
                 req = rx.recv() => {
                     let Some(req) = req else { break };
-                    self.handle(req).await;
+                    self.serve(req).await;
                 }
                 _ = poll.tick() => {
                     if reaches_internet() {
@@ -504,6 +520,15 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                     self.offline_step().await;
                 }
             }
+        }
+    }
+
+    /// Serves one request and leaves no status line behind, however it ended:
+    /// the app keeps the account busy until it is taken down.
+    async fn serve(&mut self, req: MailRequest) {
+        self.handle(req).await;
+        if self.status_up.get() {
+            self.emit(WorkerEvent::Status(String::new()));
         }
     }
 
@@ -897,7 +922,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         self.cache.as_ref(),
                         &mut self.state,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not move message: {e}",
                             &[("e", &e)],
                         )));
@@ -915,7 +940,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         self.cache.as_ref(),
                         &mut self.state,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not mark as spam: {e}",
                             &[("e", &e)],
                         )));
@@ -933,7 +958,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         self.cache.as_ref(),
                         &mut self.state,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not mark as not spam: {e}",
                             &[("e", &e)],
                         )));
@@ -952,7 +977,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         self.cache.as_ref(),
                         &mut self.state,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not mark {len} messages as not spam: {e}",
                             &[("len", &uids.len().to_string()), ("e", &e)],
                         )));
@@ -971,7 +996,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         self.cache.as_ref(),
                         &mut self.state,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not move messages: {e}",
                             &[("e", &e)],
                         )));
@@ -1017,7 +1042,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                                     now_unix(),
                                     label_from_timestamp,
                                 ) {
-                                    self.emit(WorkerEvent::net_error(i18n_f(
+                                    self.emit(WorkerEvent::error(i18n_f(
                                         "Could not empty the folder: {e}",
                                         &[("e", &e)],
                                     )));
@@ -1033,7 +1058,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                                 }
                             }
                             Err(e) => {
-                                self.emit(WorkerEvent::net_error(i18n_f(
+                                self.emit(WorkerEvent::error(i18n_f(
                                     "Could not empty the folder: {e}",
                                     &[("e", &e)],
                                 )));
@@ -1084,10 +1109,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                             }
                         }
                         Err(e) => {
-                            self.emit(WorkerEvent::net_error(i18n_f(
-                                "Undo failed: {e}",
-                                &[("e", &e)],
-                            )));
+                            self.emit(WorkerEvent::error(i18n_f("Undo failed: {e}", &[("e", &e)])));
                         }
                     }
                 }
@@ -1519,7 +1541,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                             if let Some(ref c) = self.cache {
                                 c.record_outbox_failure(item.id, &e);
                             }
-                            self.emit(WorkerEvent::net_error(i18n_f(
+                            self.emit(WorkerEvent::error(i18n_f(
                                 "Still could not send “{subject}”: {e}",
                                 &[("subject", &item.subject), ("e", &e)],
                             )));

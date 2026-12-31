@@ -3,6 +3,7 @@
 
 //! Thin JMAP worker adapter over [`buzon_jmap`].
 
+use std::cell::Cell;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::{Duration, Instant};
 
@@ -76,6 +77,7 @@ pub(super) async fn run_jmap(
         state: JmapState::new(account.folder_roles.clone(), account.hidden_folders.clone()),
         offline: Offline::default(),
         last_auto_empty: None,
+        status_up: Cell::new(false),
         last_clean_lists: None,
         push_started: false,
         emit,
@@ -90,6 +92,8 @@ struct JmapWorker<E: Fn(WorkerEvent)> {
     state: JmapState,
     offline: Offline,
     last_auto_empty: Option<Instant>,
+    /// Set while a status line is up, so the request that put it up takes it down.
+    status_up: Cell<bool>,
     last_clean_lists: Option<Instant>,
     push_started: bool,
     emit: E,
@@ -97,6 +101,9 @@ struct JmapWorker<E: Fn(WorkerEvent)> {
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
     fn emit(&self, ev: WorkerEvent) {
+        if let WorkerEvent::Status(ref text) = ev {
+            self.status_up.set(!text.is_empty());
+        }
         (self.emit)(ev);
     }
 
@@ -625,7 +632,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 biased;
                 req = rx.recv() => {
                     let Some(req) = req else { break };
-                    self.handle(req, &push_tx).await;
+                    self.serve(req, &push_tx).await;
                 }
                 _ = poll.tick() => {
                     if reaches_url(&jmap_base_url(&self.account)) {
@@ -673,6 +680,15 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                     self.offline_step().await;
                 }
             }
+        }
+    }
+
+    /// Serves one request and leaves no status line behind, however it ended:
+    /// the app keeps the account busy until it is taken down.
+    async fn serve(&mut self, req: MailRequest, push_tx: &mpsc::UnboundedSender<()>) {
+        self.handle(req, push_tx).await;
+        if self.status_up.get() {
+            self.emit(WorkerEvent::Status(String::new()));
         }
     }
 
@@ -1062,7 +1078,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                         now_unix(),
                         label_from_timestamp,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not move message: {e}",
                             &[("e", &e)],
                         )));
@@ -1086,7 +1102,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                         now_unix(),
                         label_from_timestamp,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not mark as spam: {e}",
                             &[("e", &e)],
                         )));
@@ -1110,7 +1126,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                         now_unix(),
                         label_from_timestamp,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not mark as not spam: {e}",
                             &[("e", &e)],
                         )));
@@ -1134,7 +1150,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                         now_unix(),
                         label_from_timestamp,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not mark {len} messages as not spam: {e}",
                             &[("len", &uids.len().to_string()), ("e", &e)],
                         )));
@@ -1157,7 +1173,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                         now_unix(),
                         label_from_timestamp,
                     ) {
-                        self.emit(WorkerEvent::net_error(i18n_f(
+                        self.emit(WorkerEvent::error(i18n_f(
                             "Could not move messages: {e}",
                             &[("e", &e)],
                         )));
@@ -1204,7 +1220,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                                 });
                             }
                             Err(e) => {
-                                self.emit(WorkerEvent::net_error(i18n_f(
+                                self.emit(WorkerEvent::error(i18n_f(
                                     "Could not empty the folder: {e}",
                                     &[("e", &e)],
                                 )));
@@ -1255,10 +1271,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                             }
                         }
                         Err(e) => {
-                            self.emit(WorkerEvent::net_error(i18n_f(
-                                "Undo failed: {e}",
-                                &[("e", &e)],
-                            )));
+                            self.emit(WorkerEvent::error(i18n_f("Undo failed: {e}", &[("e", &e)])));
                         }
                     }
                 }
@@ -1758,11 +1771,11 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                             if let Some(ref c) = self.cache {
                                 c.record_outbox_failure(item.id, &e);
                             }
-                            self.emit(WorkerEvent::net_error(i18n_f(
+                            self.emit(WorkerEvent::error(i18n_f(
                                 "Still could not send “{subject}”: {e}",
                                 &[("subject", &item.subject), ("e", &e)],
                             )));
-                            break;
+                            continue;
                         }
                     };
                     let reply_id = raw_in_reply_to(&item.raw);
@@ -1800,11 +1813,11 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                             if let Some(ref c) = self.cache {
                                 c.record_outbox_failure(item.id, &e);
                             }
-                            self.emit(WorkerEvent::net_error(i18n_f(
+                            self.emit(WorkerEvent::error(i18n_f(
                                 "Still could not send “{subject}”: {e}",
                                 &[("subject", &item.subject), ("e", &e)],
                             )));
-                            break;
+                            continue;
                         }
                     }
                 }
