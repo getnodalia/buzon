@@ -108,8 +108,10 @@ serde_json = "1"
 # GNOME Contacts integration via Evolution Data Server (D-Bus)
 zbus = "5.19.2"
 ammonia = "4.1.4"
-# Tray icon (StatusNotifierItem / AppIndicator) for desktops that have a tray
-ksni = { version = "0.3.6", default-features = false, features = ["tokio", "blocking"] }
+# Tray icon (StatusNotifierItem / AppIndicator) for desktops that have a tray.
+# "async-io", not "tokio": it shares zbus with everything else, and a zbus built
+# for tokio panics when a worker makes a blocking call from inside its runtime.
+ksni = { version = "0.3.6", default-features = false, features = ["async-io", "blocking"] }
 pulldown-cmark = { version = "0.13.4", default-features = false, features = ["html"] }
 markup5ever_rcdom = "0.40.0"
 html5ever = "0.40"

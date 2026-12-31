@@ -125,3 +125,22 @@ pub(crate) fn present_window(window: &impl gtk::prelude::IsA<gtk::Window>) {
         toplevel.focus(gtk::gdk::CURRENT_TIME);
     }
 }
+
+#[cfg(test)]
+mod bus_tests {
+    /// The workers ask the desktop things, and the keyring for passwords, with
+    /// zbus's blocking calls from inside their tokio runtime. Built for tokio,
+    /// zbus panics there, and takes the mail thread with it: a dependency that
+    /// turns on its `tokio` feature does that to every one of them.
+    #[test]
+    fn a_blocking_bus_call_is_safe_inside_a_runtime() {
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .expect("a runtime");
+        // Whether a bus answers is beside the point.
+        runtime.block_on(async {
+            let _ = zbus::blocking::Connection::session();
+        });
+    }
+}
