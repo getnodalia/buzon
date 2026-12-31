@@ -57,20 +57,31 @@ pub(crate) fn upload(
             return Some(handle);
         }
     }
-    let mut download = gtk::gdk::TextureDownloader::new(texture);
-    download.set_format(gtk::gdk::MemoryFormat::R8g8b8a8Premultiplied);
-    let (bytes, stride) = download.download_bytes();
-    let width = usize::try_from(texture.width()).ok()?;
-    let height = usize::try_from(texture.height()).ok()?;
-    let image = shrink(&bytes, stride, width, height)?;
+    let image = image_of(texture, PICTURE)?;
     let handle = ctx.load_texture(email, image, egui::TextureOptions::LINEAR);
     ctx.data_mut(|d| d.insert_temp(id, (from, handle.clone())));
     Some(handle)
 }
 
-/// Premultiplied RGBA averaged down until neither side passes [`PICTURE`].
-fn shrink(bytes: &[u8], stride: usize, width: usize, height: usize) -> Option<egui::ColorImage> {
-    let step = width.max(height).div_ceil(PICTURE).max(1);
+/// The pixels of `texture`, neither side longer than `longest`.
+pub(crate) fn image_of(texture: &gtk::gdk::Texture, longest: usize) -> Option<egui::ColorImage> {
+    let mut download = gtk::gdk::TextureDownloader::new(texture);
+    download.set_format(gtk::gdk::MemoryFormat::R8g8b8a8Premultiplied);
+    let (bytes, stride) = download.download_bytes();
+    let width = usize::try_from(texture.width()).ok()?;
+    let height = usize::try_from(texture.height()).ok()?;
+    shrink(&bytes, stride, width, height, longest)
+}
+
+/// Premultiplied RGBA averaged down until neither side passes `longest`.
+fn shrink(
+    bytes: &[u8],
+    stride: usize,
+    width: usize,
+    height: usize,
+    longest: usize,
+) -> Option<egui::ColorImage> {
+    let step = width.max(height).div_ceil(longest).max(1);
     let (w, h) = (width / step, height / step);
     if w == 0 || h == 0 {
         return None;
@@ -105,7 +116,7 @@ mod tests {
         for row in bytes.chunks_mut(stride) {
             row[96 * 4..192 * 4].fill(255);
         }
-        let image = shrink(&bytes, stride, 192, 192).unwrap();
+        let image = shrink(&bytes, stride, 192, 192, PICTURE).unwrap();
         assert_eq!(image.size, [96, 96]);
         assert_eq!(image.pixels[0].to_array(), [0; 4]);
         assert_eq!(image.pixels[95].to_array(), [255; 4]);
@@ -113,7 +124,7 @@ mod tests {
 
     #[test]
     fn a_short_buffer_is_no_picture() {
-        assert!(shrink(&[0; 12], 8, 2, 2).is_none());
-        assert!(shrink(&[], 0, 0, 0).is_none());
+        assert!(shrink(&[0; 12], 8, 2, 2, PICTURE).is_none());
+        assert!(shrink(&[], 0, 0, 0, PICTURE).is_none());
     }
 }
