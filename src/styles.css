@@ -1748,7 +1748,7 @@ headerbar box.list-tools.compact button {
   border-radius: 0;
   box-shadow: none;
 }
-.compose-pane.nui .compose-fields > row {
+.compose-pane.nui .compose-fields > * {
   background: none;
   border-radius: 0;
   border-bottom: 1px solid var(--ndl-color-border-subtle);
