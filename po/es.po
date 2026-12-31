@@ -10680,3 +10680,8 @@ msgstr "Versión {version}"
 
 msgid "What's New"
 msgstr "Novedades"
+
+msgid "{n} selected"
+msgid_plural "{n} selected"
+msgstr[0] "{n} seleccionado"
+msgstr[1] "{n} seleccionados"

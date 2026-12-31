@@ -27,6 +27,17 @@ pub struct Attachment {
     pub icon: Icon,
 }
 
+/// Something to know before reading a message, with what can be done about it:
+/// blocked images, an invitation, a mailing list, a signature, a warning.
+pub struct Banner {
+    pub icon: Icon,
+    pub text: String,
+    /// The buttons, in order.
+    pub choices: Vec<String>,
+    /// It warns of a risk.
+    pub warning: bool,
+}
+
 /// The body of an open message: the host puts its web view in this much room.
 pub struct Body {
     pub height: f32,
@@ -48,6 +59,7 @@ pub enum Message {
         address: String,
         to: String,
         when: String,
+        banners: Vec<Banner>,
         body: Body,
         attachments: Vec<Attachment>,
     },
@@ -88,6 +100,8 @@ pub enum Action {
     ReplyTo(u64),
     Recipients(u64),
     Attachment(u64, usize),
+    /// A button of a banner: message, banner, button.
+    Banner(u64, usize, usize),
 }
 
 /// Where a web view goes, in the coordinates of the `Ui` the reader was drawn in.
@@ -395,6 +409,7 @@ fn thread(
                 address,
                 to,
                 when,
+                banners,
                 body,
                 attachments,
             } => {
@@ -484,6 +499,9 @@ fn thread(
                 }
 
                 ui.add_space(6.0);
+                for (i, banner) in banners.iter().enumerate() {
+                    banner_row(ui, look, *id, i, banner, actions);
+                }
                 let (slot, _) =
                     ui.allocate_exact_size(vec2(ui.available_width(), body.height), Sense::hover());
                 let rect = Rect::from_min_max(
@@ -517,6 +535,87 @@ fn thread(
         );
     }
     ui.add_space(10.0);
+}
+
+fn banner_row(
+    ui: &mut Ui,
+    look: &Look,
+    id: u64,
+    index: usize,
+    banner: &Banner,
+    actions: &mut Vec<Action>,
+) {
+    let width = ui.available_width() - TEXT - 24.0;
+    // The buttons sit at the right; the words take what they leave.
+    let buttons: Vec<f32> = banner
+        .choices
+        .iter()
+        .map(|c| line(ui, c, look.medium(12.5), look.ink, 180.0).size().x + 28.0)
+        .collect();
+    let taken: f32 = buttons.iter().map(|w| w + 6.0).sum();
+    let ink = if banner.warning {
+        look.accent
+    } else {
+        look.ink
+    };
+    let words = ui.painter().layout(
+        banner.text.clone(),
+        look.regular(12.5),
+        ink,
+        (width - taken - 52.0).max(120.0),
+    );
+    let height = (words.size().y + 20.0).max(44.0);
+    let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::hover());
+    let rect = Rect::from_min_size(pos2(row.left() + TEXT, row.top()), vec2(width, height));
+    let fill = if banner.warning {
+        look.accent_soft
+    } else {
+        look.sunken
+    };
+    ui.painter().rect_filled(rect, CornerRadius::same(14), fill);
+    let y = rect.center().y;
+    icon(
+        ui.painter(),
+        pos2(rect.left() + 22.0, y),
+        16.0,
+        banner.icon,
+        ink,
+    );
+    ui.painter().galley(
+        pos2(rect.left() + 40.0, y - words.size().y / 2.0),
+        words,
+        ink,
+    );
+    let mut x = rect.right() - 8.0 - taken + 6.0;
+    for (i, (label, width)) in banner.choices.iter().zip(&buttons).enumerate() {
+        let button = Rect::from_min_size(pos2(x, y - 14.0), vec2(*width, 28.0));
+        let response = ui.interact(
+            button,
+            ui.scope_id().with(("banner", id, index, i)),
+            Sense::click(),
+        );
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, true, label));
+        let fill = if response.hovered() {
+            look.paper.lerp_to_gamma(look.ink, 0.06)
+        } else {
+            look.paper
+        };
+        ui.painter()
+            .rect_filled(button, CornerRadius::same(14), fill);
+        text(
+            ui,
+            pos2(button.left() + 14.0, y),
+            label,
+            look.medium(12.5),
+            look.ink,
+            180.0,
+        );
+        if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+            actions.push(Action::Banner(id, index, i));
+        }
+        x += width + 6.0;
+    }
+    ui.add_space(8.0);
 }
 
 fn attachment_row(

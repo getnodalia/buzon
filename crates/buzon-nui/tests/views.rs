@@ -33,7 +33,7 @@ fn harness<'a>(mut draw: impl FnMut(&mut Ui, &look::Look) + 'a) -> Harness<'a> {
 
 #[test]
 fn clicking_a_message_in_the_list_opens_it() {
-    let model = list::Model {
+    let mut model = list::Model {
         title: "Inbox".into(),
         days: vec![list::Day {
             name: "Today".into(),
@@ -50,7 +50,7 @@ fn clicking_a_message_in_the_list_opens_it() {
     let actions = Rc::new(RefCell::new(Vec::new()));
     let seen = Rc::clone(&actions);
     let mut screen = harness(move |ui, look| {
-        list::show(ui, look, &model, &mut seen.borrow_mut());
+        list::show(ui, look, &mut model, &mut seen.borrow_mut());
     });
     screen
         .get_by_role_and_label(Role::Button, "Sophie Turner, Roadmap, 07:53")
