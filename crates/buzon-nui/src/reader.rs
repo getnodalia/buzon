@@ -7,7 +7,7 @@
 
 use buzon_i18n::{i18n, ni18n_f};
 use egui::{
-    pos2, vec2, Color32, CornerRadius, CursorIcon, Rect, Role, ScrollArea, Sense, Stroke,
+    pos2, vec2, Color32, CornerRadius, CursorIcon, Pos2, Rect, Role, ScrollArea, Sense, Stroke,
     StrokeKind, Ui, UiBuilder, WidgetInfo,
 };
 
@@ -128,10 +128,9 @@ pub fn show(
     }
     toolbar(ui, look, model, area, controls, actions);
     let mut slots = Vec::new();
-    let reply = 68.0;
     let body = Rect::from_min_max(
         pos2(area.left(), area.top() + TOOLBAR),
-        pos2(area.right(), area.bottom() - reply),
+        pos2(area.right(), area.bottom() - ANSWER),
     );
     ui.scope_builder(UiBuilder::new().max_rect(body), |ui| {
         ui.set_clip_rect(body);
@@ -144,46 +143,7 @@ pub fn show(
 
     // Answering is where the conversation ends.
     let bar = Rect::from_min_max(pos2(area.left(), body.bottom()), area.max);
-    ui.painter()
-        .hline(bar.x_range(), bar.top(), Stroke::new(1.0, look.line));
-    let field = Rect::from_min_max(
-        pos2(bar.left() + TEXT - 46.0, bar.center().y - 20.0),
-        pos2(bar.right() - 112.0, bar.center().y + 20.0),
-    );
-    let response = ui.interact(field, ui.scope_id().with("answer"), Sense::click());
-    let label = buzon_i18n::i18n_f("Reply to {name}…", &[("name", &model.reply_to)]);
-    response.widget_info(|| WidgetInfo::labeled(Role::Button, true, &label));
-    let fill = if response.hovered() {
-        look.sunken.lerp_to_gamma(look.ink, 0.05)
-    } else {
-        look.sunken
-    };
-    ui.painter()
-        .rect_filled(field, CornerRadius::same(20), fill);
-    text(
-        ui,
-        pos2(field.left() + 18.0, field.center().y),
-        &label,
-        look.regular(13.5),
-        look.quiet,
-        field.width() - 36.0,
-    );
-    if response.on_hover_cursor(CursorIcon::Text).clicked() {
-        actions.push(Action::Reply);
-    }
-    for (i, (name, label, action)) in [
-        ("reply-all", i18n("Reply All"), Action::ReplyAll),
-        ("forward", i18n("Forward"), Action::Forward),
-    ]
-    .into_iter()
-    .enumerate()
-    {
-        let at = pos2(field.right() + 30.0 + i as f32 * 38.0, bar.center().y);
-        let id = ui.scope_id().with(("answer", name));
-        if icon_button_as(ui, look, id, at, name, &label, false).clicked() {
-            actions.push(action);
-        }
-    }
+    answer(ui, look, bar, &model.reply_to, actions);
     slots
 }
 
@@ -546,6 +506,21 @@ fn banner_row(
     actions: &mut Vec<Action>,
 ) {
     let width = ui.available_width() - TEXT - 24.0;
+    if let Some(choice) = notice(ui, look, TEXT, width, (id, index), banner) {
+        actions.push(Action::Banner(id, index, choice));
+    }
+}
+
+/// A warning or an offer in its own rounded strip, `left` in from the edge.
+/// Says which of its buttons was clicked.
+fn notice(
+    ui: &mut Ui,
+    look: &Look,
+    left: f32,
+    width: f32,
+    salt: (u64, usize),
+    banner: &Banner,
+) -> Option<usize> {
     // The buttons sit at the right; the words take what they leave.
     let buttons: Vec<f32> = banner
         .choices
@@ -566,7 +541,7 @@ fn banner_row(
     );
     let height = (words.size().y + 20.0).max(44.0);
     let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::hover());
-    let rect = Rect::from_min_size(pos2(row.left() + TEXT, row.top()), vec2(width, height));
+    let rect = Rect::from_min_size(pos2(row.left() + left, row.top()), vec2(width, height));
     let fill = if banner.warning {
         look.accent_soft
     } else {
@@ -586,12 +561,13 @@ fn banner_row(
         words,
         ink,
     );
+    let mut clicked = None;
     let mut x = rect.right() - 8.0 - taken + 6.0;
     for (i, (label, width)) in banner.choices.iter().zip(&buttons).enumerate() {
         let button = Rect::from_min_size(pos2(x, y - 14.0), vec2(*width, 28.0));
         let response = ui.interact(
             button,
-            ui.scope_id().with(("banner", id, index, i)),
+            ui.scope_id().with(("banner", salt, i)),
             Sense::click(),
         );
         response.widget_info(|| WidgetInfo::labeled(Role::Button, true, label));
@@ -611,11 +587,12 @@ fn banner_row(
             180.0,
         );
         if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
-            actions.push(Action::Banner(id, index, i));
+            clicked = Some(i);
         }
         x += width + 6.0;
     }
     ui.add_space(8.0);
+    clicked
 }
 
 fn attachment_row(
@@ -683,4 +660,264 @@ fn attachment_row(
         }
         x += width + 8.0;
     }
+}
+
+/// How tall [`answer`] is drawn.
+pub const ANSWER: f32 = 68.0;
+
+/// The bar a conversation ends on: answer, answer everyone, or pass it on.
+pub fn answer(ui: &mut Ui, look: &Look, bar: Rect, reply_to: &str, actions: &mut Vec<Action>) {
+    // A little above the middle: what is under the bar may have a handle
+    // standing on its top edge.
+    let middle = bar.center().y - 4.0;
+    ui.painter()
+        .hline(bar.x_range(), bar.top(), Stroke::new(1.0, look.line));
+    let field = Rect::from_min_max(
+        pos2(bar.left() + TEXT - 46.0, middle - 20.0),
+        pos2(bar.right() - 112.0, middle + 20.0),
+    );
+    let response = ui.interact(field, ui.scope_id().with("answer"), Sense::click());
+    let label = buzon_i18n::i18n_f("Reply to {name}…", &[("name", reply_to)]);
+    response.widget_info(|| WidgetInfo::labeled(Role::Button, true, &label));
+    let fill = if response.hovered() {
+        look.sunken.lerp_to_gamma(look.ink, 0.05)
+    } else {
+        look.sunken
+    };
+    ui.painter()
+        .rect_filled(field, CornerRadius::same(20), fill);
+    text(
+        ui,
+        pos2(field.left() + 18.0, field.center().y),
+        &label,
+        look.regular(13.5),
+        look.quiet,
+        field.width() - 36.0,
+    );
+    if response.on_hover_cursor(CursorIcon::Text).clicked() {
+        actions.push(Action::Reply);
+    }
+    for (i, (name, label, action)) in [
+        ("reply-all", i18n("Reply All"), Action::ReplyAll),
+        ("forward", i18n("Forward"), Action::Forward),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let at = pos2(field.right() + 30.0 + i as f32 * 38.0, middle);
+        let id = ui.scope_id().with(("answer", name));
+        if icon_button_as(ui, look, id, at, name, &label, false).clicked() {
+            actions.push(action);
+        }
+    }
+}
+
+/// What stands above an open conversation: warnings, the subject and what it
+/// is about, and the switches of the message itself.
+#[derive(Default, Clone, PartialEq)]
+pub struct Header {
+    /// The sender could not be vouched for.
+    pub warning: Option<String>,
+    /// Remote content is held back; this says whose.
+    pub blocked: Option<String>,
+    pub subject: String,
+    /// The account it came to, with its chip's fill and text.
+    pub account: Option<(String, Color32, Color32)>,
+    pub tags: Vec<(String, Color32)>,
+    /// Messages in the conversation, shown from two up.
+    pub count: usize,
+    /// The zoom in percent, while it is away from the default.
+    pub zoom: Option<u32>,
+    /// The light and dark switch, and whether it is flipped.
+    pub darkened: Option<bool>,
+    /// The reader view switch, and whether it is on.
+    pub reader_view: Option<bool>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HeaderAction {
+    LoadRemote,
+    AllowSender,
+    ResetZoom,
+    Darken(bool),
+    ReaderView(bool),
+}
+
+/// Draws `header` from the top of `ui` and says how tall it came out.
+pub fn header(ui: &mut Ui, look: &Look, header: &Header, actions: &mut Vec<HeaderAction>) -> f32 {
+    ui.spacing_mut().item_spacing.y = 0.0;
+    let top = ui.cursor().top();
+    let width = ui.available_width();
+    let gap = |ui: &mut Ui, height: f32| {
+        ui.allocate_exact_size(vec2(width, height), Sense::hover());
+    };
+    gap(ui, 8.0);
+    if let Some(words) = &header.warning {
+        let banner = Banner {
+            icon: "warning",
+            text: words.clone(),
+            choices: Vec::new(),
+            warning: true,
+        };
+        notice(ui, look, 16.0, width - 32.0, (0, 0), &banner);
+        gap(ui, 8.0);
+    }
+    if let Some(from) = &header.blocked {
+        let banner = Banner {
+            icon: "shield",
+            text: i18n("Remote content (images, trackers) is blocked to protect your privacy."),
+            choices: vec![i18n("Load"), i18n("Always allow sender")],
+            warning: false,
+        };
+        let top = ui.cursor().top();
+        let clicked = notice(ui, look, 16.0, width - 32.0, (0, 1), &banner);
+        // Who "always" means.
+        let strip = Rect::from_min_max(pos2(ui.min_rect().left(), top), ui.min_rect().max);
+        ui.interact(strip, ui.scope_id().with("blocked-from"), Sense::hover())
+            .on_hover_text(from);
+        match clicked {
+            Some(0) => actions.push(HeaderAction::LoadRemote),
+            Some(1) => actions.push(HeaderAction::AllowSender),
+            _ => {}
+        }
+        gap(ui, 8.0);
+    }
+    let left = ui.min_rect().left() + 24.0;
+    let row_top = ui.cursor().top();
+    let right = switches(
+        ui,
+        look,
+        header,
+        pos2(ui.min_rect().left() + width - 30.0, row_top + 18.0),
+        actions,
+    );
+    let room = Rect::from_min_max(
+        pos2(left, row_top + 4.0),
+        pos2((right - 8.0).max(left + 80.0), row_top + 4.0 + 400.0),
+    );
+    let mut child = ui.new_child(UiBuilder::new().id_salt("subject").max_rect(room));
+    let subject = child.add(
+        egui::Label::new(
+            egui::RichText::new(&header.subject)
+                .font(look.strong(21.0))
+                .color(look.ink),
+        )
+        .wrap()
+        .selectable(true),
+    );
+    gap(ui, subject.rect.height().max(28.0) + 8.0);
+
+    let about = header.account.is_some() || !header.tags.is_empty() || header.count > 1;
+    if about {
+        let (row, _) = ui.allocate_exact_size(vec2(width, 24.0), Sense::hover());
+        let y = row.center().y;
+        let mut x = left;
+        if let Some((name, fill, ink)) = &header.account {
+            let words = line(ui, name, look.strong(11.5), *ink, 220.0);
+            let size = words.size();
+            let chip = Rect::from_min_size(pos2(x, y - 10.0), vec2(size.x + 18.0, 20.0));
+            ui.painter().rect_filled(chip, CornerRadius::same(8), *fill);
+            ui.painter()
+                .galley(pos2(x + 9.0, y - size.y / 2.0), words, *ink);
+            x = chip.right() + 8.0;
+        }
+        for (name, dot) in &header.tags {
+            let w = line(ui, name, look.medium(11.5), look.quiet, 200.0)
+                .size()
+                .x
+                + 26.0;
+            if x + w > row.right() - 24.0 {
+                break;
+            }
+            tag(ui, look, pos2(x + w, y), name, *dot);
+            x += w + 8.0;
+        }
+        if header.count > 1 {
+            let count = header.count.to_string();
+            let words = ni18n_f(
+                "{n} message",
+                "{n} messages",
+                header.count as u32,
+                &[("n", &count)],
+            );
+            text(
+                ui,
+                pos2(x, y),
+                &words,
+                look.regular(12.5),
+                look.quiet,
+                160.0,
+            );
+        }
+    }
+    gap(ui, 8.0);
+    ui.cursor().top() - top
+}
+
+/// The message's own switches, laid from `at` leftwards. Says where they end.
+fn switches(
+    ui: &mut Ui,
+    look: &Look,
+    header: &Header,
+    at: Pos2,
+    actions: &mut Vec<HeaderAction>,
+) -> f32 {
+    let mut x = at.x;
+    if let Some(on) = header.reader_view {
+        if icon_button(
+            ui,
+            look,
+            pos2(x, at.y),
+            "view-reading",
+            &i18n("Reader View"),
+            on,
+        )
+        .clicked()
+        {
+            actions.push(HeaderAction::ReaderView(!on));
+        }
+        x -= 36.0;
+    }
+    if let Some(on) = header.darkened {
+        if icon_button(
+            ui,
+            look,
+            pos2(x, at.y),
+            "moon",
+            &i18n("Light / Dark Mode"),
+            on,
+        )
+        .clicked()
+        {
+            actions.push(HeaderAction::Darken(!on));
+        }
+        x -= 36.0;
+    }
+    if let Some(zoom) = header.zoom {
+        let words = line(ui, &format!("{zoom}%"), look.medium(12.0), look.ink, 80.0);
+        let size = words.size();
+        let chip = Rect::from_min_size(
+            pos2(x + 18.0 - size.x - 18.0, at.y - 12.0),
+            vec2(size.x + 18.0, 24.0),
+        );
+        let response = ui.interact(chip, ui.scope_id().with("zoom"), Sense::click());
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, true, format!("{zoom}%")));
+        ui.painter()
+            .rect_filled(chip, CornerRadius::same(12), look.sunken);
+        ui.painter().galley(
+            pos2(chip.left() + 9.0, at.y - size.y / 2.0),
+            words,
+            look.ink,
+        );
+        if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+            actions.push(HeaderAction::ResetZoom);
+        }
+        x = chip.left() - 18.0;
+    }
+    x + 18.0
+}
+
+/// The pane with nothing open in it.
+pub fn empty_page(ui: &mut Ui, look: &Look, icon: Icon, title: &str, why: &str) {
+    crate::widgets::empty(ui, look, ui.max_rect(), icon, title, why);
 }

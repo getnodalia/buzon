@@ -21,6 +21,7 @@ impl Component for MessageView {
         gtk::Stack {
             set_transition_type: gtk::StackTransitionType::Crossfade,
 
+            #[name = "empty_page"]
             add_named[Some("empty")] = &ndl::StatusPage {
                 // Drafts open in the editor, so the empty pane says so there.
                 #[watch]
@@ -43,10 +44,12 @@ impl Component for MessageView {
                 }.as_str()),
             },
 
+            #[name = "message_box"]
             add_named[Some("message")] = &gtk::Box {
                 set_orientation: gtk::Orientation::Vertical,
                 add_css_class: "reader-pane",
 
+                #[name = "spoof_alert"]
                 gtk::Revealer {
                     set_transition_type: gtk::RevealerTransitionType::SlideDown,
                     // A banner that comes with the message opening is just
@@ -189,6 +192,7 @@ impl Component for MessageView {
                     },
                 },
 
+                #[name = "header_box"]
                 gtk::Box {
                     add_css_class: "reader-header",
                     // The header's top padding is cut to the 4px that puts the
@@ -430,11 +434,27 @@ impl Component for MessageView {
         ));
         widgets.body_stack.add_named(&body_overlay, Some("body"));
         widgets.body_stack.set_visible_child_name("body");
+        if crate::ui::nui::wanted() {
+            model.nui = Some(super::nui::NuiReader::new(
+                &super::nui::Replaces {
+                    stack: &root,
+                    empty: widgets.empty_page.upcast_ref(),
+                    message: &widgets.message_box,
+                    header: &widgets.header_box,
+                    warning: &widgets.spoof_alert,
+                    blocked: &widgets.remote_alert,
+                },
+                &sender,
+            ));
+        }
         ComponentParts { model, widgets }
     }
 
     fn post_view() {
         self.sync_header_tags(&widgets.header_tags);
+        if let Some(nui) = &self.nui {
+            nui.sync(self);
+        }
         self.hold_focus_while_loading();
     }
 

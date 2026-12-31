@@ -82,6 +82,7 @@ impl MessageView {
             remote_allowed: false,
             account_name: None,
             account_color: None,
+            nui: None,
             chip_rules: ClassRules::new(),
             cover_rules: ClassRules::new(),
             account_chip: None,
