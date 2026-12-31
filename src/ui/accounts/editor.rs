@@ -458,7 +458,7 @@ impl AccountsWindow {
     /// Everything an account editor holds, as one comparable string: what
     /// Save would write, less the signature — that lives in a WebView and
     /// answers only asynchronously (`RichEditor::is_dirty` covers it).
-    fn editor_fingerprint(&self, widgets: &AccountsWindowWidgets) -> String {
+    pub(super) fn editor_fingerprint(&self, widgets: &AccountsWindowWidgets) -> String {
         let account = read_account(widgets, self.saved_emoji(), self.saved_avatar());
         format!(
             "{account:?}|{:?}|{:?}|{:?}|{:?}|{}|{}|{}",
@@ -578,6 +578,7 @@ impl AccountsWindow {
         super::local::show_local_state(widgets, false);
         self.editor_seed = Some(self.editor_fingerprint(widgets));
         mount_editor(widgets);
+        self.show_picker(widgets, true);
         widgets.nav.push_by_tag("editor");
     }
 
@@ -649,6 +650,7 @@ impl AccountsWindow {
         super::local::show_local_state(widgets, acc.is_local());
         self.editor_seed = Some(self.editor_fingerprint(widgets));
         mount_editor(widgets);
+        self.show_picker(widgets, false);
         widgets.nav.push_by_tag("editor");
     }
 

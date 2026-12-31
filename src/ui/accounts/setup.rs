@@ -44,6 +44,7 @@ impl AccountsWindow {
             list_css: gtk::CssProvider::new(),
             picture_mode: false,
             editor_seed: None,
+            nui_picker: None,
             sig_editor: None,
             sig_source_btn,
             sig_edits: Vec::new(),

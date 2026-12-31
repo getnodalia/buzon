@@ -79,6 +79,9 @@ pub(crate) struct WelcomeWidgets {
     /// The manual page's title, which becomes "Add another email account"
     /// once one came in from Online Accounts.
     acct_title: gtk::Label,
+    /// With `BUZON_NUI=1`, the drawn list of providers and the form it
+    /// stands in front of.
+    nui: Option<(gtk::Widget, gtk::Box)>,
     // Online Accounts page.
     goa_empty: gtk::Label,
     goa_list: gtk::ListBox,
@@ -230,14 +233,16 @@ impl Component for Welcome {
             form.append(row);
         }
         form.append(&server_exp);
-        acct.append(&form);
+        // Everything under the title, so the drawn list can stand in for it.
+        let rest = gtk::Box::new(gtk::Orientation::Vertical, 14);
+        rest.append(&form);
 
         let hint_lbl = gtk::Label::new(None);
         hint_lbl.add_css_class("welcome-hint");
         hint_lbl.set_halign(gtk::Align::Start);
         hint_lbl.set_wrap(true);
         hint_lbl.set_visible(false);
-        acct.append(&hint_lbl);
+        rest.append(&hint_lbl);
 
         let add_btn = pill(&i18n("Test & Add"));
         add_btn.set_margin_top(4);
@@ -245,7 +250,7 @@ impl Component for Welcome {
             let s = sender.clone();
             add_btn.connect_clicked(move |_| s.input_sender().emit(WelcomeInput::TestAndAdd));
         }
-        acct.append(&add_btn);
+        rest.append(&add_btn);
         // The result line sits under the button, account name and verdict
         // together on one line — with a spinner while a test runs.
         let status_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
@@ -258,7 +263,19 @@ impl Component for Welcome {
         status_lbl.set_justify(gtk::Justification::Center);
         status_box.append(&test_spinner);
         status_box.append(&status_lbl);
-        acct.append(&status_box);
+        rest.append(&status_box);
+        acct.append(&rest);
+        let nui = crate::ui::nui::wanted().then(|| {
+            let s = sender.clone();
+            let providers = wizard_providers().collect();
+            let picker = crate::ui::accounts::provider_picker(providers, false, move |at| {
+                s.input_sender().emit(WelcomeInput::PickProvider(at));
+            });
+            picker.area.set_height_request(360);
+            acct.insert_child_after(&picker.area, Some(&acct_title));
+            rest.set_visible(false);
+            (picker.area.clone().upcast::<gtk::Widget>(), rest.clone())
+        });
 
         // Full width, as the form was when the Online Accounts note beside
         // it set the page's width.
@@ -369,6 +386,7 @@ impl Component for Welcome {
             goa_status,
             footer_next,
             acct_title,
+            nui,
             sw_remote,
             sw_gravatar,
             sw_logos,
@@ -432,6 +450,13 @@ impl Component for Welcome {
             WelcomeInput::Next => self.on_next(widgets, sender),
             WelcomeInput::Back => self.on_back(widgets),
             WelcomeInput::ProviderChanged => self.on_provider_changed(widgets),
+            WelcomeInput::PickProvider(at) => {
+                widgets.provider_row.set_selected(at);
+                if let Some((picker, rest)) = &widgets.nui {
+                    picker.set_visible(false);
+                    rest.set_visible(true);
+                }
+            }
             WelcomeInput::TestAndAdd => self.on_test_and_add(widgets, sender),
             WelcomeInput::ImportGoa(index) => self.on_import_goa(index, widgets, sender),
             WelcomeInput::RescanGoa => self.on_rescan_goa(widgets, sender),

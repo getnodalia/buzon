@@ -24,6 +24,8 @@ pub(crate) enum WelcomeInput {
     Next,
     Back,
     ProviderChanged,
+    /// A provider chosen from the drawn list, by its place in the form's.
+    PickProvider(u32),
     TestAndAdd,
     ImportGoa(usize),
     RescanGoa,

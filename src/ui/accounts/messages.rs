@@ -48,6 +48,10 @@ pub(crate) enum AccountsInput {
     /// hundred MB, outside the sandbox's view) otherwise lives as long as
     /// the hidden Settings window does, which is until the app exits (#221).
     ReleaseSignatureEditor,
+    /// A provider chosen from the drawn list, by its place in `PROVIDERS`.
+    PickProvider(u32),
+    /// The form has taken that provider: nothing has been typed yet.
+    ProviderPicked,
     /// The app's live folder lists per account email (for Special Folders).
     SetFolderChoices(std::collections::HashMap<String, Vec<(String, String)>>),
     AddAccount,

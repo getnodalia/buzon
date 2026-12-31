@@ -6,8 +6,8 @@
 
 use buzon_i18n::i18n;
 use egui::{
-    pos2, vec2, Align2, CornerRadius, CursorIcon, Rect, Role, ScrollArea, Sense, Stroke,
-    StrokeKind, Ui, UiBuilder, WidgetInfo,
+    pos2, vec2, Align2, Color32, CornerRadius, CursorIcon, Rect, Role, ScrollArea, Sense, Stroke,
+    StrokeKind, TextureHandle, Ui, UiBuilder, WidgetInfo,
 };
 
 use crate::form;
@@ -16,16 +16,26 @@ use crate::widgets::{icon, icon_button, pill, text};
 use crate::Icon;
 
 const COLUMN: f32 = 460.0;
+const LIST: f32 = 560.0;
+const BAR: f32 = 14.0;
 
 pub struct Provider {
     pub id: u64,
     pub name: String,
     pub detail: String,
     pub icon: Icon,
+    /// The service's own mark, shown instead of `icon` when there is one.
+    pub mark: Option<TextureHandle>,
 }
 
 pub enum Step {
-    Providers(Vec<Provider>),
+    Providers {
+        providers: Vec<Provider>,
+        /// Whether the view names itself, or the screen around it already does.
+        heading: bool,
+        /// Whether to offer bringing settings over from elsewhere.
+        import: bool,
+    },
     Details {
         title: String,
         sections: Vec<form::Section>,
@@ -56,8 +66,12 @@ pub struct Outcome {
 pub fn show(ui: &mut Ui, look: &Look, model: &mut Model) -> Outcome {
     let mut outcome = Outcome::default();
     let area = ui.max_rect();
-    ui.painter()
-        .rect_filled(area, CornerRadius::ZERO, look.paper);
+    // Under a screen that has its own title, that screen's ground shows.
+    let bare = matches!(model.step, Step::Providers { heading: false, .. });
+    if !bare {
+        ui.painter()
+            .rect_filled(area, CornerRadius::ZERO, look.paper);
+    }
     let width = COLUMN.min(area.width() - 40.0);
     let column = Rect::from_min_max(
         pos2(area.center().x - width / 2.0, area.top() + 72.0),
@@ -73,28 +87,43 @@ pub fn show(ui: &mut Ui, look: &Look, model: &mut Model) -> Outcome {
         );
     };
     match &mut model.step {
-        Step::Providers(providers) => {
-            centred(
-                ui,
-                column.top(),
-                &i18n("Add your account"),
-                look.strong(24.0),
-                look.ink,
+        Step::Providers {
+            providers,
+            heading,
+            import,
+        } => {
+            let mut top = area.top() + 8.0;
+            if *heading {
+                centred(
+                    ui,
+                    column.top(),
+                    &i18n("Add your account"),
+                    look.strong(24.0),
+                    look.ink,
+                );
+                centred(
+                    ui,
+                    column.top() + 34.0,
+                    &i18n("Where is your mail?"),
+                    look.regular(13.5),
+                    look.quiet,
+                );
+                top = column.top() + 66.0;
+            }
+            // Wider than a form, so the explanations fit, with room beside the
+            // cards for the scroll bar.
+            let half = LIST.min(area.width() - 40.0) / 2.0;
+            let list = Rect::from_min_max(
+                pos2(area.center().x - half, top),
+                pos2(area.center().x + half + BAR, column.bottom()),
             );
-            centred(
-                ui,
-                column.top() + 34.0,
-                &i18n("Where is your mail?"),
-                look.regular(13.5),
-                look.quiet,
-            );
-            let list = Rect::from_min_max(pos2(column.left(), column.top() + 66.0), column.max);
             ui.scope_builder(UiBuilder::new().max_rect(list), |ui| {
-                ScrollArea::vertical().show(ui, |ui| {
+                ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
                     ui.spacing_mut().item_spacing.y = 8.0;
+                    let width = ui.available_width() - BAR;
                     for provider in providers {
-                        let (rect, response) = ui
-                            .allocate_exact_size(vec2(ui.available_width(), 58.0), Sense::click());
+                        let (rect, response) =
+                            ui.allocate_exact_size(vec2(width, 58.0), Sense::click());
                         response.widget_info(|| {
                             WidgetInfo::labeled(Role::Button, true, &provider.name)
                         });
@@ -113,13 +142,18 @@ pub fn show(ui: &mut Ui, look: &Look, model: &mut Model) -> Outcome {
                         let y = rect.center().y;
                         ui.painter()
                             .circle_filled(pos2(rect.left() + 30.0, y), 17.0, look.sunken);
-                        icon(
-                            ui.painter(),
-                            pos2(rect.left() + 30.0, y),
-                            17.0,
-                            provider.icon,
-                            look.ink,
-                        );
+                        let at = pos2(rect.left() + 30.0, y);
+                        match &provider.mark {
+                            Some(mark) => {
+                                ui.painter().image(
+                                    mark.id(),
+                                    Rect::from_center_size(at, vec2(20.0, 20.0)),
+                                    Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)),
+                                    Color32::WHITE,
+                                );
+                            }
+                            None => icon(ui.painter(), at, 17.0, provider.icon, look.ink),
+                        }
                         let x = rect.left() + 58.0;
                         text(
                             ui,
@@ -148,21 +182,22 @@ pub fn show(ui: &mut Ui, look: &Look, model: &mut Model) -> Outcome {
                             outcome.actions.push(Action::Pick(provider.id));
                         }
                     }
-                    ui.add_space(4.0);
-                    let (rect, _) =
-                        ui.allocate_exact_size(vec2(ui.available_width(), 36.0), Sense::hover());
-                    let button = Rect::from_center_size(rect.center(), vec2(220.0, 34.0));
-                    if pill(
-                        ui,
-                        look,
-                        button,
-                        Some("import"),
-                        &i18n("Import settings"),
-                        false,
-                    )
-                    .clicked()
-                    {
-                        outcome.actions.push(Action::Import);
+                    if *import {
+                        ui.add_space(4.0);
+                        let (rect, _) = ui.allocate_exact_size(vec2(width, 36.0), Sense::hover());
+                        let button = Rect::from_center_size(rect.center(), vec2(220.0, 34.0));
+                        if pill(
+                            ui,
+                            look,
+                            button,
+                            Some("import"),
+                            &i18n("Import settings"),
+                            false,
+                        )
+                        .clicked()
+                        {
+                            outcome.actions.push(Action::Import);
+                        }
                     }
                 });
             });
