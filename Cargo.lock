@@ -356,6 +356,8 @@ dependencies = [
  "buzon-config",
  "buzon-contacts",
  "buzon-formats",
+ "buzon-graph",
+ "buzon-jmap",
  "buzon-mail-io",
  "buzon-models",
  "buzon-net",
@@ -470,6 +472,38 @@ dependencies = [
  "pulldown-cmark",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "buzon-graph"
+version = "0.1.0"
+dependencies = [
+ "buzon-cache",
+ "buzon-config",
+ "buzon-formats",
+ "buzon-mail-io",
+ "buzon-models",
+ "chrono",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "ureq 2.12.1",
+]
+
+[[package]]
+name = "buzon-jmap"
+version = "0.1.0"
+dependencies = [
+ "buzon-cache",
+ "buzon-config",
+ "buzon-formats",
+ "buzon-mail-io",
+ "buzon-models",
+ "chrono",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "ureq 2.12.1",
 ]
 
 [[package]]

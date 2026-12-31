@@ -15,14 +15,14 @@ use zbus::zvariant::OwnedValue;
 
 use crate::i18n::i18n;
 
-pub const SOURCE_MANAGER_PATH: &str = "/org/gnome/evolution/dataserver/SourceManager";
-pub const SOURCE_MANAGER_IFACE: &str = "org.gnome.evolution.dataserver.SourceManager";
-pub const SOURCE_IFACE: &str = "org.gnome.evolution.dataserver.Source";
-pub const SOURCE_WRITABLE_IFACE: &str = "org.gnome.evolution.dataserver.Source.Writable";
-pub const SOURCE_REMOVABLE_IFACE: &str = "org.gnome.evolution.dataserver.Source.Removable";
-pub const BOOK_FACTORY_PATH: &str = "/org/gnome/evolution/dataserver/AddressBookFactory";
-pub const BOOK_FACTORY_IFACE: &str = "org.gnome.evolution.dataserver.AddressBookFactory";
-pub const BOOK_IFACE: &str = "org.gnome.evolution.dataserver.AddressBook";
+pub(crate) const SOURCE_MANAGER_PATH: &str = "/org/gnome/evolution/dataserver/SourceManager";
+pub(crate) const SOURCE_MANAGER_IFACE: &str = "org.gnome.evolution.dataserver.SourceManager";
+pub(crate) const SOURCE_IFACE: &str = "org.gnome.evolution.dataserver.Source";
+pub(crate) const SOURCE_WRITABLE_IFACE: &str = "org.gnome.evolution.dataserver.Source.Writable";
+pub(crate) const SOURCE_REMOVABLE_IFACE: &str = "org.gnome.evolution.dataserver.Source.Removable";
+pub(crate) const BOOK_FACTORY_PATH: &str = "/org/gnome/evolution/dataserver/AddressBookFactory";
+pub(crate) const BOOK_FACTORY_IFACE: &str = "org.gnome.evolution.dataserver.AddressBookFactory";
+pub(crate) const BOOK_IFACE: &str = "org.gnome.evolution.dataserver.AddressBook";
 
 static SESSION_BUS: OnceLock<Option<Connection>> = OnceLock::new();
 static SOURCES_DEST: OnceLock<Option<String>> = OnceLock::new();
@@ -30,12 +30,12 @@ static BOOK_FACTORY_DEST: OnceLock<Option<String>> = OnceLock::new();
 static CALENDAR_FACTORY_DEST: OnceLock<Option<String>> = OnceLock::new();
 
 /// Localized message when Evolution Data Server is unreachable.
-pub fn not_available() -> String {
+pub(crate) fn not_available() -> String {
     i18n("Evolution Data Server is not available")
 }
 
 /// Shared blocking D-Bus session connection singleton.
-pub fn bus() -> Result<&'static Connection, String> {
+pub(crate) fn bus() -> Result<&'static Connection, String> {
     SESSION_BUS
         .get_or_init(|| Connection::session().ok())
         .as_ref()
@@ -43,7 +43,7 @@ pub fn bus() -> Result<&'static Connection, String> {
 }
 
 /// Generates a 32-character lowercase hexadecimal UUID without hyphens for new EDS sources.
-pub fn new_source_uid() -> String {
+pub(crate) fn new_source_uid() -> String {
     let mut bytes = [0u8; 16];
     let _ = getrandom::fill(&mut bytes);
     let mut out = String::with_capacity(32);
@@ -110,7 +110,7 @@ fn discover_dest(prefix: &str, needle: &str) -> Option<String> {
 }
 
 /// Discovers and memoizes the versioned EDS Sources bus name.
-pub fn sources_dest() -> Option<String> {
+pub(crate) fn sources_dest() -> Option<String> {
     SOURCES_DEST
         .get_or_init(|| {
             discover_dest(
@@ -122,14 +122,14 @@ pub fn sources_dest() -> Option<String> {
 }
 
 /// Discovers and memoizes the versioned EDS AddressBookFactory bus name.
-pub fn factory_dest() -> Option<String> {
+pub(crate) fn factory_dest() -> Option<String> {
     BOOK_FACTORY_DEST
         .get_or_init(|| discover_dest("org.gnome.evolution.dataserver.AddressBook", "AddressBook"))
         .clone()
 }
 
 /// Discovers and memoizes the versioned EDS CalendarFactory bus name.
-pub fn calendar_factory_dest() -> Option<String> {
+pub(crate) fn calendar_factory_dest() -> Option<String> {
     CALENDAR_FACTORY_DEST
         .get_or_init(|| {
             discover_dest(
@@ -141,7 +141,7 @@ pub fn calendar_factory_dest() -> Option<String> {
 }
 
 /// Parses an `ObjectManager.GetManagedObjects` GLib `Variant` reply into `(uid, object_path, data)`.
-pub fn sources_from_reply(reply: &glib::Variant) -> Vec<(String, String, String)> {
+pub(crate) fn sources_from_reply(reply: &glib::Variant) -> Vec<(String, String, String)> {
     type ManagedMap =
         HashMap<glib::variant::ObjectPath, HashMap<String, HashMap<String, glib::Variant>>>;
     let Some((objects,)) = reply.get::<(ManagedMap,)>() else {
@@ -164,7 +164,7 @@ pub fn sources_from_reply(reply: &glib::Variant) -> Vec<(String, String, String)
 }
 
 /// Fetches all EDS sources via GIO `GetManagedObjects` with a 3-second timeout.
-pub fn registry_sources() -> Option<Vec<(String, String, String)>> {
+pub(crate) fn registry_sources() -> Option<Vec<(String, String, String)>> {
     let dest = sources_dest()?;
     let conn = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE).ok()?;
     let reply = conn
@@ -184,7 +184,7 @@ pub fn registry_sources() -> Option<Vec<(String, String, String)>> {
 }
 
 /// Opens an EDS address book by UID, returning `(object_path, bus_name)`.
-pub fn open_book(conn: &Connection, uid: &str) -> Result<(String, String), String> {
+pub(crate) fn open_book(conn: &Connection, uid: &str) -> Result<(String, String), String> {
     let factory = factory_dest().ok_or_else(not_available)?;
     let reply = conn
         .call_method(
@@ -209,12 +209,12 @@ pub fn open_book(conn: &Connection, uid: &str) -> Result<(String, String), Strin
 }
 
 /// Closes an opened EDS address book (ignoring errors).
-pub fn close_book(conn: &Connection, path: &str, bus_name: &str) {
+pub(crate) fn close_book(conn: &Connection, path: &str, bus_name: &str) {
     let _ = conn.call_method(Some(bus_name), path, Some(BOOK_IFACE), "Close", &());
 }
 
 /// Returns whether an opened EDS address book reports `Writable == true`.
-pub fn book_writable(conn: &Connection, uid: &str) -> bool {
+pub(crate) fn book_writable(conn: &Connection, uid: &str) -> bool {
     let Ok((path, bus_name)) = open_book(conn, uid) else {
         return false;
     };
@@ -235,7 +235,7 @@ pub fn book_writable(conn: &Connection, uid: &str) -> bool {
 }
 
 /// Fetches contact UIDs matching an EDS S-expression query from an opened book.
-pub fn book_get_uids(
+pub(crate) fn book_get_uids(
     conn: &Connection,
     path: &str,
     bus_name: &str,
@@ -255,7 +255,7 @@ pub fn book_get_uids(
 }
 
 /// Fetches vCard strings matching an EDS S-expression query from an opened book.
-pub fn book_get_list(
+pub(crate) fn book_get_list(
     conn: &Connection,
     path: &str,
     bus_name: &str,
@@ -275,7 +275,7 @@ pub fn book_get_list(
 }
 
 /// Fetches a single vCard by UID from an opened EDS book.
-pub fn book_get_contact(
+pub(crate) fn book_get_contact(
     conn: &Connection,
     path: &str,
     bus_name: &str,
@@ -295,7 +295,7 @@ pub fn book_get_contact(
 }
 
 /// Creates contacts in an opened EDS book, returning their assigned UIDs.
-pub fn book_create_contacts(
+pub(crate) fn book_create_contacts(
     conn: &Connection,
     path: &str,
     bus_name: &str,
@@ -315,7 +315,7 @@ pub fn book_create_contacts(
 }
 
 /// Modifies contacts in an opened EDS book.
-pub fn book_modify_contacts(
+pub(crate) fn book_modify_contacts(
     conn: &Connection,
     path: &str,
     bus_name: &str,
@@ -333,7 +333,7 @@ pub fn book_modify_contacts(
 }
 
 /// Removes contacts by UID in an opened EDS book.
-pub fn book_remove_contacts(
+pub(crate) fn book_remove_contacts(
     conn: &Connection,
     path: &str,
     bus_name: &str,
@@ -351,14 +351,14 @@ pub fn book_remove_contacts(
 }
 
 /// Refreshes an opened EDS address book against its remote server.
-pub fn book_refresh(conn: &Connection, path: &str, bus_name: &str) -> Result<(), String> {
+pub(crate) fn book_refresh(conn: &Connection, path: &str, bus_name: &str) -> Result<(), String> {
     conn.call_method(Some(bus_name), path, Some(BOOK_IFACE), "Refresh", &())
         .map_err(|e| e.to_string())?;
     Ok(())
 }
 
 /// Creates a new EDS `.source` entry via `SourceManager.CreateSources`.
-pub fn create_source(uid: &str, data: String) -> Result<(), String> {
+pub(crate) fn create_source(uid: &str, data: String) -> Result<(), String> {
     let conn = bus()?;
     let dest = sources_dest().ok_or_else(not_available)?;
     let mut map: HashMap<&str, String> = HashMap::new();
@@ -375,7 +375,7 @@ pub fn create_source(uid: &str, data: String) -> Result<(), String> {
 }
 
 /// Writes updated `.source` INI data via `Source.Writable.Write`.
-pub fn write_source(path: &str, data: String) -> Result<(), String> {
+pub(crate) fn write_source(path: &str, data: String) -> Result<(), String> {
     let conn = bus()?;
     let dest = sources_dest().ok_or_else(not_available)?;
     conn.call_method(
@@ -390,7 +390,7 @@ pub fn write_source(path: &str, data: String) -> Result<(), String> {
 }
 
 /// Deletes an EDS `.source` entry via `Source.Removable.Remove`.
-pub fn remove_source(path: &str) -> Result<(), String> {
+pub(crate) fn remove_source(path: &str) -> Result<(), String> {
     let conn = bus()?;
     let dest = sources_dest().ok_or_else(not_available)?;
     conn.call_method(
@@ -405,7 +405,11 @@ pub fn remove_source(path: &str) -> Result<(), String> {
 }
 
 /// Sends credentials to an EDS source via `Source.InvokeAuthenticate`.
-pub fn invoke_authenticate(path: &str, username: &str, password: &str) -> Result<(), String> {
+pub(crate) fn invoke_authenticate(
+    path: &str,
+    username: &str,
+    password: &str,
+) -> Result<(), String> {
     let conn = bus()?;
     let dest = sources_dest().ok_or_else(not_available)?;
     let mut creds = Vec::new();
@@ -427,7 +431,9 @@ pub fn invoke_authenticate(path: &str, username: &str, password: &str) -> Result
 
 /// Fetches `(reason, cert_pem, cert_errors, error_name, message)` from
 /// `Source.GetLastCredentialsRequiredArguments`.
-pub fn last_credentials_args(path: &str) -> Option<(String, String, String, String, String)> {
+pub(crate) fn last_credentials_args(
+    path: &str,
+) -> Option<(String, String, String, String, String)> {
     let conn = bus().ok()?;
     let dest = sources_dest()?;
     let reply = conn
@@ -446,7 +452,7 @@ pub fn last_credentials_args(path: &str) -> Option<(String, String, String, Stri
 }
 
 /// Fetches the `ConnectionStatus` property of an EDS source.
-pub fn connection_status(path: &str) -> String {
+pub(crate) fn connection_status(path: &str) -> String {
     let Ok(conn) = bus() else {
         return String::new();
     };

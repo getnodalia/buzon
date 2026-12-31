@@ -16,10 +16,10 @@ pub(super) mod tests {
 
     static SEQ: AtomicU64 = AtomicU64::new(0);
 
-    pub(super) struct Scratch(PathBuf);
+    pub(crate) struct Scratch(PathBuf);
 
     impl Scratch {
-        pub(super) fn new() -> Self {
+        pub(crate) fn new() -> Self {
             let n = SEQ.fetch_add(1, Ordering::Relaxed);
             let dir =
                 std::env::temp_dir().join(format!("buzon-local-test-{}-{n}", std::process::id()));
@@ -28,7 +28,7 @@ pub(super) mod tests {
             Self(dir)
         }
 
-        pub(super) fn path(&self) -> &Path {
+        pub(crate) fn path(&self) -> &Path {
             &self.0
         }
     }

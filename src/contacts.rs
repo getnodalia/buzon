@@ -3,25 +3,25 @@
 
 //! Thin GTK / GIO / EDS D-Bus / keyring / i18n adapter over `buzon-contacts`.
 
-#![allow(dead_code)]
+#![allow(dead_code, unused_imports)]
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::{Arc, OnceLock};
 
 use crate::config::AccountConfig;
-use crate::i18n::{i18n, i18n_f, ni18n_f};
+use crate::i18n::{i18n, ni18n_f};
 
 mod eds;
 
-pub use buzon_contacts::{
+pub(crate) use buzon_contacts::{
     birthday_parts, birthday_value, contact_name, contact_names_generation, is_local_book,
     merge_found, moved_vcard, new_group_vcard, new_vcard, patched_vcard, photo_key, rank,
     set_contact_names, shown_name, shown_name_or_addr, split_vcard_line, unescape_vcard_text,
     unfold_vcard, vcard_photo_with, AddOutcome, Book, Contact, ContactDetails, ContactEdit,
     GroupEdit, GroupFormat, Labeled, Member, PhotoEdit, Postal, SuggestedGroup, Suggestion,
 };
-pub use eds::{
+pub(crate) use eds::{
     calendar_factory_dest, factory_dest, open_book, registry_sources, sources_dest, BOOK_IFACE,
 };
 
@@ -55,7 +55,7 @@ fn active_books_map() -> Option<HashMap<String, String>> {
 }
 
 /// Formats a vCard `BDAY` value using the system's localized date format.
-pub fn pretty_birthday(raw: &str) -> String {
+pub(crate) fn pretty_birthday(raw: &str) -> String {
     let Some((year, month, day)) = birthday_parts(raw) else {
         return raw.to_string();
     };
@@ -74,12 +74,12 @@ pub fn pretty_birthday(raw: &str) -> String {
 }
 
 /// Parses a vCard into [`ContactDetails`] with localized birthday formatting.
-pub fn parse_vcard_fields(vcard: &str) -> Option<ContactDetails> {
+pub(crate) fn parse_vcard_fields(vcard: &str) -> Option<ContactDetails> {
     buzon_contacts::parse_vcard_fields_with(vcard, pretty_birthday)
 }
 
 /// Localized label describing a contact group's member count and Bcc visibility.
-pub fn group_reach(people: usize, hide_addresses: bool) -> String {
+pub(crate) fn group_reach(people: usize, hide_addresses: bool) -> String {
     let n = people.to_string();
     if hide_addresses {
         ni18n_f(
@@ -94,17 +94,17 @@ pub fn group_reach(people: usize, hide_addresses: bool) -> String {
 }
 
 /// Buzón's local address book entry with its localized display name.
-pub fn local_book() -> Book {
+pub(crate) fn local_book() -> Book {
     buzon_contacts::local_book_named(&i18n("Buzón Address Book"))
 }
 
 /// Offline demonstration address books.
-pub fn demo_books() -> Vec<Book> {
+pub(crate) fn demo_books() -> Vec<Book> {
     buzon_contacts::demo::demo_books(&i18n("Buzón Address Book"), &i18n("On This Computer"))
 }
 
 /// Offline demonstration contacts and groups.
-pub fn demo_contacts() -> Vec<ContactDetails> {
+pub(crate) fn demo_contacts() -> Vec<ContactDetails> {
     buzon_contacts::demo::demo_contacts(&i18n("Buzón Address Book"), &i18n("On This Computer"))
 }
 
@@ -114,17 +114,17 @@ fn read_contacts_raw(saved_only: bool) -> (Vec<Contact>, bool) {
 }
 
 /// Reads deduplicated `(name, email)` contacts across all active address books.
-pub fn read_contacts() -> Vec<Contact> {
+pub(crate) fn read_contacts() -> Vec<Contact> {
     read_contacts_raw(false).0
 }
 
 /// Reads saved contact display names (excluding auto-collected books).
-pub fn read_saved_names() -> HashMap<String, String> {
+pub(crate) fn read_saved_names() -> HashMap<String, String> {
     buzon_contacts::build_saved_names(read_contacts_raw(true).0)
 }
 
 /// Reads full contact details across all active EDS books and Buzón's local book.
-pub fn read_contact_details() -> Vec<ContactDetails> {
+pub(crate) fn read_contact_details() -> Vec<ContactDetails> {
     let active = active_books_map();
     buzon_contacts::read_contact_details_in(
         active.as_ref(),
@@ -135,7 +135,7 @@ pub fn read_contact_details() -> Vec<ContactDetails> {
 }
 
 /// Returns all writable address books, placing the user's preferred book first.
-pub fn writable_books() -> Vec<Book> {
+pub(crate) fn writable_books() -> Vec<Book> {
     let mut books = Vec::new();
     if let Some(raw_sources) = registry_sources() {
         let sources: HashMap<String, String> = raw_sources
@@ -175,7 +175,7 @@ pub fn writable_books() -> Vec<Book> {
 }
 
 /// Builds autocomplete suggestions from contacts, mail cache history, own accounts, and groups.
-pub fn suggestions(own: &[(String, String)]) -> Vec<Suggestion> {
+pub(crate) fn suggestions(own: &[(String, String)]) -> Vec<Suggestion> {
     let active = active_books_map();
     let buzon_on = contact_sources::buzon_used();
     let (contacts, _) = buzon_contacts::read_contacts_in(active.as_ref(), buzon_on, false);
@@ -192,7 +192,7 @@ pub fn suggestions(own: &[(String, String)]) -> Vec<Suggestion> {
 }
 
 /// Queries Microsoft Graph and LDAP directories concurrently.
-pub fn search_directories(
+pub(crate) fn search_directories(
     typed: &str,
     graph: &[AccountConfig],
     ldap: bool,
@@ -214,7 +214,7 @@ pub fn search_directories(
 }
 
 /// Looks up matching contacts, history, groups, and optionally remote directories.
-pub fn lookup(
+pub(crate) fn lookup(
     typed: &str,
     own: &[(String, String)],
     directories: bool,
@@ -234,44 +234,44 @@ pub fn lookup(
 
 /// 60-second TTL cache of saved contact email addresses (excluding auto-collected books).
 #[derive(Clone, Default)]
-pub struct SavedAddresses(buzon_contacts::SavedAddresses);
+pub(crate) struct SavedAddresses(buzon_contacts::SavedAddresses);
 
 impl SavedAddresses {
-    pub fn get(&self) -> Option<Arc<HashSet<String>>> {
+    pub(crate) fn get(&self) -> Option<Arc<HashSet<String>>> {
         self.0.get_with(|| read_contacts_raw(true))
     }
 
-    pub fn refresh(&self) {
+    pub(crate) fn refresh(&self) {
         self.0.refresh_with(|| read_contacts_raw(true));
     }
 }
 
 /// Registers a callback fired when the contact-photo index updates.
-pub fn watch_photo_changes<F: Fn() + Send + Sync + 'static>(callback: F) {
+pub(crate) fn watch_photo_changes<F: Fn() + Send + Sync + 'static>(callback: F) {
     ensure_photo_provider();
     buzon_contacts::watch_photo_changes(callback);
 }
 
 /// Current contact-photo index generation counter.
-pub fn photo_generation() -> u64 {
+pub(crate) fn photo_generation() -> u64 {
     ensure_photo_provider();
     buzon_contacts::photo_generation()
 }
 
 /// Returns `true` once the initial contact-photo scan has finished.
-pub fn photos_ready() -> bool {
+pub(crate) fn photos_ready() -> bool {
     ensure_photo_provider();
     buzon_contacts::photos_ready()
 }
 
 /// Loads all decoded contact photos matching `email`.
-pub fn contact_photos(email: &str) -> Vec<Arc<[u8]>> {
+pub(crate) fn contact_photos(email: &str) -> Vec<Arc<[u8]>> {
     ensure_photo_provider();
     buzon_contacts::contact_photos(email)
 }
 
 /// Triggers an immediate photo-index refresh after local address-book edits.
-pub fn local_changed() {
+pub(crate) fn local_changed() {
     ensure_photo_provider();
     buzon_contacts::local_changed();
 }
@@ -295,12 +295,12 @@ fn create_contact_uid(book_uid: &str, vcard: &str) -> Result<String, String> {
 }
 
 /// Creates a new contact vCard in `book_uid`.
-pub fn create_contact(book_uid: &str, vcard: &str) -> Result<(), String> {
+pub(crate) fn create_contact(book_uid: &str, vcard: &str) -> Result<(), String> {
     create_contact_uid(book_uid, vcard).map(|_| ())
 }
 
 /// Updates an existing contact vCard in `book_uid`.
-pub fn modify_contact(book_uid: &str, vcard: &str) -> Result<(), String> {
+pub(crate) fn modify_contact(book_uid: &str, vcard: &str) -> Result<(), String> {
     if is_local_book(book_uid) {
         local::modify(vcard)?;
         local_changed();
@@ -314,7 +314,7 @@ pub fn modify_contact(book_uid: &str, vcard: &str) -> Result<(), String> {
 }
 
 /// Deletes one or more contacts by UID from `book_uid`.
-pub fn delete_contacts(book_uid: &str, uids: &[String]) -> Result<(), String> {
+pub(crate) fn delete_contacts(book_uid: &str, uids: &[String]) -> Result<(), String> {
     if uids.is_empty() {
         return Ok(());
     }
@@ -333,7 +333,12 @@ pub fn delete_contacts(book_uid: &str, uids: &[String]) -> Result<(), String> {
 }
 
 /// Moves a contact from `from_book` into `to_book`, creating in destination before deleting source.
-pub fn move_contact(from_book: &str, uid: &str, vcard: &str, to_book: &str) -> Result<(), String> {
+pub(crate) fn move_contact(
+    from_book: &str,
+    uid: &str,
+    vcard: &str,
+    to_book: &str,
+) -> Result<(), String> {
     if from_book == to_book {
         return Ok(());
     }
@@ -426,7 +431,7 @@ fn ensure_apple_member_cards(book_uid: &str, edit: &mut GroupEdit) -> Result<(),
 }
 
 /// Saves a new or edited contact group in `book_uid`.
-pub fn save_group(
+pub(crate) fn save_group(
     book_uid: &str,
     format: GroupFormat,
     original: Option<&str>,
@@ -453,7 +458,7 @@ pub fn save_group(
 }
 
 /// Moves a contact group from `from_book` into `to_book`, converting to `format`.
-pub fn move_group(
+pub(crate) fn move_group(
     from_book: &str,
     uid: &str,
     to_book: &str,
@@ -473,7 +478,7 @@ pub fn move_group(
 }
 
 /// Adds `(name, email)` to `book_uid`, merging into an existing same-name contact when possible.
-pub fn add_or_merge(book_uid: &str, name: &str, email: &str) -> Result<AddOutcome, String> {
+pub(crate) fn add_or_merge(book_uid: &str, name: &str, email: &str) -> Result<AddOutcome, String> {
     let email_trimmed = email.trim();
     if let Some(existing) = read_contacts()
         .into_iter()
@@ -510,7 +515,7 @@ pub fn add_or_merge(book_uid: &str, name: &str, email: &str) -> Result<AddOutcom
 }
 
 /// Imports one or more `.vcf` files into Buzón's local address book.
-pub fn import_vcf_files(paths: &[PathBuf]) -> Result<local::ImportOutcome, String> {
+pub(crate) fn import_vcf_files(paths: &[PathBuf]) -> Result<local::ImportOutcome, String> {
     let outcome = local::import_files(paths);
     local_changed();
     Ok(outcome)
@@ -518,14 +523,14 @@ pub fn import_vcf_files(paths: &[PathBuf]) -> Result<local::ImportOutcome, Strin
 
 // --- Submodules ---
 
-pub mod local {
+pub(crate) mod local {
     use std::path::{Path, PathBuf};
 
     use buzon_contacts::local::LocalError;
 
     use crate::i18n::{i18n, i18n_f};
 
-    pub use buzon_contacts::local::{
+    pub(crate) use buzon_contacts::local::{
         count, db_paths, emails, exists, group_vcards, list_vcards, photo_entries, vcard_by_uid,
         ImportOutcome, LOCAL_BOOK_UID,
     };
@@ -546,32 +551,32 @@ pub mod local {
         }
     }
 
-    pub fn create(vcard: &str) -> Result<String, String> {
+    pub(crate) fn create(vcard: &str) -> Result<String, String> {
         buzon_contacts::local::create(vcard).map_err(|e| localize_error(&e))
     }
 
-    pub fn modify(vcard: &str) -> Result<String, String> {
+    pub(crate) fn modify(vcard: &str) -> Result<String, String> {
         buzon_contacts::local::modify(vcard).map_err(|e| localize_error(&e))
     }
 
-    pub fn delete(uid: &str) -> Result<(), String> {
+    pub(crate) fn delete(uid: &str) -> Result<(), String> {
         buzon_contacts::local::delete(uid).map_err(|e| localize_error(&e))
     }
 
-    pub fn delete_all() -> Result<usize, String> {
+    pub(crate) fn delete_all() -> Result<usize, String> {
         buzon_contacts::local::delete_all().map_err(|e| localize_error(&e))
     }
 
-    pub fn export_to(path: &Path) -> Result<usize, String> {
+    pub(crate) fn export_to(path: &Path) -> Result<usize, String> {
         buzon_contacts::local::export_to(path).map_err(|e| localize_error(&e))
     }
 
-    pub fn import_files(paths: &[PathBuf]) -> ImportOutcome {
+    pub(crate) fn import_files(paths: &[PathBuf]) -> ImportOutcome {
         buzon_contacts::local::import_files_with(paths, localize_error)
     }
 }
 
-pub mod carddav {
+pub(crate) mod carddav {
     use std::collections::HashMap;
     use std::sync::{Mutex, OnceLock};
     use std::time::{Duration, Instant};
@@ -582,7 +587,7 @@ pub mod carddav {
 
     use super::{contact_sources, eds};
 
-    pub use buzon_contacts::carddav::{Account, ServerUrl, Status};
+    pub(crate) use buzon_contacts::carddav::{Account, ServerUrl, Status};
 
     static LAST_SYNC: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
 
@@ -596,7 +601,7 @@ pub mod carddav {
         )
     }
 
-    pub fn parse_url(text: &str) -> Result<ServerUrl, String> {
+    pub(crate) fn parse_url(text: &str) -> Result<ServerUrl, String> {
         buzon_contacts::carddav::parse_url(text).map_err(|err| match err {
             UrlError::Empty => i18n("Enter the server's address."),
             UrlError::NotAServer(raw) => {
@@ -606,7 +611,7 @@ pub mod carddav {
         })
     }
 
-    pub fn list() -> Result<Vec<Account>, String> {
+    pub(crate) fn list() -> Result<Vec<Account>, String> {
         let sources = eds::registry_sources().ok_or_else(eds::not_available)?;
         let by_uid: HashMap<String, String> = sources
             .iter()
@@ -629,7 +634,7 @@ pub mod carddav {
         Ok(out)
     }
 
-    pub fn save(account: &Account, password: Option<&str>) -> Result<String, String> {
+    pub(crate) fn save(account: &Account, password: Option<&str>) -> Result<String, String> {
         let server = parse_url(&account.url)?;
         let data = account.to_source(&server);
         if account.uid.is_empty() {
@@ -649,23 +654,23 @@ pub mod carddav {
         }
     }
 
-    pub fn set_enabled(account: &Account, enabled: bool) -> Result<(), String> {
+    pub(crate) fn set_enabled(account: &Account, enabled: bool) -> Result<(), String> {
         let mut updated = account.clone();
         updated.enabled = enabled;
         save(&updated, None).map(|_| ())
     }
 
-    pub fn remove(account: &Account) -> Result<(), String> {
+    pub(crate) fn remove(account: &Account) -> Result<(), String> {
         eds::remove_source(&account.path)?;
         crate::config::delete_eds_password(&account.uid);
         Ok(())
     }
 
-    pub fn has_password(account: &Account) -> bool {
+    pub(crate) fn has_password(account: &Account) -> bool {
         !account.uid.is_empty() && crate::config::has_eds_password(&account.uid)
     }
 
-    pub fn status(account: &Account) -> Status {
+    pub(crate) fn status(account: &Account) -> Status {
         let (reason, _, _, _, message) =
             eds::last_credentials_args(&account.path).unwrap_or_default();
         let conn_status = eds::connection_status(&account.path);
@@ -688,7 +693,7 @@ pub mod carddav {
         )
     }
 
-    pub fn sync_books(force: bool) -> bool {
+    pub(crate) fn sync_books(force: bool) -> bool {
         let Some(raw) = eds::registry_sources() else {
             return false;
         };
@@ -725,7 +730,7 @@ pub mod carddav {
         synced_any
     }
 
-    pub fn await_books(uid: &str, limit: Duration, signing_in: bool) -> Option<Account> {
+    pub(crate) fn await_books(uid: &str, limit: Duration, signing_in: bool) -> Option<Account> {
         let start = Instant::now();
         let mut latest: Option<Account> = None;
         loop {
@@ -754,7 +759,7 @@ pub mod carddav {
     }
 }
 
-pub mod directory {
+pub(crate) mod directory {
     use std::time::{Duration, Instant};
 
     use buzon_contacts::directory::{
@@ -766,18 +771,18 @@ pub mod directory {
 
     use super::{contact_sources, eds, pretty_birthday, ContactDetails, Suggestion};
 
-    pub use buzon_contacts::directory::{
+    pub(crate) use buzon_contacts::directory::{
         parse_server, Directory, DirectoryFailure, Security, MIN_QUERY,
     };
 
-    pub mod eds_source {
-        pub use crate::contacts::eds::{
+    pub(crate) mod eds_source {
+        pub(crate) use crate::contacts::eds::{
             bus, create_source, invoke_authenticate, new_source_uid, not_available, remove_source,
             write_source,
         };
     }
 
-    pub use eds::bus;
+    pub(crate) use eds::bus;
 
     fn localized_error_strings() -> (
         String,
@@ -822,20 +827,20 @@ pub mod directory {
         connect_error(dir, reason, detail, fallback, strings)
     }
 
-    pub fn list_changed() {
+    pub(crate) fn list_changed() {
         state().list_changed();
     }
 
-    pub fn last_error(uid: &str) -> Option<String> {
+    pub(crate) fn last_error(uid: &str) -> Option<String> {
         state().last_error(uid)
     }
 
-    pub fn has_password(dir: &Directory) -> bool {
+    pub(crate) fn has_password(dir: &Directory) -> bool {
         !dir.uid.is_empty()
             && crate::config::load_cloud_password(&format!("ldap:{}", dir.uid)).is_some()
     }
 
-    pub fn list() -> Result<Vec<Directory>, String> {
+    pub(crate) fn list() -> Result<Vec<Directory>, String> {
         let sources = eds::registry_sources().ok_or_else(eds::not_available)?;
         let mut dirs = Vec::new();
         for (uid, path, data) in sources {
@@ -849,7 +854,7 @@ pub mod directory {
         Ok(dirs)
     }
 
-    pub fn save(dir: &Directory, password: Option<&str>) -> Result<String, String> {
+    pub(crate) fn save(dir: &Directory, password: Option<&str>) -> Result<String, String> {
         let data = dir.to_source();
         let uid = if dir.uid.is_empty() {
             let new_uid = eds::new_source_uid();
@@ -875,13 +880,13 @@ pub mod directory {
         Ok(uid)
     }
 
-    pub fn set_enabled(dir: &Directory, enabled: bool) -> Result<(), String> {
+    pub(crate) fn set_enabled(dir: &Directory, enabled: bool) -> Result<(), String> {
         let mut updated = dir.clone();
         updated.enabled = enabled;
         save(&updated, None).map(|_| ())
     }
 
-    pub fn remove(dir: &Directory) -> Result<(), String> {
+    pub(crate) fn remove(dir: &Directory) -> Result<(), String> {
         eds::remove_source(&dir.path)?;
         crate::config::delete_cloud_password(&format!("ldap:{}", dir.uid));
         state().clear_failure(&dir.uid);
@@ -900,7 +905,7 @@ pub mod directory {
         })
     }
 
-    pub fn enabled_names() -> Vec<(String, String)> {
+    pub(crate) fn enabled_names() -> Vec<(String, String)> {
         enabled()
             .into_iter()
             .map(|d| (d.uid.clone(), d.title()))
@@ -992,7 +997,7 @@ pub mod directory {
         ))
     }
 
-    pub fn check(dir: &Directory) -> Result<(), String> {
+    pub(crate) fn check(dir: &Directory) -> Result<(), String> {
         match query_directory(dir, "(is \"email\" \"buzon-check@invalid\")") {
             Ok(_) => {
                 state().clear_failure(&dir.uid);
@@ -1048,7 +1053,7 @@ pub mod directory {
         })
     }
 
-    pub fn search(typed: &str) -> (Vec<Suggestion>, Vec<DirectoryFailure>) {
+    pub(crate) fn search(typed: &str) -> (Vec<Suggestion>, Vec<DirectoryFailure>) {
         let mut suggestions = Vec::new();
         let mut failures = Vec::new();
         for (_, res) in run_across_enabled(typed) {
@@ -1064,7 +1069,7 @@ pub mod directory {
         (suggestions, failures)
     }
 
-    pub fn search_contacts(
+    pub(crate) fn search_contacts(
         typed: &str,
         limit: usize,
     ) -> (Vec<ContactDetails>, Vec<DirectoryFailure>) {
@@ -1083,20 +1088,20 @@ pub mod directory {
     }
 }
 
-pub mod graph_directory {
+pub(crate) mod graph_directory {
     use crate::config::AccountConfig;
 
     use super::Suggestion;
 
-    pub use buzon_contacts::graph_directory::usable;
+    pub(crate) use buzon_contacts::graph_directory::usable;
 
-    pub fn accounts() -> Vec<AccountConfig> {
+    pub(crate) fn accounts() -> Vec<AccountConfig> {
         crate::config::load()
             .map(|all| buzon_contacts::graph_directory::usable_accounts(&all))
             .unwrap_or_default()
     }
 
-    pub fn search(typed: &str, accounts: &[AccountConfig]) -> Vec<Suggestion> {
+    pub(crate) fn search(typed: &str, accounts: &[AccountConfig]) -> Vec<Suggestion> {
         buzon_contacts::graph_directory::search_with(
             typed,
             accounts,
@@ -1106,7 +1111,7 @@ pub mod graph_directory {
     }
 }
 
-pub mod contact_sources {
+pub(crate) mod contact_sources {
     use std::collections::HashMap;
 
     use buzon_contacts::contact_sources::{
@@ -1117,7 +1122,7 @@ pub mod contact_sources {
 
     use super::{carddav, directory, eds, local};
 
-    pub use buzon_contacts::contact_sources::{
+    pub(crate) use buzon_contacts::contact_sources::{
         book_used, buzon_used, group_of, names, off, set_name, set_off, Book, Kind, Origin, Source,
     };
 
@@ -1130,7 +1135,7 @@ pub mod contact_sources {
         )
     }
 
-    pub fn list_with_eds() -> (Vec<Source>, bool) {
+    pub(crate) fn list_with_eds() -> (Vec<Source>, bool) {
         let maybe_eds = eds::registry_sources();
         let eds_available = maybe_eds.is_some();
         let eds_sources = maybe_eds.unwrap_or_default();
@@ -1202,11 +1207,11 @@ pub mod contact_sources {
         (sources, eds_available)
     }
 
-    pub fn list() -> Vec<Source> {
+    pub(crate) fn list() -> Vec<Source> {
         list_with_eds().0
     }
 
-    pub fn switch_source(source: &Source, on: bool) -> Result<(), String> {
+    pub(crate) fn switch_source(source: &Source, on: bool) -> Result<(), String> {
         match &source.kind {
             Kind::Buzon => set_off(local::LOCAL_BOOK_UID, !on),
             Kind::ThisComputer => set_off(EDS_LOCAL_ID, !on),

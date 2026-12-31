@@ -9,4 +9,5 @@ pub mod ids;
 pub mod local;
 pub mod pop3;
 pub mod rng;
+pub mod sync;
 pub mod tls;

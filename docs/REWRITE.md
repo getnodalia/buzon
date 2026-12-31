@@ -86,6 +86,8 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Local SQLite/SQLCipher 4 cache, migrations (v0–v24), FTS5 body index, threading, outbox, offline retention, gallery, address history, assistant scoped search and smart scans | `buzon-cache` | SQLite 3 / SQLCipher 4, FTS5, `~/.local/share/buzon/cache.db` schema (also fixes empty-`keep` SQL syntax bug in `remove_downloaded_sparing`) |
 | Outgoing RFC 5322/MIME composition, recipient parsing, OpenPGP/MIME wrapping, Maildir++ local storage & importer, POP3/STLS wire client, TLS helpers and SipHash-1-3 UID derivation | `buzon-mail-io` | RFC 5322, RFC 2046, RFC 3156, RFC 8098, RFC 9788, RFC 1939, RFC 2595, Maildir++ |
 | Contacts domain, vCard 2.1/3.0/4.0 parsing & patching, local SQLite address book (`local_contacts.db`), read-only EDS SQLite reader, background photo index, `contacts.toml` source switches, CardDAV/LDAP `.source` INI codecs and Microsoft Graph directory client | `buzon-contacts` | RFC 2426, RFC 6350, RFC 2045, GKeyFile `.source` format, Microsoft Graph v1.0 |
+| Microsoft Graph Mail v1.0 protocol client, HTTP Retry-After backoff, folder tree & well-known role probing, message/MAPI-verb/due-date parsing, incremental backfill planner and KQL search | `buzon-graph` | Microsoft Graph Mail REST API v1.0, MAPI extended properties |
+| JMAP protocol client, auth-preserving session discovery, batched RPC, blob upload/download, RFC 9425 quota, mailbox hierarchy, `queryState`-guarded backfill, `EmailSubmission/set` with rollback, SSE EventSource push and search | `buzon-jmap` | RFC 8620, RFC 8621, RFC 9425 |
 
 ## Parity checklist
 
