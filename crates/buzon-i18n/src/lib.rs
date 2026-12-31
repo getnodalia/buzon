@@ -291,6 +291,19 @@ mod tests {
     }
 
     #[test]
+    fn formatted_plurals_fill_the_selected_fallback_without_a_catalogue() {
+        // A NUL in the unused form prevents lookup regardless of the host locale.
+        assert_eq!(
+            ni18n_f("{n} item", "{n} items\0", 1, &[("n", "1")]),
+            "1 item"
+        );
+        assert_eq!(
+            ni18n_f("{n} item\0", "{n} items", 0, &[("n", "0")]),
+            "0 items"
+        );
+    }
+
+    #[test]
     fn a_catalogue_directory_must_hold_a_buzon_catalogue() {
         let dir = env::temp_dir().join(format!("buzon-i18n-test-{}", std::process::id()));
         let messages = dir.join("es/LC_MESSAGES");
