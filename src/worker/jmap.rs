@@ -54,8 +54,10 @@ use super::{MailRequest, OutgoingMessage, ServerFound, ServerSearch, WorkerEvent
 const OFFLINE_RESOLVE_BATCH: usize = 50;
 
 /// Tests JMAP connectivity and credentials for the account settings wizard.
-pub(super) fn test_jmap(account: &AccountConfig) -> Result<(), String> {
-    test_jmap_with(account, |acc| sign_in_password_blocking(acc, false))
+pub(super) async fn test_jmap(account: &AccountConfig) -> Result<(), String> {
+    let account = account.clone();
+    super::blocking(move || test_jmap_with(&account, |acc| sign_in_password_blocking(acc, false)))
+        .await
 }
 
 /// Runs the JMAP worker event loop for `account_id`.
@@ -68,7 +70,7 @@ pub(super) async fn run_jmap(
     let mut worker = JmapWorker {
         account_id,
         account: account.clone(),
-        cache: Cache::open(),
+        cache: super::open_worker_cache(),
         state: JmapState::new(account.folder_roles.clone(), account.hidden_folders.clone()),
         offline: Offline::default(),
         last_auto_empty: None,
@@ -993,7 +995,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 self.emit(WorkerEvent::TagSettled { path, uid, keyword });
             }
             MailRequest::FindKeywords => {
-                let mut counts: BTreeMap<String, u32> = BTreeMap::new();
+                let mut counts: BTreeMap<String, usize> = BTreeMap::new();
                 if let Some(ref c) = self.cache {
                     for folder in c.load_folders(self.account_id) {
                         for msg in c.load_messages(self.account_id, &folder.path, folder.id) {

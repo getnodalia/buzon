@@ -24,6 +24,7 @@ buzon-config = { path = "crates/buzon-config" }
 buzon-contacts = { path = "crates/buzon-contacts" }
 buzon-formats = { path = "crates/buzon-formats" }
 buzon-graph = { path = "crates/buzon-graph" }
+buzon-i18n = { path = "crates/buzon-i18n" }
 buzon-jmap = { path = "crates/buzon-jmap" }
 buzon-mail-io = { path = "crates/buzon-mail-io" }
 buzon-models = { path = "crates/buzon-models" }
@@ -104,7 +105,6 @@ zbus = "5.19.2"
 ammonia = "4.1.4"
 # Tray icon (StatusNotifierItem / AppIndicator) for desktops that have a tray
 ksni = { version = "0.3.6", default-features = false, features = ["tokio", "blocking"] }
-gettext-rs = { version = "0.8.0", features = ["gettext-system"] }
 pulldown-cmark = { version = "0.13.4", default-features = false, features = ["html"] }
 markup5ever_rcdom = "0.40.0"
 html5ever = "0.40"

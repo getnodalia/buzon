@@ -88,6 +88,7 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Contacts domain, vCard 2.1/3.0/4.0 parsing & patching, local SQLite address book (`local_contacts.db`), read-only EDS SQLite reader, background photo index, `contacts.toml` source switches, CardDAV/LDAP `.source` INI codecs and Microsoft Graph directory client | `buzon-contacts` | RFC 2426, RFC 6350, RFC 2045, GKeyFile `.source` format, Microsoft Graph v1.0 |
 | Microsoft Graph Mail v1.0 protocol client, HTTP Retry-After backoff, folder tree & well-known role probing, message/MAPI-verb/due-date parsing, incremental backfill planner and KQL search | `buzon-graph` | Microsoft Graph Mail REST API v1.0, MAPI extended properties |
 | JMAP protocol client, auth-preserving session discovery, batched RPC, blob upload/download, RFC 9425 quota, mailbox hierarchy, `queryState`-guarded backfill, `EmailSubmission/set` with rollback, SSE EventSource push and search | `buzon-jmap` | RFC 8620, RFC 8621, RFC 9425 |
+| Translations: the language, the lookups and the writing direction | `buzon-i18n` | GNU gettext manual, behaviour of the app |
 
 ## Parity checklist
 
