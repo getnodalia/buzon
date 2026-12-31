@@ -214,7 +214,8 @@ fn silent_server_and_subsequent_requests_time_out() {
 fn search_param_quotes_phrases_and_strips_control_chars() {
     let terms = vec!["mario rossi".to_string(), "4471".to_string()];
     let encoded = search_param(&terms);
-    assert_eq!(percent_decode(&encoded, false), "\"\"mario rossi\" 4471\"");
+    // The quotes around a phrase are escaped inside the quoted query.
+    assert_eq!(percent_decode(&encoded, false), r#""\"mario rossi\" 4471""#);
 }
 
 #[test]

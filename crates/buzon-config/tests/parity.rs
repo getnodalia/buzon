@@ -6,7 +6,9 @@
 use std::collections::HashSet;
 use std::path::PathBuf;
 
-use buzon_config::accounts::{blank_account, sender_identity, split_identity, ConfigFile};
+use buzon_config::accounts::{
+    blank_account, sender_identity, split_identity, ConfigFile, Protocol,
+};
 use buzon_config::assistant::{AccountGrant, AssistantCap};
 use buzon_config::bundle::{keep_client_secrets, strip_client_secrets, SettingsBundle};
 use buzon_config::filters::{
@@ -485,4 +487,22 @@ fn behavioral_rules_for_filters_smart_folders_tags_focus_toolbar_and_assistant()
     let mut priv_file: PrivacyFile = toml::from_str("").unwrap();
     assert!(apply_new_defaults(&mut priv_file));
     assert_eq!(priv_file.contacts_placement, SectionPlacement::Footer);
+}
+
+#[test]
+fn every_protocol_is_read_back_as_itself() {
+    for (name, protocol) in [
+        ("imap", Protocol::Imap),
+        ("pop3", Protocol::Pop3),
+        ("graph", Protocol::Graph),
+        ("jmap", Protocol::Jmap),
+        ("local", Protocol::Local),
+        ("ews", Protocol::Imap),
+    ] {
+        let text = format!(
+            "[[accounts]]\nname = \"\"\nemail = \"a@x\"\nimap_host = \"\"\nusername = \"\"\nprotocol = \"{name}\"\n"
+        );
+        let read: ConfigFile = toml::from_str(&text).expect("parses");
+        assert_eq!(read.accounts[0].protocol, protocol, "{name}");
+    }
 }

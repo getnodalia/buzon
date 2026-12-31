@@ -106,8 +106,11 @@ pub(crate) fn letter_for(
 }
 
 pub(crate) fn sendable(letter: &Letter) -> bool {
-    !crate::worker::parse_recipients(&letter.to).is_empty()
-        && crate::worker::invalid_recipient(&letter.to).is_none()
+    let to = crate::worker::parse_recipients(&letter.to);
+    to.iter().any(|(_, address)| !address.is_empty())
+        && [&letter.to, &letter.cc, &letter.bcc, &letter.reply_to]
+            .iter()
+            .all(|field| crate::worker::invalid_recipient(field).is_none())
 }
 
 pub(crate) fn preview_text(letter: &Letter, format: ComposeFormat) -> String {
@@ -115,5 +118,22 @@ pub(crate) fn preview_text(letter: &Letter, format: ComposeFormat) -> String {
         ComposeFormat::Html => buzon_formats::markdown::html_to_text(&letter.body),
         ComposeFormat::Markdown => letter.body.clone(),
         ComposeFormat::Rich | ComposeFormat::Plain => letter.text.clone(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_address_field_has_to_be_right_to_send() {
+        let letter = |to: &str, cc: &str| Letter {
+            to: to.into(),
+            cc: cc.into(),
+            ..Default::default()
+        };
+        assert!(sendable(&letter("Ann <ann@example.com>", "")));
+        assert!(!sendable(&letter("", "")));
+        assert!(!sendable(&letter("ann@example.com", "not an address")));
     }
 }

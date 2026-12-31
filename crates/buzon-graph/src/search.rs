@@ -28,7 +28,7 @@ pub fn search_param(terms: &[String]) -> String {
         .filter(|t| !t.is_empty())
         .map(|t| {
             if t.chars().any(char::is_whitespace) {
-                format!("\"{t}\"")
+                format!("\\\"{t}\\\"")
             } else {
                 t
             }
