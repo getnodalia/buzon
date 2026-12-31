@@ -9,6 +9,7 @@ use std::io;
 use std::path::PathBuf;
 use std::time::Duration;
 
+use serde::de::value::StrDeserializer;
 use serde::{Deserialize, Deserializer, Serialize};
 
 use crate::prefs::{OfflineMail, ReplyCopies};
@@ -44,8 +45,7 @@ pub enum Protocol {
 
 fn known_protocol<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Protocol, D::Error> {
     let name = String::deserialize(deserializer)?;
-    let quoted = format!("\"{name}\"");
-    match toml::from_str::<Protocol>(&quoted) {
+    match Protocol::deserialize(StrDeserializer::<D::Error>::new(&name)) {
         Ok(proto) => Ok(proto),
         Err(_) => {
             tracing::warn!("unknown account protocol {name:?}, read as IMAP");

@@ -214,7 +214,8 @@ fn silent_server_and_subsequent_requests_time_out() {
 fn search_param_quotes_phrases_and_strips_control_chars() {
     let terms = vec!["mario rossi".to_string(), "4471".to_string()];
     let encoded = search_param(&terms);
-    assert_eq!(percent_decode(&encoded, false), "\"\"mario rossi\" 4471\"");
+    // The quotes around a phrase are escaped inside the quoted query.
+    assert_eq!(percent_decode(&encoded, false), r#""\"mario rossi\" 4471""#);
 }
 
 #[test]
@@ -252,6 +253,47 @@ fn file_found_filters_sorts_truncates_and_caches() {
     assert_eq!(filed.hits[1].1, hash_uid("M3"));
     assert_eq!(uids.get(&hash_uid("M2")).map(String::as_str), Some("M2"));
     assert_eq!(cache.load_messages(1, "Inbox", 1).len(), 2);
+}
+
+#[test]
+fn file_found_keeps_the_newest_of_each_folder() {
+    let mut folders = HashMap::new();
+    folders.insert("Inbox".to_string(), (1u32, "G_INBOX".to_string()));
+    folders.insert("Archive".to_string(), (2u32, "G_ARCH".to_string()));
+    let items: Vec<_> = [
+        ("M1", "2026-01-01T10:00:00Z", "G_INBOX"),
+        ("M2", "2026-01-03T10:00:00Z", "G_INBOX"),
+        ("M3", "2025-12-01T10:00:00Z", "G_ARCH"),
+    ]
+    .into_iter()
+    .map(|(id, date, folder)| {
+        let mut item = msg_json(id, date);
+        item["parentFolderId"] = json!(folder);
+        item
+    })
+    .collect();
+
+    let mut uids = HashMap::new();
+    let filed = file_found(
+        &items,
+        1,
+        &["Inbox".to_string(), "Archive".to_string()],
+        1,
+        &folders,
+        &mut uids,
+        None,
+        |_| String::new(),
+    );
+    let mut hits = filed.hits;
+    hits.sort();
+    assert_eq!(filed.found, 3);
+    assert_eq!(
+        hits,
+        vec![
+            ("Archive".to_string(), hash_uid("M3")),
+            ("Inbox".to_string(), hash_uid("M2")),
+        ]
+    );
 }
 
 #[test]

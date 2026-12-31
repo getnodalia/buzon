@@ -464,3 +464,25 @@ pub(crate) fn connection_status(path: &str) -> String {
         .and_then(|proxy| proxy.get_property::<String>("ConnectionStatus").ok())
         .unwrap_or_default()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gtk::glib::variant::{ObjectPath, ToVariant};
+
+    /// Every caller reads this tuple by position.
+    #[test]
+    fn a_registry_reply_gives_uid_then_path_then_data() {
+        let path = ObjectPath::try_from("/org/example/Source_1").expect("path");
+        let props = HashMap::from([("UID", "work".to_variant()), ("Data", "text".to_variant())]);
+        let objects = HashMap::from([(path, HashMap::from([(SOURCE_IFACE, props)]))]);
+        assert_eq!(
+            sources_from_reply(&(objects,).to_variant()),
+            vec![(
+                "work".to_string(),
+                "/org/example/Source_1".to_string(),
+                "text".to_string()
+            )]
+        );
+    }
+}

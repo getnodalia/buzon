@@ -28,7 +28,7 @@ pub fn search_param(terms: &[String]) -> String {
         .filter(|t| !t.is_empty())
         .map(|t| {
             if t.chars().any(char::is_whitespace) {
-                format!("\"{t}\"")
+                format!("\\\"{t}\\\"")
             } else {
                 t
             }
@@ -94,8 +94,9 @@ pub fn graph_ask_server_raw(
     graph_paged(token, &url, TEXT_SEARCH_LIMIT)
 }
 
-/// Filters raw Graph assistant search JSON items to `paths`, counts all matching hits,
-/// sorts newest-first, truncates to `keep`, upserts into `cache`, and populates `uids`.
+/// Filters raw Graph assistant search JSON items to `paths`, counts all matching hits and
+/// keeps the newest `keep` of each folder. Kept messages the cache lacks are added to it;
+/// ones it already holds are left as they are. Kept numbers are recorded in `uids`.
 #[allow(clippy::too_many_arguments)]
 pub fn file_found<F>(
     items: &[Value],
@@ -133,20 +134,36 @@ where
     }
 
     let total_found = matched.len();
+    // The answer comes by relevance.
     matched.sort_by_key(|a| std::cmp::Reverse(a.1.timestamp));
-    matched.truncate(keep);
 
-    let mut by_path: HashMap<String, Vec<Message>> = HashMap::new();
-    let mut hits = Vec::with_capacity(matched.len());
+    let mut by_path: HashMap<String, Vec<(Message, String)>> = HashMap::new();
     for (path, msg, gid) in matched {
-        uids.insert(msg.uid, gid);
-        hits.push((path.clone(), msg.uid));
-        by_path.entry(path).or_default().push(msg);
+        let folder = by_path.entry(path).or_default();
+        if folder.len() < keep {
+            folder.push((msg, gid));
+        }
     }
 
-    if let Some(c) = cache {
-        for (path, msgs) in by_path {
-            c.upsert_messages(account_id, &path, &msgs);
+    let mut hits = Vec::new();
+    for (path, kept) in by_path {
+        let numbers: Vec<u32> = kept.iter().map(|(m, _)| m.uid).collect();
+        let known: HashSet<u32> = cache
+            .map(|c| c.indexed_message_ids(account_id, &path, &numbers))
+            .unwrap_or_default()
+            .into_iter()
+            .map(|(uid, _)| uid)
+            .collect();
+        let mut missing = Vec::new();
+        for (msg, gid) in kept {
+            uids.insert(msg.uid, gid);
+            hits.push((path.clone(), msg.uid));
+            if !known.contains(&msg.uid) {
+                missing.push(msg);
+            }
+        }
+        if let Some(c) = cache {
+            c.upsert_messages(account_id, &path, &missing);
         }
     }
 
