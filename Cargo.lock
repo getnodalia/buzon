@@ -354,6 +354,7 @@ dependencies = [
  "base64 0.23.1",
  "buzon-cache",
  "buzon-config",
+ "buzon-contacts",
  "buzon-formats",
  "buzon-mail-io",
  "buzon-models",
@@ -431,6 +432,27 @@ dependencies = [
  "serde",
  "toml 0.9.12+spec-1.1.0",
  "tracing",
+]
+
+[[package]]
+name = "buzon-contacts"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "buzon-cache",
+ "buzon-config",
+ "buzon-formats",
+ "buzon-mail-io",
+ "buzon-models",
+ "dirs",
+ "getrandom 0.4.3",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "toml 0.9.12+spec-1.1.0",
+ "tracing",
+ "ureq 2.12.1",
 ]
 
 [[package]]

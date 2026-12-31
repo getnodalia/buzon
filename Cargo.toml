@@ -21,6 +21,7 @@ beta = ["buzon-config/beta"]
 [dependencies]
 buzon-cache = { path = "crates/buzon-cache" }
 buzon-config = { path = "crates/buzon-config" }
+buzon-contacts = { path = "crates/buzon-contacts" }
 buzon-formats = { path = "crates/buzon-formats" }
 buzon-mail-io = { path = "crates/buzon-mail-io" }
 buzon-models = { path = "crates/buzon-models" }
