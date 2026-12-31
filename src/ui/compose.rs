@@ -21,6 +21,7 @@ mod merge;
 mod merge_fields;
 mod messages;
 mod model;
+mod nui;
 mod send;
 mod send_menu;
 mod setup;
@@ -83,7 +84,10 @@ impl Component for Compose {
                         // No "Buzón" branding on the compose bar.
                         #[wrap(Some)]
                         set_title_widget = &gtk::Label {
-                            set_label: "",
+                            add_css_class: "heading",
+                            // The bar under the message has the rest in the new
+                            // interface, so the header says what this is.
+                            set_label: &if model.nui_footer { i18n("New Message") } else { String::new() },
                         },
 
                         pack_start = &gtk::Button {
@@ -152,6 +156,7 @@ impl Component for Compose {
                         pack_end = &gtk::Box {
                             add_css_class: "linked",
                             add_css_class: "send-split",
+                            set_visible: !model.nui_footer,
                             gtk::Button {
                                 #[watch]
                                 set_label: &if model.send_at.is_some() { i18n("Schedule") } else { i18n("Send") },
@@ -189,7 +194,7 @@ impl Component for Compose {
                             #[watch]
                             set_tooltip_text: Some(&pgp_tooltip(&i18n("Encrypt with OpenPGP to every recipient's key"), model.encrypt)),
                             #[watch]
-                            set_visible: crate::mail::pgp::available() && !model.narrow,
+                            set_visible: crate::mail::pgp::available() && !model.narrow && !model.nui_footer,
                             connect_toggled[sender] => move |b| {
                                 sender.input_sender().emit(ComposeInput::ToggleEncrypt(b.is_active()));
                             },
@@ -201,7 +206,7 @@ impl Component for Compose {
                             #[watch]
                             set_tooltip_text: Some(&pgp_tooltip(&i18n("Sign with your OpenPGP key"), model.sign)),
                             #[watch]
-                            set_visible: crate::mail::pgp::available() && !model.narrow,
+                            set_visible: crate::mail::pgp::available() && !model.narrow && !model.nui_footer,
                             connect_toggled[sender] => move |b| {
                                 sender.input_sender().emit(ComposeInput::ToggleSign(b.is_active()));
                             },
@@ -210,7 +215,7 @@ impl Component for Compose {
                             set_icon_name: "mail-attachment-symbolic",
                             set_tooltip_text: Some(i18n("Attach files").as_str()),
                             #[watch]
-                            set_visible: !model.narrow,
+                            set_visible: !model.narrow && !model.nui_footer,
                             connect_clicked => ComposeInput::AttachFiles,
                         },
                         // Cloud attachments (#144): only with an account set up.
@@ -218,7 +223,7 @@ impl Component for Compose {
                             set_icon_name: "cloud-symbolic",
                             set_tooltip_text: Some(i18n("Upload to cloud storage and share a link").as_str()),
                             #[watch]
-                            set_visible: !model.cloud_accounts.is_empty() && !model.narrow,
+                            set_visible: !model.cloud_accounts.is_empty() && !model.narrow && !model.nui_footer,
                             #[watch]
                             set_sensitive: model.cloud_busy == 0,
                             connect_clicked => ComposeInput::CloudAttach,
@@ -227,7 +232,7 @@ impl Component for Compose {
                             set_icon_name: "x-office-address-book-symbolic",
                             set_tooltip_text: Some(i18n("Open Contacts").as_str()),
                             #[watch]
-                            set_visible: !model.narrow,
+                            set_visible: !model.narrow && !model.nui_footer,
                             connect_clicked => ComposeInput::OpenContacts,
                         },
                         // Promote inline reply → window, or collapse window → inline.
@@ -310,6 +315,7 @@ impl Component for Compose {
                         set_orientation: gtk::Orientation::Vertical,
                         set_spacing: 12,
                         add_css_class: "compose-pane",
+                        set_class_active: ("nui", model.nui_footer),
 
                         // From and To are always offered, inline included — a
                         // forward is unaddressable without To (#25, #52). Cc, Bcc,
@@ -614,6 +620,8 @@ impl Component for Compose {
             edit_loss: None,
             edit_bar: assistant_edit::new_edit_bar(),
             last_edit: None,
+            nui_footer: crate::ui::nui::wanted(),
+            nui: None,
         };
         model.from_account = model
             .accounts
@@ -697,6 +705,12 @@ impl Component for Compose {
         model.install_keys(&root, &sender);
 
         start_autosave(&sender);
+
+        if model.nui_footer {
+            let menu = send_menu::send_menu(&sender, model.request_receipt, model.importance);
+            model.nui = Some(nui::NuiFooter::new(&widgets, menu, &sender));
+            model.refresh_nui();
+        }
 
         ComponentParts { model, widgets }
     }
@@ -1002,6 +1016,7 @@ impl Component for Compose {
         // ran `update_view` after every message; without this the `#[watch]`
         // bindings above only ever hold their `init` values.
         self.update_view(widgets, sender);
+        self.refresh_nui();
     }
 }
 

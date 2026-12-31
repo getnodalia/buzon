@@ -184,4 +184,7 @@ pub(crate) struct Compose {
     pub(super) edit_loss: Option<gtk::Label>,
     pub(super) edit_bar: gtk::Box,
     pub(super) last_edit: Option<crate::mcp::EditOutcome>,
+    /// The bar under the message is drawn in Nodalia UI.
+    pub(super) nui_footer: bool,
+    pub(super) nui: Option<super::nui::NuiFooter>,
 }

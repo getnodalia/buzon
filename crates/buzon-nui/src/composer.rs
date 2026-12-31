@@ -62,6 +62,7 @@ pub enum Action {
     Encrypt,
     Importance,
     Receipt,
+    Contacts,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -309,57 +310,147 @@ pub fn show(
         x += width + 8.0;
     }
 
-    let y = area.bottom() - footer / 2.0;
-    rule(ui, area.bottom() - footer);
-    let mut x = left + 12.0;
-    for (name, label, action, on) in [
-        ("attach", i18n("Attach files"), Action::Attach, false),
-        (
-            "cloud",
-            i18n("Upload to cloud storage and share a link"),
-            Action::Cloud,
-            false,
-        ),
-        (
-            "signature",
-            i18n("Sign with your OpenPGP key"),
-            Action::Sign,
-            model.signed,
-        ),
-        (
-            "lock",
-            i18n("Encrypt with OpenPGP to every recipient's key"),
-            Action::Encrypt,
-            model.encrypted,
-        ),
-        (
-            "flag",
-            i18n("Importance"),
-            Action::Importance,
-            model.important,
-        ),
-        (
-            "check-square",
-            i18n("Request a read receipt"),
-            Action::Receipt,
-            model.receipt,
-        ),
-    ] {
+    let bar = Rect::from_min_max(pos2(area.left(), area.bottom() - footer), area.max);
+    let writing = Footer {
+        cloud: Some(true),
+        pgp: true,
+        signed: model.signed,
+        encrypted: model.encrypted,
+        marks: Some((model.important, model.receipt)),
+        ..Footer::default()
+    };
+    crate::composer::footer(ui, look, bar, &writing, actions);
+    editor
+}
+
+/// What the bar under the message offers.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Footer {
+    /// Cloud attachments are set up, and whether one can be started now.
+    pub cloud: Option<bool>,
+    /// OpenPGP is there to sign and encrypt with.
+    pub pgp: bool,
+    pub signed: bool,
+    pub encrypted: bool,
+    /// The address book can be opened from here.
+    pub contacts: bool,
+    /// Importance and read receipt, for a host that has no menu for them.
+    pub marks: Option<(bool, bool)>,
+    /// Send queues the message for later.
+    pub scheduled: bool,
+    /// Too narrow for more than attaching and sending.
+    pub narrow: bool,
+}
+
+/// Draws the bar and returns where the "send later" button is.
+pub fn footer(
+    ui: &mut Ui,
+    look: &Look,
+    bar: Rect,
+    model: &Footer,
+    actions: &mut Vec<Action>,
+) -> Rect {
+    let y = bar.center().y;
+    ui.painter().hline(
+        bar.left() + 24.0..=bar.right() - 24.0,
+        bar.top() + 0.5,
+        Stroke::new(1.0, look.line),
+    );
+    let mut x = bar.left() + 36.0;
+    let mut button = |ui: &mut Ui,
+                      name: Icon,
+                      label: String,
+                      action: Action,
+                      on: bool,
+                      actions: &mut Vec<Action>| {
         if icon_button(ui, look, pos2(x, y), name, &label, on).clicked() {
             actions.push(action);
         }
         x += 36.0;
+    };
+    button(
+        ui,
+        "attach",
+        i18n("Attach files"),
+        Action::Attach,
+        false,
+        actions,
+    );
+    if !model.narrow {
+        if let Some(ready) = model.cloud {
+            ui.add_enabled_ui(ready, |ui| {
+                button(
+                    ui,
+                    "cloud",
+                    i18n("Upload to cloud storage and share a link"),
+                    Action::Cloud,
+                    false,
+                    actions,
+                );
+            });
+        }
+        if model.contacts {
+            button(
+                ui,
+                "users",
+                i18n("Open Contacts"),
+                Action::Contacts,
+                false,
+                actions,
+            );
+        }
+        if model.pgp {
+            button(
+                ui,
+                "signature",
+                i18n("Sign with your OpenPGP key"),
+                Action::Sign,
+                model.signed,
+                actions,
+            );
+            button(
+                ui,
+                "lock",
+                i18n("Encrypt with OpenPGP to every recipient's key"),
+                Action::Encrypt,
+                model.encrypted,
+                actions,
+            );
+        }
+        if let Some((important, receipt)) = model.marks {
+            button(
+                ui,
+                "flag",
+                i18n("Importance"),
+                Action::Importance,
+                important,
+                actions,
+            );
+            button(
+                ui,
+                "check-square",
+                i18n("Request a read receipt"),
+                Action::Receipt,
+                receipt,
+                actions,
+            );
+        }
     }
-    let later = pos2(area.right() - 41.0, y);
+    let later = pos2(bar.right() - 41.0, y);
     ui.painter().circle_filled(later, 19.0, look.sunken);
-    if icon_button(ui, look, later, "clock", &i18n("Send later"), false).clicked() {
+    if icon_button(ui, look, later, "clock", &i18n("Send options"), false).clicked() {
         actions.push(Action::Schedule);
     }
-    let send = Rect::from_min_size(pos2(later.x - 156.0, y - 20.0), vec2(128.0, 40.0));
-    if pill(ui, look, send, Some("send"), &i18n("Send"), true).clicked() {
+    let send = Rect::from_min_size(pos2(later.x - 166.0, y - 20.0), vec2(138.0, 40.0));
+    let words = if model.scheduled {
+        i18n("Schedule")
+    } else {
+        i18n("Send")
+    };
+    if pill(ui, look, send, Some("send"), &words, true).clicked() {
         actions.push(Action::Send);
     }
-    editor
+    Rect::from_center_size(later, vec2(38.0, 38.0))
 }
 
 /// A recipient. Returns the width it took.

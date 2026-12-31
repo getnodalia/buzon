@@ -1741,6 +1741,19 @@ headerbar box.list-tools.compact button {
   min-height: 42px;
 }
 
+/* In Nodalia UI the fields are lines on the sheet, not a card. */
+.compose-pane.nui .compose-fields {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.compose-pane.nui .compose-fields > row {
+  background: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--ndl-color-border-subtle);
+}
+
 /* To, Cc and Bcc hold each address as a pill. */
 .recipient-pill {
   border-radius: 999px;
