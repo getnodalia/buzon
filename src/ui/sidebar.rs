@@ -35,7 +35,6 @@ mod unified;
 mod widgets;
 
 pub(crate) use messages::{CtxAction, SidebarInput, SidebarOutput};
-pub(crate) use nui::wanted as nui_wanted;
 pub(crate) use tree::{folder_depth, order_folders, placed_run, TREE_EXPANDER_WIDTH};
 pub(crate) use types::kind_label;
 use types::{InboxRef, KindWidgets, SectionWidgets, UnifiedRow};
@@ -427,7 +426,7 @@ impl Component for Sidebar {
 
         let widgets = view_output!();
         model.freeze_frame = Some(widgets.freeze_frame.clone());
-        if nui::wanted() {
+        if crate::ui::nui::wanted() {
             let view = nui::NuiSidebar::new(&sender);
             view.widget().set_visible(false);
             root.append(view.widget());

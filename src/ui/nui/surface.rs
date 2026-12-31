@@ -285,6 +285,13 @@ impl Surface {
         let drag = gtk::GestureDrag::new();
         drag.set_button(0);
         drag.set_propagation_phase(gtk::PropagationPhase::Target);
+        // Another gesture (a drag of what is pressed) took the press over: no release follows.
+        let this = Rc::downgrade(self);
+        drag.connect_cancel(move |_, _| {
+            if let Some(s) = this.upgrade() {
+                s.push(Event::PointerGone);
+            }
+        });
         let this = Rc::downgrade(self);
         drag.connect_drag_begin(move |g, x, y| {
             if let Some(s) = this.upgrade() {

@@ -934,7 +934,7 @@ impl SimpleComponent for AppModel {
         model.init_window_size(&root, &widgets, &sender);
         model.init_hover_peek(&widgets, &sender);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
-        if crate::ui::sidebar::nui_wanted() {
+        if crate::ui::nui::wanted() {
             widgets.sidebar_split.add_css_class("nui-sidebar");
         }
         model.peek_split = Some(widgets.peek_split.clone());

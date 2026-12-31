@@ -10,7 +10,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use buzon_nui::look::{self, Look};
+use buzon_nui::look;
 use buzon_nui::sidebar::{Action, Entry, Model, Row};
 use egui::Color32;
 
@@ -20,12 +20,7 @@ use super::tree::{folder_depth, hidden_by_collapse, is_main_row, nests_in_inbox,
 use super::types::{row_title, select_msg, toggle_msg, UnifiedRow};
 use super::unified::{inbox_menu_items, unified_menu_items};
 use super::*;
-use crate::ui::nui::Surface;
-
-/// Whether the person asked for the new sidebar.
-pub(crate) fn wanted() -> bool {
-    std::env::var_os("BUZON_NUI").is_some_and(|v| v == "1")
-}
+use crate::ui::nui::{Surface, Themed};
 
 type Act = Rc<dyn Fn()>;
 type Menu = Rc<dyn Fn(&gtk::Widget, f64, f64)>;
@@ -87,23 +82,10 @@ impl NuiSidebar {
         let out = sender.clone();
         let area: Rc<RefCell<Option<gtk::Widget>>> = Default::default();
         let anchor = area.clone();
-        let mut look: Option<Look> = None;
+        let mut themed = Themed::default();
         let surface = Surface::new(look::fonts(), move |ui| {
-            let dark = ndl::StyleManager::default().is_dark();
-            let still = gtk::Settings::default().is_some_and(|s| !s.is_gtk_enable_animations());
-            // A context made anew has none of the style.
-            if ui.ctx().cumulative_pass_nr() == 0
-                || look
-                    .as_ref()
-                    .is_none_or(|l| l.dark() != dark || l.still != still)
-            {
-                let new = Look::new(dark, still);
-                new.apply(ui.ctx());
-                ui.ctx().request_repaint();
-                look = Some(new);
-            }
-            let Some(look) = look.as_ref() else { return };
             // Nothing behind it: the window's ground, themed as it may be.
+            let look = themed.of(ui);
             let mut actions = Vec::new();
             buzon_nui::sidebar::show(ui, look, &drawn.borrow().model, &mut actions);
             for action in actions {

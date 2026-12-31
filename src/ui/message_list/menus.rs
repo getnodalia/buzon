@@ -390,11 +390,9 @@ impl MessageList {
     /// view then scrolls to the row its focus starts from, the first one:
     /// every right-click menu, tagging included, sent the list to the top.
     fn popup_menu(&self, x: f64, y: f64, header: Option<&str>, sections: Vec<Vec<MenuEntry>>) {
-        let before = self
-            .list_view
-            .root()
-            .and_then(|r| gtk::prelude::RootExt::focus(&r));
-        let popover = show_context_menu_popover(&self.list_view, x, y, header, sections);
+        let anchor = self.menu_anchor();
+        let before = anchor.root().and_then(|r| gtk::prelude::RootExt::focus(&r));
+        let popover = show_context_menu_popover(&anchor, x, y, header, sections);
         let Some(scroller) = self.scroller.clone() else {
             return;
         };

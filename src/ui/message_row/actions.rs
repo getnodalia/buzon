@@ -1,6 +1,7 @@
 //! What a row asks of the list: an action, its menu, and the card a drag
 //! carries.
 
+use super::faces::{face_email, face_name};
 use super::row::Row;
 use super::shared::RowLook;
 use super::{RowAction, RowData};
@@ -70,30 +71,13 @@ impl Row {
         look: &RowLook,
         image: Option<gtk::gdk::Paintable>,
     ) -> gtk::Box {
-        let name = self.face_name(data, look);
-        let email = self.face_email(data, look);
+        let name = face_name(data, look);
+        let email = face_email(data, look);
         drag_card::card(&data.msg.subject, &name, &email, image.as_ref())
     }
 
     pub(super) fn drag_payload(&self) -> Option<gtk::gdk::ContentProvider> {
-        let (data, shared) = (self.data()?, self.shared()?);
-        let me = (
-            data.msg.account_id,
-            data.msg.folder_id,
-            data.msg.uid,
-            data.msg.id,
-        );
-        let mut items = shared.selected_drag_keys();
-        // Dragging a row outside the selection moves just that row.
-        if !items.iter().any(|k| k.0 == me.0 && k.3 == me.3) {
-            items = vec![me];
-        }
-        // A conversation row stands for its whole thread (#171).
-        let threads = shared.thread_drag.borrow();
-        let items: Vec<_> = items
-            .into_iter()
-            .flat_map(|k| threads.get(&(k.0, k.3)).cloned().unwrap_or_else(|| vec![k]))
-            .collect();
-        Some(drag_card::move_payload(&items))
+        let data = self.data()?;
+        Some(self.shared()?.drag_payload_of(&data))
     }
 }

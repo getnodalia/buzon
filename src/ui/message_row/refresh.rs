@@ -1,7 +1,9 @@
 //! Filling a bound row from its data: text, columns, flags, tags and the
 //! classes its host widget wears. Runs on every bind; kept cheap.
 
+use super::faces::name_line;
 use super::faces::recipient_names;
+use super::faces::{face_email, face_name};
 use super::headings::{due_label, pill_label};
 use super::row::Row;
 use super::shared::{RowLook, RowShared};
@@ -89,7 +91,7 @@ impl Row {
             w.avatar.set_css_classes(&[]);
         }
         if look.avatars {
-            let email = self.face_email(data, look);
+            let email = face_email(data, look);
             let want = Some((email.clone(), look.face_gen));
             if self.st.borrow().face_for != want {
                 self.st.borrow_mut().face_for = want;
@@ -99,7 +101,7 @@ impl Row {
         }
         // Only what changed: an avatar given its text again restyles and
         // lays out its initials, and a list switch fills two hundred rows.
-        let name = self.face_name(data, look);
+        let name = face_name(data, look);
         if w.avatar.text().as_deref() != Some(name.as_str()) {
             w.avatar.set_text(Some(&name));
         }
@@ -139,7 +141,7 @@ impl Row {
         });
 
         w.name_col.set_visible(col(ListColumn::Sender));
-        w.name.set_label(&self.name_line(data, look));
+        w.name.set_label(&name_line(data, look));
         w.name.set_css_classes(if unread {
             &["message-sender", "unread"]
         } else {

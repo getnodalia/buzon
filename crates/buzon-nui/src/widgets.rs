@@ -6,7 +6,7 @@
 use egui::epaint::text::{LayoutJob, TextFormat, TextWrapping};
 use egui::{
     pos2, vec2, Align2, Color32, CornerRadius, CursorIcon, FontId, Galley, Id, Painter, Pos2, Rect,
-    Response, Role, Sense, Stroke, StrokeKind, Ui, WidgetInfo,
+    Response, Role, Sense, Stroke, StrokeKind, Ui, Vec2, WidgetInfo,
 };
 use nodalia_theme::icons;
 
@@ -65,6 +65,24 @@ pub(crate) fn line(
     job.append(text, 0.0, TextFormat::simple(font, ink));
     job.wrap = TextWrapping::truncate_at_width(width.max(0.0));
     ui.painter().layout_job(job)
+}
+
+/// Paints text from `top_left`, wrapped within `size` and cut with an ellipsis.
+pub(crate) fn paragraph(
+    ui: &Ui,
+    top_left: Pos2,
+    text: &str,
+    font: FontId,
+    ink: Color32,
+    size: Vec2,
+) {
+    let line_height = font.size * 1.35;
+    let mut job = LayoutJob::default();
+    job.append(text, 0.0, TextFormat::simple(font, ink));
+    job.wrap.max_width = size.x.max(0.0);
+    job.wrap.max_rows = (size.y / line_height).floor().max(1.0) as usize;
+    let galley = ui.painter().layout_job(job);
+    ui.painter().galley(top_left, galley, ink);
 }
 
 /// Paints one line with its left middle at `at` and says how wide it came out.

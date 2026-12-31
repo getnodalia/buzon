@@ -24,7 +24,7 @@ mod row;
 mod shared;
 mod swipe;
 
-pub(crate) use faces::recipient_names;
+pub(crate) use faces::{face_email, face_name, known_picture, name_line, recipient_names};
 pub(crate) use headings::{fill_headings, pill_label, tag_menu_entries};
 pub(crate) use model::{MessageModel, RowItem};
 pub(crate) use shared::{
