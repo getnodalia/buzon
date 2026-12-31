@@ -288,6 +288,7 @@ impl SimpleComponent for AppModel {
                         #[name = "sidebar_header"]
                         add_top_bar = &ndl::HeaderBar {
                             add_css_class: "flat",
+                            add_css_class: "sidebar-header",
                             // The window's buttons belong to the pane at its edge.
                             set_show_end_title_buttons: false,
                             #[wrap(Some)]

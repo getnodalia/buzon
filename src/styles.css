@@ -2650,7 +2650,7 @@ ndl-overlay-split-view.mail-islands > .ndl-content-pane {
 /* The sidebar drawn in Nodalia UI sits straight on the window, not on an
    island of its own. */
 ndl-overlay-split-view.mail-islands.nui-sidebar > .ndl-sidebar-pane,
-ndl-overlay-split-view.mail-islands.nui-sidebar > .ndl-sidebar-pane headerbar {
+ndl-overlay-split-view.mail-islands.nui-sidebar > .ndl-sidebar-pane .sidebar-header {
   background-color: transparent;
   box-shadow: none;
 }
