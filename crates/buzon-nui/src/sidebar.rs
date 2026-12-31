@@ -6,12 +6,12 @@
 
 use buzon_i18n::i18n;
 use egui::{
-    pos2, vec2, Color32, CornerRadius, CursorIcon, Rect, Role, ScrollArea, Sense, Stroke,
+    pos2, vec2, Color32, CornerRadius, CursorIcon, Id, Pos2, Rect, Role, ScrollArea, Sense, Stroke,
     StrokeKind, Ui, UiBuilder, WidgetInfo,
 };
 
 use crate::look::Look;
-use crate::widgets::{avatar, icon, icon_button, pill, text, text_right};
+use crate::widgets::{avatar, avatar_in, icon, icon_button, pill, text, text_right};
 use crate::Icon;
 
 pub const WIDTH: f32 = 236.0;
@@ -33,6 +33,8 @@ pub enum Entry {
         name: String,
         address: String,
         open: bool,
+        /// The account's own colour, for its initials.
+        colour: Option<Color32>,
     },
     Gap,
 }
@@ -58,59 +60,59 @@ pub struct Model {
     pub entries: Vec<Entry>,
     /// Contacts and attachments, kept at the bottom.
     pub places: Vec<Row>,
+    /// The window has its own refresh button and menu above, so leave them out.
+    pub bare: bool,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum Action {
     Choose(u64),
     Fold(u64),
+    /// Its menu was asked for, at this point of the view.
+    Context(u64, f32, f32),
     Refresh,
     Menu,
     Compose,
     ComposeFromTemplate,
 }
 
+/// The id of the row or group drawn at `pos` in the last frame, for what is
+/// dragged onto the sidebar from outside the view.
+pub fn row_at(ctx: &egui::Context, pos: Pos2) -> Option<u64> {
+    ctx.data(|d| {
+        d.get_temp::<Vec<(u64, Rect)>>(placed())
+            .and_then(|rows| rows.into_iter().find(|(_, r)| r.contains(pos)))
+    })
+    .map(|(id, _)| id)
+}
+
+fn placed() -> Id {
+    Id::unique("buzon-sidebar-rows")
+}
+
+/// Notes where `id` was drawn, as much of it as can be seen.
+fn note(ui: &Ui, id: u64, rect: Rect) {
+    let seen = rect.intersect(ui.clip_rect());
+    ui.data_mut(|d| {
+        d.get_temp_mut_or_default::<Vec<(u64, Rect)>>(placed())
+            .push((id, seen));
+    });
+}
+
 pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) {
+    ui.data_mut(|d| d.insert_temp(placed(), Vec::<(u64, Rect)>::new()));
     let area = ui.max_rect();
     let (left, right) = (area.left() + 10.0, area.right() - 10.0);
 
-    // Refresh, the name, the menu.
-    let y = area.top() + 24.0;
-    if icon_button(
-        ui,
-        look,
-        pos2(left + 17.0, y),
-        "refresh",
-        &i18n("Refresh"),
-        false,
-    )
-    .clicked()
-    {
-        actions.push(Action::Refresh);
-    }
-    text(
-        ui,
-        pos2(left + 44.0, y),
-        "Buzón",
-        look.strong(17.0),
-        look.ink,
-        120.0,
-    );
-    if icon_button(
-        ui,
-        look,
-        pos2(right - 17.0, y),
-        "menu",
-        &i18n("Main menu"),
-        false,
-    )
-    .clicked()
-    {
-        actions.push(Action::Menu);
-    }
+    let top = if model.bare {
+        area.top() + 10.0
+    } else {
+        head(ui, look, area, actions);
+        area.top() + 52.0
+    };
 
     // Writing is the one thing the sidebar asks for.
-    let new = Rect::from_min_max(pos2(left, y + 28.0), pos2(right - 40.0, y + 68.0));
+    let new = Rect::from_min_max(pos2(left, top), pos2(right - 40.0, top + 40.0));
     if pill(ui, look, new, Some("mail"), &i18n("New Message"), true).clicked() {
         actions.push(Action::Compose);
     }
@@ -152,7 +154,8 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
                         name,
                         address,
                         open,
-                    } => account(ui, look, *id, name, address, *open, actions),
+                        colour,
+                    } => account(ui, look, (*id, *colour), name, address, *open, actions),
                 }
             }
         });
@@ -178,9 +181,57 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
     );
 }
 
+/// Refresh, the name, the menu.
+fn head(ui: &mut Ui, look: &Look, area: Rect, actions: &mut Vec<Action>) {
+    let (left, right) = (area.left() + 10.0, area.right() - 10.0);
+    let y = area.top() + 24.0;
+    if icon_button(
+        ui,
+        look,
+        pos2(left + 17.0, y),
+        "refresh",
+        &i18n("Refresh"),
+        false,
+    )
+    .clicked()
+    {
+        actions.push(Action::Refresh);
+    }
+    text(
+        ui,
+        pos2(left + 44.0, y),
+        "Buzón",
+        look.strong(17.0),
+        look.ink,
+        120.0,
+    );
+    if icon_button(
+        ui,
+        look,
+        pos2(right - 17.0, y),
+        "menu",
+        &i18n("Main menu"),
+        false,
+    )
+    .clicked()
+    {
+        actions.push(Action::Menu);
+    }
+}
+
+/// Asks for the menu of `id` when it was clicked with the other button.
+fn menu_of(response: &egui::Response, id: u64, actions: &mut Vec<Action>) {
+    if response.secondary_clicked() {
+        if let Some(at) = response.interact_pointer_pos() {
+            actions.push(Action::Context(id, at.x, at.y));
+        }
+    }
+}
+
 fn draw_row(ui: &mut Ui, look: &Look, row: &Row, actions: &mut Vec<Action>) {
     let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), ROW), Sense::click());
     response.widget_info(|| WidgetInfo::selected(Role::Button, true, row.chosen, row.name.clone()));
+    note(ui, row.id, rect);
     let radius = CornerRadius::same(16);
     let painter = ui.painter();
     if row.chosen {
@@ -208,6 +259,7 @@ fn draw_row(ui: &mut Ui, look: &Look, row: &Row, actions: &mut Vec<Action>) {
         }
     }
     let mut end = rect.right() - 12.0;
+    let mut chevron_at = None;
     if let Some(open) = row.folds {
         let chevron = if open {
             "chevron-down"
@@ -215,6 +267,7 @@ fn draw_row(ui: &mut Ui, look: &Look, row: &Row, actions: &mut Vec<Action>) {
             "chevron-right"
         };
         icon(painter, pos2(end - 4.0, y), 12.0, chevron, look.faint);
+        chevron_at = Some(Rect::from_center_size(pos2(end - 4.0, y), vec2(24.0, ROW)));
         end -= 18.0;
     }
     if row.count > 0 {
@@ -238,13 +291,23 @@ fn draw_row(ui: &mut Ui, look: &Look, row: &Row, actions: &mut Vec<Action>) {
         look.ink,
         end - x - 17.0,
     );
-    if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+    menu_of(&response, row.id, actions);
+    // Added after the row, so a click on the chevron is the chevron's.
+    let fold = chevron_at.map(|at| {
+        let id = ui.scope_id().with(("fold", row.id));
+        ui.interact(at, id, Sense::click())
+            .on_hover_cursor(CursorIcon::PointingHand)
+    });
+    if fold.is_some_and(|f| f.clicked()) {
+        actions.push(Action::Fold(row.id));
+    } else if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
         actions.push(Action::Choose(row.id));
     }
 }
 
 fn group(ui: &mut Ui, look: &Look, id: u64, name: &str, open: bool, actions: &mut Vec<Action>) {
     let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::click());
+    note(ui, id, rect);
     response.widget_info(|| WidgetInfo::selected(Role::Button, true, open, name.to_owned()));
     let y = rect.center().y;
     let width = text(
@@ -267,6 +330,7 @@ fn group(ui: &mut Ui, look: &Look, id: u64, name: &str, open: bool, actions: &mu
         chevron,
         look.faint,
     );
+    menu_of(&response, id, actions);
     if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
         actions.push(Action::Fold(id));
     }
@@ -275,7 +339,7 @@ fn group(ui: &mut Ui, look: &Look, id: u64, name: &str, open: bool, actions: &mu
 fn account(
     ui: &mut Ui,
     look: &Look,
-    id: u64,
+    (id, colour): (u64, Option<Color32>),
     name: &str,
     address: &str,
     open: bool,
@@ -284,7 +348,11 @@ fn account(
     let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 42.0), Sense::click());
     response.widget_info(|| WidgetInfo::selected(Role::Button, true, open, name.to_owned()));
     let y = rect.center().y;
-    avatar(ui, look, pos2(rect.left() + 18.0, y), 12.0, name);
+    let face = pos2(rect.left() + 18.0, y);
+    match colour {
+        Some(colour) => avatar_in(ui, look, face, 12.0, name, colour),
+        None => avatar(ui, look, face, 12.0, name),
+    }
     let width = rect.width() - 62.0;
     text(
         ui,
@@ -314,6 +382,7 @@ fn account(
         chevron,
         look.faint,
     );
+    menu_of(&response, id, actions);
     if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
         actions.push(Action::Fold(id));
     }

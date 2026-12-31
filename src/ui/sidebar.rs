@@ -23,6 +23,7 @@ mod contents;
 mod dnd;
 mod menus;
 mod messages;
+mod nui;
 mod open_state;
 mod picks;
 mod rail;
@@ -34,6 +35,7 @@ mod unified;
 mod widgets;
 
 pub(crate) use messages::{CtxAction, SidebarInput, SidebarOutput};
+pub(crate) use nui::wanted as nui_wanted;
 pub(crate) use tree::{folder_depth, order_folders, placed_run, TREE_EXPANDER_WIDTH};
 pub(crate) use types::kind_label;
 use types::{InboxRef, KindWidgets, SectionWidgets, UnifiedRow};
@@ -241,6 +243,8 @@ pub(crate) struct Sidebar {
     /// The next rebuild draws the accounts folded away and slides them in
     /// (Focus Mode has just given them back).
     reveal_accounts_late: bool,
+    /// The sidebar in Nodalia UI, when asked for.
+    nui: Option<nui::NuiSidebar>,
 }
 
 #[relm4::component(pub(crate))]
@@ -315,7 +319,7 @@ impl Component for Sidebar {
     fn init(
         init: Self::Init,
         root: Self::Root,
-        _sender: ComponentSender<Self>,
+        sender: ComponentSender<Self>,
     ) -> ComponentParts<Self> {
         let color_provider = crate::ui::DisplayCss::new();
 
@@ -418,10 +422,17 @@ impl Component for Sidebar {
             focus_fold_unified: false,
             accounts_revealer: None,
             reveal_accounts_late: false,
+            nui: None,
         };
 
         let widgets = view_output!();
         model.freeze_frame = Some(widgets.freeze_frame.clone());
+        if nui::wanted() {
+            let view = nui::NuiSidebar::new(&sender);
+            view.widget().set_visible(false);
+            root.append(view.widget());
+            model.nui = Some(view);
+        }
         widgets
             .body_overlay
             .set_clip_overlay(&widgets.freeze_frame, true);
@@ -448,7 +459,8 @@ impl Component for Sidebar {
         sender: ComponentSender<Self>,
         root: &Self::Root,
     ) {
-        self.update_inner(widgets, msg, sender, root);
+        self.update_inner(widgets, msg, sender.clone(), root);
+        self.sync_nui(&widgets.body_overlay, &sender);
     }
 }
 

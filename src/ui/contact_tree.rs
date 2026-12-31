@@ -28,6 +28,17 @@ pub(super) struct TreeRow {
     pub(super) revealer: gtk::Revealer,
     /// The keys of the nodes above it.
     pub(super) under: Vec<String>,
+    /// What the row says, for the sidebar that draws itself.
+    pub(super) label: TreeLabel,
+}
+
+#[derive(Default)]
+pub(super) struct TreeLabel {
+    pub(super) name: String,
+    pub(super) depth: i32,
+    pub(super) count: Option<usize>,
+    /// The key that folds what is under it, when something is.
+    pub(super) fold: Option<String>,
 }
 
 /// The key that folds a book's groups.
@@ -131,7 +142,13 @@ pub(super) fn fill(
             inset,
         );
         list.append(&r);
-        out.layout.push(slider(&r, Vec::new(), folded));
+        let said = TreeLabel {
+            name: name.clone(),
+            depth: 0,
+            count: (!directories).then_some(total),
+            fold: Some(fold.clone()),
+        };
+        out.layout.push(slider(&r, Vec::new(), folded, said));
         out.rows.push((ContactScope::Account(key.to_string()), r));
         for book in books {
             ctx.book(&mut out, book, 1, false, vec![fold.clone()]);
@@ -214,7 +231,13 @@ impl Ctx<'_> {
             book_menu(&r, book, input);
         }
         list.append(&r);
-        out.layout.push(slider(&r, under.clone(), folded));
+        let said = TreeLabel {
+            name: book.name.clone(),
+            depth,
+            count,
+            fold: (!book.groups.is_empty()).then(|| key.clone()),
+        };
+        out.layout.push(slider(&r, under.clone(), folded, said));
         out.rows.push((ContactScope::Book(book.uid.clone()), r));
         if collapsed {
             return;
@@ -295,7 +318,13 @@ impl Ctx<'_> {
             vec![first, vec![delete]]
         });
         list.append(&r);
-        out.layout.push(slider(&r, under.to_vec(), folded));
+        let said = TreeLabel {
+            name: g.name.clone(),
+            depth,
+            count: Some(g.count),
+            fold: None,
+        };
+        out.layout.push(slider(&r, under.to_vec(), folded, said));
         out.rows.push((
             ContactScope::Group {
                 book: g.book.clone(),
@@ -357,6 +386,7 @@ fn slider(
     row: &gtk::ListBoxRow,
     under: Vec<String>,
     folded: &std::collections::HashSet<String>,
+    label: TreeLabel,
 ) -> TreeRow {
     let hidden = under.iter().any(|k| folded.contains(k));
     let revealer = gtk::Revealer::new();
@@ -373,6 +403,7 @@ fn slider(
         row: row.clone(),
         revealer,
         under,
+        label,
     }
 }
 

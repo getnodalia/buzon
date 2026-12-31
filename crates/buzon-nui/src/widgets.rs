@@ -15,6 +15,11 @@ use crate::look::Look;
 /// The name of a Nodalia Design icon.
 pub type Icon = &'static str;
 
+/// Whether there is a drawing by this name; [`icon`] draws nothing otherwise.
+pub fn has_icon(name: Icon) -> bool {
+    name == "menu" || icons::get(name).is_some() || icons::suite::get(name).is_some()
+}
+
 pub(crate) fn icon(painter: &Painter, center: Pos2, size: f32, name: Icon, ink: Color32) {
     // Nodalia's system icons: the suite drawing in `ink`, with its node in the
     // accent. In any other colour (a chosen row, a filled button) it is all one.
@@ -182,7 +187,18 @@ pub(crate) fn avatar(ui: &Ui, look: &Look, center: Pos2, radius: f32, name: &str
         .bytes()
         .fold(0usize, |a, b| a.wrapping_mul(31).wrapping_add(b.into()));
     let (r, g, b) = FACES[seed % FACES.len()];
-    let fill = Color32::from_rgb(r, g, b);
+    avatar_in(ui, look, center, radius, name, Color32::from_rgb(r, g, b));
+}
+
+/// [`avatar`] in a colour of the caller's choosing.
+pub(crate) fn avatar_in(
+    ui: &Ui,
+    look: &Look,
+    center: Pos2,
+    radius: f32,
+    name: &str,
+    fill: Color32,
+) {
     ui.painter().circle_filled(center, radius, fill);
     let initials: String = name
         .split_whitespace()

@@ -27,4 +27,4 @@ pub mod welcome;
 mod widgets;
 pub mod window;
 
-pub use widgets::Icon;
+pub use widgets::{has_icon, Icon};

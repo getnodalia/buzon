@@ -29,6 +29,11 @@ buzon-jmap = { path = "crates/buzon-jmap" }
 buzon-mail-io = { path = "crates/buzon-mail-io" }
 buzon-models = { path = "crates/buzon-models" }
 buzon-net = { path = "crates/buzon-net" }
+buzon-nui = { path = "crates/buzon-nui" }
+# The new interface: Nodalia UI painted into a GTK OpenGL area (src/ui/nui).
+egui = "0.37"
+egui_glow = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }
+egui_system_font_provider = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }
 # v4_14 for GtkPrintDialog: printing needs an async dialog, because the older
 # blocking one spins a nested main loop and glib's future executor aborts when
 # re-entered (see MessageViewInput::Print). The GNOME 50 runtime has GTK 4.20.
