@@ -355,6 +355,7 @@ dependencies = [
  "buzon-cache",
  "buzon-config",
  "buzon-formats",
+ "buzon-mail-io",
  "buzon-models",
  "buzon-net",
  "cairo-rs",
@@ -447,6 +448,23 @@ dependencies = [
  "pulldown-cmark",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "buzon-mail-io"
+version = "0.1.0"
+dependencies = [
+ "async-native-tls",
+ "buzon-cache",
+ "buzon-config",
+ "buzon-formats",
+ "buzon-models",
+ "getrandom 0.4.3",
+ "lettre",
+ "mail-parser",
+ "siphasher",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

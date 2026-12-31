@@ -84,6 +84,7 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Accounts, preferences, filters, smart folders, tags, focus mode, state, toolbar, window, remembered lists and settings bundles | `buzon-config` | TOML 1.0, `~/.config/buzon` schemas |
 | Domain models (accounts, folders, hierarchy, messages, attachments, outbox, receipts, verdicts) | `buzon-models` | Behaviour of the app, RFC 3501 / RFC 5545 / stored enum codes |
 | Local SQLite/SQLCipher 4 cache, migrations (v0–v24), FTS5 body index, threading, outbox, offline retention, gallery, address history, assistant scoped search and smart scans | `buzon-cache` | SQLite 3 / SQLCipher 4, FTS5, `~/.local/share/buzon/cache.db` schema (also fixes empty-`keep` SQL syntax bug in `remove_downloaded_sparing`) |
+| Outgoing RFC 5322/MIME composition, recipient parsing, OpenPGP/MIME wrapping, Maildir++ local storage & importer, POP3/STLS wire client, TLS helpers and SipHash-1-3 UID derivation | `buzon-mail-io` | RFC 5322, RFC 2046, RFC 3156, RFC 8098, RFC 9788, RFC 1939, RFC 2595, Maildir++ |
 
 ## Parity checklist
 

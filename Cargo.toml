@@ -22,6 +22,7 @@ beta = ["buzon-config/beta"]
 buzon-cache = { path = "crates/buzon-cache" }
 buzon-config = { path = "crates/buzon-config" }
 buzon-formats = { path = "crates/buzon-formats" }
+buzon-mail-io = { path = "crates/buzon-mail-io" }
 buzon-models = { path = "crates/buzon-models" }
 buzon-net = { path = "crates/buzon-net" }
 # v4_14 for GtkPrintDialog: printing needs an async dialog, because the older
