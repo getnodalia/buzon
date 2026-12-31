@@ -24,12 +24,17 @@ const READ_ONLY_BACKENDS: [&str; 3] = ["contacts", "weather", "webcal"];
 pub(crate) fn sources(kind: ItemKind, mut names: AccountNames) -> Option<Vec<Source>> {
     crate::contacts::calendar_factory_dest()?;
     let registry = crate::contacts::registry_sources()?;
-    let data: HashMap<String, String> = registry
-        .into_iter()
-        .map(|(_, uid, data)| (uid, data))
-        .collect();
+    let data = data_by_uid(registry);
     names.given = crate::contacts::contact_sources::names();
     Some(sources_from(kind, &data, &names))
+}
+
+/// The registry's `(uid, object path, data)` sources, keyed by UID.
+fn data_by_uid(registry: Vec<(String, String, String)>) -> HashMap<String, String> {
+    registry
+        .into_iter()
+        .map(|(uid, _, data)| (uid, data))
+        .collect()
 }
 
 /// [`sources`], from the registry's sources by UID.
@@ -252,6 +257,20 @@ fn remote_message(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_registry_is_keyed_by_uid_not_by_object_path() {
+        let registry = vec![(
+            "work".to_string(),
+            "/org/gnome/evolution/dataserver/SourceManager/Source_3".to_string(),
+            "[Calendar]\nBackendName=local\n".to_string(),
+        )];
+        let data = data_by_uid(registry);
+        assert_eq!(
+            data.get("work").map(String::as_str),
+            Some("[Calendar]\nBackendName=local\n")
+        );
+    }
 
     fn registry() -> HashMap<String, String> {
         [

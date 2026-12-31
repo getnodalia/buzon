@@ -110,7 +110,7 @@ impl MessageView {
                 return lang.clone();
             }
         }
-        let lang = crate::services::translate::detect(&crate::mail::reader::extract(&m.body));
+        let lang = crate::services::translate::detect(&buzon_formats::reader::extract(&m.body));
         self.detected
             .borrow_mut()
             .insert(key, (m.body.len(), lang.clone()));

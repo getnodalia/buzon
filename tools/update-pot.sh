@@ -2,7 +2,7 @@
 # Regenerate the translation template (po/buzon.pot) from the source, and
 # refresh every po/<lang>.po against it.
 #
-# Strings reach the template through the helpers in src/i18n.rs — i18n(),
+# Strings reach the template through the helpers in crates/buzon-i18n — i18n(),
 # ni18n(), i18n_f(), ni18n_f() and i18n_noop() — extracted by xtr (the
 # Rust-aware xgettext: `cargo install xtr`), plus the launcher and metainfo
 # entries via xgettext. Translators never touch the source: they edit

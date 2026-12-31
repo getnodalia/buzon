@@ -144,7 +144,7 @@ build_deb() {
         done
     done
     # The binary looks for its catalogues under share/locale beside itself
-    # (src/i18n.rs).
+    # (crates/buzon-i18n).
     for mo in "$stage"/locale/*/LC_MESSAGES/buzon.mo; do
         [ -e "$mo" ] || continue
         install -Dm644 "$mo" "$pkg/usr/share/${mo#"$stage"/}"

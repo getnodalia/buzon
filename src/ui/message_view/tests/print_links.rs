@@ -143,7 +143,7 @@ fn a_printed_conversation_says_who_sent_what() {
     a.from_addr = "a@example.com".into();
     let head = print_message_header_html(&a);
     assert!(head.contains("Alfonso &lt;a@example.com&gt;"), "{head}");
-    assert!(head.contains(&attr_escape(&a.datetime_full())));
+    assert!(head.contains(&attr_escape(&crate::models::datetime_full(&a))));
 }
 
 #[test]

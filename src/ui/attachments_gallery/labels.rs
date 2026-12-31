@@ -19,11 +19,11 @@ pub(super) fn caption(item: &GalleryItem) -> String {
         parts.push(subject.to_string());
     }
     parts.push(folder_label(item));
-    let date = item.date_label();
+    let date = crate::models::gallery_item_date_label(item);
     if !date.is_empty() {
         parts.push(date);
     }
-    parts.push(item.human_size());
+    parts.push(crate::models::gallery_item_human_size(item));
     parts.join(" · ")
 }
 

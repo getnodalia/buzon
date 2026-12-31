@@ -1,277 +1,276 @@
-//! Buzón's settings: the files under `~/.config/buzon/` (accounts, the
-//! preferences in privacy.toml, filters, tags, sidebar and window state, and
-//! smaller ones), the secrets kept in the system keyring, and where the
-//! config, cache and data directories are.
-//!
-//! Each file has its own child module; every public item is re-exported
-//! here, so callers name them as `config::Item`.
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Daniel Miguel Tejedor
 
-use std::path::PathBuf;
+//! Application configuration facade over [`buzon_config`], keeping localized labels,
+//! Secret Service keyring persistence, `FolderKind` adapters, and clock hooks in `src/`.
 
-mod accounts;
-mod assistant;
-mod bundle;
-mod filters;
-mod focus;
-mod forwarded;
-mod launch_files;
-mod look;
-mod prefs;
-mod privacy;
-mod remembered;
+mod secret_store;
 mod secrets;
-mod sections;
-mod smart_folders;
-mod snoozed;
-mod sound;
-mod state;
-mod tags;
-mod toolbar;
-mod window;
 
-pub(crate) use accounts::*;
-pub(crate) use assistant::*;
-pub(crate) use bundle::*;
-pub(crate) use filters::*;
-pub(crate) use focus::*;
-pub(crate) use forwarded::*;
-pub(crate) use launch_files::*;
-pub(crate) use look::*;
-pub(crate) use prefs::*;
-pub(crate) use privacy::*;
-pub(crate) use remembered::*;
+#[allow(unused_imports)]
+pub(crate) use buzon_config::{
+    accounts::{
+        self, avatar_path, avatars_dir, blank_account, load, load_demo_accounts, local_mail_dir,
+        path, prune_avatars, save_demo_accounts, sender_identity, split_identity,
+        strip_passwords_on_disk, write_config, AccountConfig, AliasConfig, ConfigFile,
+        NamedSignature, OAuthSettings, Protocol, ServerSecurity, LOCAL_ACCOUNT,
+    },
+    assistant::{AccountGrant, AssistantCap, AssistantPolicy},
+    bundle::{keep_client_secrets, strip_client_secrets, SettingsBundle},
+    cache_base, config_base, config_file, data_base,
+    filters::{
+        filter_body_needles, forward_start, load_filters, parse_forward_addresses, save_filters,
+        FilterCondition, FilterField, FilterInput, FilterMatch, FilterRule, FiltersFile,
+    },
+    focus::{load_focus_mode, save_focus_mode, FocusMode, FocusPart},
+    forwarded::{forward_key, Forwarded, ForwardedLog, FORWARD_WINDOW_SECS},
+    launch_files::{
+        cache_encrypted, load_language, load_renderer, save_cache_encrypted, save_language,
+        save_renderer,
+    },
+    look::{
+        default_list_columns, default_text_scale, list_column_widths_from, list_column_widths_to,
+        load_date_format, load_list_column_widths, load_list_columns, load_list_layout,
+        load_preview_lines, load_text_scale, load_theme, AppTheme, ClockStyle, DateStyle,
+        ListColumn, ListLayout, MessageTheme, ReaderStyle, ReadingPane, TrayIcon, SYSTEM_THEME_ID,
+        TEXT_SCALE_STEPS,
+    },
+    prefs::{
+        load_attachment_keywords, load_autostart, load_compose_format, load_compose_zoom,
+        load_contact_book, load_files_prefs, load_notification_buttons, load_plain_style,
+        load_reader_override, load_reader_zoom, load_swipe_sensitivity, ComposeFormat, FilesAction,
+        FilesLarge, FilesPrefs, FoldMessages, LauncherBadge, NotificationButton,
+        NotificationButtons, OfflineMail, PrintOptions, ReadMark, ReaderDefault, ReceiptPolicy,
+        ReplyCopies, ReplyPosition, ReturnedReceipts, SignaturePosition, READER_ZOOM_STEPS,
+        SWIPE_SENSITIVITY_MAX, SWIPE_SENSITIVITY_MIN, UNDO_SEND_CHOICES,
+    },
+    privacy::{load_privacy, privacy_path, save_privacy, ListSort, PrivacyFile},
+    private_dir, read_toml,
+    remembered::{
+        accept_keys, load_accepted_keys, load_invite_answers, load_read_by, load_receipts,
+        load_unsubscribed, retain_accepted_keys, save_invite_answers, save_read_by, save_receipts,
+        save_unsubscribed, AcceptedKey, InviteAnswer, ReadBy, ReadByFile, ReceiptAnswer,
+        UnsubscribedList,
+    },
+    replace_file, save_plain_toml, save_private_toml,
+    sections::{
+        load_unified_chips, FolderSort, RailFold, SectionPlacement, SectionStyle, StartView,
+        UnifiedChips, UnifiedKinds,
+    },
+    smart_folders::{
+        load_smart_folders, new_smart_folder_id, save_smart_folders, SmartCondition, SmartField,
+        SmartFolder, SmartFolderKind, SmartInput, SmartPrefilter,
+    },
+    snoozed::{load_snoozed, save_snoozed, Snooze},
+    sound::{
+        custom_sound, load_new_mail_sound, new_mail_sound, save_new_mail_sound, set_custom_sound,
+        sound_when_focused, NewMailSound, SoundSource, BUILTIN_SOUNDS, CUSTOM_SOUND,
+    },
+    state::{
+        decode_gallery_folder, default_gallery_thumb_width, default_list_pane_width,
+        dismiss_mint_keyring_help, encode_gallery_folder, fetch_mode_from_name, fetch_mode_name,
+        list_share, load_about_height, load_app_icon, load_app_icon_generation,
+        load_calendar_choice, load_contacts_pane_width, load_drawer_state, load_event_alarms,
+        load_fetch_mode, load_gallery_scope, load_gallery_view, load_last_view,
+        load_list_pane_height, load_list_pane_shares, load_list_pane_width, load_merge_file,
+        load_merge_rate, load_recent_fonts, load_split_reply_height, load_unread_seen,
+        load_web_font_fallback, mark_wizard_completed, mint_keyring_help_dismissed,
+        note_recent_font, save_about_height, save_app_icon, save_app_icon_generation,
+        save_calendar_choice, save_contacts_pane_width, save_drawer_collapsed, save_drawer_height,
+        save_drawer_list_view, save_drawer_sort_desc, save_event_alarms, save_fetch_mode,
+        save_gallery_scope, save_gallery_sort, save_gallery_table_view, save_gallery_thumb_width,
+        save_last_view, save_list_split, save_merge_file, save_merge_rate, save_split_reply_height,
+        save_unread_seen, save_web_font_fallback, state_path, wizard_completed, DrawerState,
+        LastView, MergeRate, RecentFont, StateFile,
+    },
+    tags::{load_tags, save_tags, tag_css_class, Tag, TAG_COLORS},
+    toolbar::{
+        load_reader_toolbar, save_reader_toolbar, ReaderToolbar, ToolbarFile, ToolbarItem,
+        ToolbarSide, TOOLBAR_LEFT_MAX,
+    },
+    window::{
+        load_sidebar_state, load_window_state, save_sidebar_state, save_window_state, sidebar_path,
+        window_path, SidebarFile, SidebarState, WindowFile,
+    },
+    write_private, write_private_bytes, write_private_file,
+};
+#[allow(unused_imports)]
 pub(crate) use secrets::*;
-pub(crate) use sections::*;
-pub(crate) use smart_folders::*;
-pub(crate) use snoozed::*;
-pub(crate) use sound::*;
-pub(crate) use state::*;
-pub(crate) use tags::*;
-pub(crate) use toolbar::*;
-pub(crate) use window::*;
 
-#[cfg(test)]
-mod filter_tests;
-#[cfg(test)]
-pub(crate) mod golden;
-#[cfg(test)]
-mod snapshot_tests;
-#[cfg(test)]
-mod tests;
+use crate::i18n::{i18n, i18n_noop};
+use crate::models::FolderKind;
 
-/// Write a config file that only its owner can read, without ever having
-/// existed as anything else.
-///
-/// `fs::write` then `set_permissions` leaves a window in which the file sits on
-/// disk with whatever the umask allowed — brief, but these files carry
-/// hostnames, usernames, OAuth client secrets and correspondent lists. Creating
-/// with the mode already set closes it.
-pub(crate) fn write_private(path: &std::path::Path, contents: &str) -> std::io::Result<()> {
-    write_private_bytes(path, contents.as_bytes())
+/// Construct the local "On This Computer" account with localized name.
+pub(crate) fn local_account() -> AccountConfig {
+    buzon_config::accounts::local_account_named(i18n("On This Computer"))
 }
 
-/// [`write_private`] for bytes: the remote-content cache.
-pub(crate) fn write_private_bytes(path: &std::path::Path, contents: &[u8]) -> std::io::Result<()> {
-    use std::io::Write;
-    let mut opts = std::fs::OpenOptions::new();
-    opts.write(true).create(true).truncate(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        opts.mode(0o600);
-    }
-    let mut f = opts.open(path)?;
-    // An existing file keeps its old mode through `OpenOptions::mode`, which
-    // only applies at creation, so it is tightened before anything goes in.
-    // Best effort: a document portal path may not take a mode.
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        let _ = f.set_permissions(std::fs::Permissions::from_mode(0o600));
-    }
-    f.write_all(contents)
+/// Resolve an account's signature set using the localized default fallback name.
+pub(crate) fn signature_set(account: &AccountConfig) -> (Vec<NamedSignature>, Option<usize>) {
+    account.signature_set_with_name(&i18n("Signature"))
 }
 
-/// Create `dir`, and any parent missing, for its owner alone, and tighten
-/// it if it already exists with more. A directory that refuses the mode stays
-/// usable: mail that cannot be kept would be worse than mail kept as it was.
-pub(crate) fn private_dir(dir: &std::path::Path) -> std::io::Result<()> {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
-        std::fs::DirBuilder::new()
-            .recursive(true)
-            .mode(0o700)
-            .create(dir)?;
-        if std::fs::metadata(dir)?.permissions().mode() & 0o077 != 0 {
-            if let Err(e) = std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700)) {
-                tracing::warn!("could not make {} private: {e}", dir.display());
+fn store_secrets(accounts: &[AccountConfig]) {
+    for acc in accounts {
+        if !acc.password.is_empty() {
+            if let Err(err) = secrets::store_password(&acc.email, &acc.password) {
+                tracing::warn!("could not store password for {}: {err}", acc.email);
             }
         }
-        Ok(())
-    }
-    #[cfg(not(unix))]
-    std::fs::create_dir_all(dir)
-}
-
-/// XDG base directories, with one twist: the beta channel running inside its
-/// own Flatpak sandbox (app ID dev.danielmiguelt.Buzon.Beta) would get an empty
-/// `~/.var/app/dev.danielmiguelt.Buzon.Beta` tree of its own — so it redirects to the
-/// STABLE app's tree instead, sharing accounts, settings and the mail cache
-/// with the stable install. The keyring service name is identical across
-/// channels, so credentials are shared through the same redirection-free path.
-/// Outside Flatpak (host builds) both channels already share `~/.config/buzon`
-/// et al., so no redirection is needed or done.
-fn shared_base(own: fn() -> Option<PathBuf>, sub: &str) -> Option<PathBuf> {
-    if cfg!(feature = "beta")
-        && std::env::var("FLATPAK_ID").is_ok_and(|id| id == "dev.danielmiguelt.Buzon.Beta")
-        && stable_data_present()
-    {
-        return Some(
-            dirs::home_dir()?
-                .join(".var/app/dev.danielmiguelt.Buzon")
-                .join(sub),
-        );
-    }
-    own()
-}
-
-/// Whether the shared flatpak directory is actually reachable. Flatpak
-/// silently SKIPS a `--filesystem` grant whose host path doesn't exist, which
-/// left `~/.var/app/dev.danielmiguelt.Buzon` pointing at the sandbox's throwaway
-/// tmpfs on beta-only installs — accounts "saved" there and vanished on quit
-/// (issue #83). The real fix is the manifest's `:create` suffix, which makes
-/// flatpak create the host directory itself — a beta-first install thereby
-/// establishes the standard persistent home a later stable install picks up,
-/// in either install order. This check remains as defence in depth: should
-/// the mount ever be missing anyway (an old manifest, a stripped-down
-/// installation), the beta falls back to its own persistent home rather than
-/// writing into the tmpfs. Decided once at first use, so our own writes
-/// creating the path on the tmpfs mid-session can't flip it.
-fn stable_data_present() -> bool {
-    use std::sync::OnceLock;
-    static PRESENT: OnceLock<bool> = OnceLock::new();
-    *PRESENT.get_or_init(|| {
-        dirs::home_dir()
-            .map(|h| h.join(".var/app/dev.danielmiguelt.Buzon").is_dir())
-            .unwrap_or(false)
-    })
-}
-
-pub(crate) fn config_base() -> Option<PathBuf> {
-    shared_base(dirs::config_dir, "config")
-}
-
-pub(crate) fn cache_base() -> Option<PathBuf> {
-    shared_base(dirs::cache_dir, "cache")
-}
-
-pub(crate) fn data_base() -> Option<PathBuf> {
-    shared_base(dirs::data_dir, "data")
-}
-
-/// Write a settings file readable by the owner only (for modules outside
-/// this one that keep their own file, like `cloud.toml`).
-pub(crate) fn write_private_file(path: &std::path::Path, contents: &str) -> std::io::Result<()> {
-    write_private(path, contents)
-}
-
-/// A file in Buzón's own config directory, `~/.config/buzon/`.
-pub(crate) fn config_file(name: &str) -> Option<PathBuf> {
-    Some(config_base()?.join("buzon").join(name))
-}
-
-/// A settings file parsed, or `None` when it is missing, unreadable or does
-/// not parse.
-pub(crate) fn read_toml<T: serde::de::DeserializeOwned>(path: Option<PathBuf>) -> Option<T> {
-    let text = std::fs::read_to_string(path?).ok()?;
-    toml::from_str(&text).ok()
-}
-
-/// Writes a settings file only its owner can read, logging a failure as
-/// "could not save `what`". `make_dir` creates the config directory first;
-/// filters.toml, smart_folders.toml, tags.toml and cloud.toml are written
-/// without it.
-pub(crate) fn save_private_toml<T: serde::Serialize>(
-    path: Option<PathBuf>,
-    value: &T,
-    what: &str,
-    make_dir: bool,
-) {
-    let Some(path) = path else { return };
-    if make_dir {
-        if let Some(dir) = path.parent() {
-            let _ = std::fs::create_dir_all(dir);
-        }
-    }
-    match toml::to_string_pretty(value) {
-        Ok(toml) => {
-            if let Err(e) = replace_file(&path, |tmp| write_private(tmp, &toml)) {
-                tracing::warn!("could not save {what}: {e}");
+        if acc.smtp_separate && !acc.smtp_password.is_empty() {
+            if let Err(err) = secrets::store_smtp_password(&acc.email, &acc.smtp_password) {
+                tracing::warn!("could not store SMTP password for {}: {err}", acc.email);
             }
         }
-        Err(e) => tracing::warn!("could not serialize {what}: {e}"),
+        for alias in &acc.aliases {
+            if alias.has_own_smtp() && !alias.smtp_password.is_empty() {
+                let addr = alias.address();
+                if let Err(err) =
+                    secrets::store_alias_smtp_password(&acc.email, &addr, &alias.smtp_password)
+                {
+                    tracing::warn!(
+                        "could not store alias SMTP password for {} ({addr}): {err}",
+                        acc.email
+                    );
+                }
+            }
+        }
+        if !acc.oauth_refresh.is_empty() {
+            if let Err(err) = secrets::store_oauth_refresh(&acc.email, &acc.oauth_refresh) {
+                tracing::warn!("could not store OAuth token for {}: {err}", acc.email);
+            }
+        }
     }
 }
 
-/// Write `path` through a file beside it that is then renamed over it, so
-/// the file is never seen half written (#642). Written in place, a logout
-/// that killed Buzón mid-write, or another thread reading at that moment,
-/// found it empty: every remembered setting fell back to its default, and
-/// the next save wrote the defaults back. A link is followed, so a config
-/// directory kept as links into a dotfiles tree stays that way.
-pub(crate) fn replace_file(
-    path: &std::path::Path,
-    write: impl FnOnce(&std::path::Path) -> std::io::Result<()>,
-) -> std::io::Result<()> {
-    use std::sync::atomic::{AtomicU32, Ordering};
-    static SERIAL: AtomicU32 = AtomicU32::new(0);
-    let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-    let name = path
-        .file_name()
-        .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_default();
-    // Unique per writer: two threads may save the same file at once.
-    let tmp = path.with_file_name(format!(
-        ".{name}.{}-{}.tmp",
-        std::process::id(),
-        SERIAL.fetch_add(1, Ordering::Relaxed)
-    ));
-    let done = write(&tmp).and_then(|()| std::fs::rename(&tmp, &path));
-    if done.is_err() {
-        let _ = std::fs::remove_file(&tmp);
+/// Persist accounts to `accounts.toml`, prune orphaned avatars, and queue keyring writes.
+pub(crate) fn save(accounts: &[AccountConfig]) -> std::io::Result<()> {
+    write_config(accounts)?;
+    prune_avatars(accounts);
+    let owned = accounts.to_vec();
+    secrets::keyring_later(move || store_secrets(&owned));
+    Ok(())
+}
+
+/// Export all settings, cloud accounts, and personal spell words as a TOML bundle.
+pub(crate) fn export_bundle() -> Result<String, String> {
+    let cloud = Some(crate::services::cloud::load_accounts());
+    let words = crate::desktop::spell::all_personal_words();
+    let spell_words = (!words.is_empty()).then_some(words);
+    buzon_config::bundle::export_bundle_with(cloud, spell_words)
+}
+
+/// Import a TOML settings bundle, persisting accounts (with keyring), cloud accounts, and spell words.
+pub(crate) fn import_bundle(text: &str) -> Result<usize, String> {
+    buzon_config::bundle::import_bundle_with::<crate::services::cloud::CloudAccount>(
+        text,
+        save,
+        crate::services::cloud::save_accounts,
+        crate::desktop::spell::merge_personal_words,
+    )
+}
+
+/// Load the filter-forwarding deduplication log at the app's current clock time.
+pub(crate) fn load_forwarded_log() -> ForwardedLog {
+    ForwardedLog::load_at(crate::datefmt::now())
+}
+
+/// Record a filter-forwarded message at the app's current clock time.
+pub(crate) fn record_forwarded(log: &mut ForwardedLog, key: String, date: i64, state: Forwarded) {
+    log.record_at(key, date, state, crate::datefmt::now());
+}
+
+/// Localized label for [`FolderSort`].
+pub(crate) fn folder_sort_label(sort: FolderSort) -> String {
+    match sort {
+        FolderSort::Custom => i18n("Custom Order"),
+        FolderSort::NameAsc => i18n("Name (A to Z)"),
+        FolderSort::NameDesc => i18n("Name (Z to A)"),
+        FolderSort::Path => i18n("Full Path"),
     }
-    done
 }
 
-/// Writes a settings file with the mode the umask gives, quietly: these
-/// files (window size, pane sizes, toolbar layout and the like) are best
-/// effort.
-fn save_plain_toml<T: serde::Serialize>(path: Option<PathBuf>, value: &T) {
-    let Some(path) = path else { return };
-    if let Some(dir) = path.parent() {
-        let _ = std::fs::create_dir_all(dir);
-    }
-    if let Ok(toml) = toml::to_string_pretty(value) {
-        let _ = replace_file(&path, |tmp| std::fs::write(tmp, &toml));
+/// Localized label for [`OfflineMail`].
+pub(crate) fn offline_mail_label(offline: OfflineMail) -> String {
+    match offline {
+        OfflineMail::Newest => i18n("Newest messages"),
+        OfflineMail::Week => i18n("Last week"),
+        OfflineMail::Month => i18n("Last month"),
+        OfflineMail::Year => i18n("Last year"),
+        OfflineMail::All => i18n("All mail"),
     }
 }
 
-// serde helpers shared by the files' structs.
-
-fn is_false(b: &bool) -> bool {
-    !*b
+/// Localized label for [`ReplyCopies`].
+pub(crate) fn reply_copies_label(copies: ReplyCopies) -> String {
+    match copies {
+        ReplyCopies::WithSent => i18n("With sent mail"),
+        ReplyCopies::Original => i18n("Folder of the original"),
+        ReplyCopies::OriginalNotInbox => i18n("Folder of the original, not the Inbox"),
+    }
 }
 
-/// The default of the switches that start on.
-fn default_on() -> bool {
-    true
+/// True when `kinds` includes `kind`.
+pub(crate) fn unified_kinds_has(kinds: UnifiedKinds, kind: FolderKind) -> bool {
+    kinds.has_kind(kind)
 }
 
-fn is_zero(v: &u32) -> bool {
-    *v == 0
+/// Enabled unified [`FolderKind`] values in sidebar order.
+pub(crate) fn unified_kinds_listed(kinds: UnifiedKinds) -> Vec<FolderKind> {
+    kinds.listed_kinds()
 }
 
-fn is_true(b: &bool) -> bool {
-    *b
+/// True when `chips` enables an unread chip for `kind`.
+pub(crate) fn unified_chips_has(chips: UnifiedChips, kind: FolderKind) -> bool {
+    chips.has_kind(kind)
+}
+
+/// True when `fold` collapses unified `kind` in rail mode.
+pub(crate) fn rail_fold_kind(fold: RailFold, kind: FolderKind) -> bool {
+    fold.folds_folder_kind(kind)
+}
+
+/// Map a [`SmartFolderKind`] to its [`FolderKind`].
+pub(crate) fn smart_folder_kind(kind: SmartFolderKind) -> FolderKind {
+    kind.folder_kind()
+}
+
+/// True when `grant` permits assistant access to folder `path` of role `kind`.
+pub(crate) fn folder_allowed(grant: &AccountGrant, path: &str, kind: FolderKind) -> bool {
+    grant.folder_allowed_kind(path, kind)
+}
+
+/// True when `full` assistant access covers `kind` automatically.
+pub(crate) fn full_covers(kind: FolderKind) -> bool {
+    AccountGrant::full_covers_kind(kind)
+}
+
+// Keep `xtr` extracting static English column and toolbar labels stored in `buzon-config`.
+#[allow(dead_code)]
+fn _pot_markers() -> [&'static str; 23] {
+    [
+        i18n_noop("Star"),
+        i18n_noop("Replied"),
+        i18n_noop("Sender"),
+        i18n_noop("Recipients"),
+        i18n_noop("Correspondents"),
+        i18n_noop("Subject"),
+        i18n_noop("Tags"),
+        i18n_noop("Attachment"),
+        i18n_noop("Importance"),
+        i18n_noop("Account"),
+        i18n_noop("Due Date"),
+        i18n_noop("Date"),
+        i18n_noop("Reply"),
+        i18n_noop("Reply All"),
+        i18n_noop("Forward"),
+        i18n_noop("Archive"),
+        i18n_noop("Snooze"),
+        i18n_noop("Delete"),
+        i18n_noop("Spam"),
+        i18n_noop("Read/Unread"),
+        i18n_noop("Move To"),
+        i18n_noop("Find"),
+        i18n_noop("Print"),
+    ]
 }

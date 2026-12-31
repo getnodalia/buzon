@@ -642,7 +642,7 @@ impl AccountsWindow {
         self.apply_provider(widgets);
         // Label mirrors the email until customized.
         self.label_synced = acc.email.clone();
-        let (signatures, default) = acc.signature_set();
+        let (signatures, default) = crate::config::signature_set(&acc);
         self.load_signatures(widgets, signatures, default);
         self.fill_face(widgets, &acc);
         show_goa_state(widgets, &acc);

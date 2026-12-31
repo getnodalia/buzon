@@ -88,7 +88,8 @@ impl AppModel {
         let listed = match view {
             UnifiedView::Kind(FolderKind::Inbox) => self.unified_inboxes_shown(),
             UnifiedView::Kind(kind) => {
-                self.multi_account() && self.unified_kinds_listed().has(kind)
+                self.multi_account()
+                    && crate::config::unified_kinds_has(self.unified_kinds_listed(), kind)
             }
             UnifiedView::Filtered => self.filtered_shown(),
             UnifiedView::Favorites => {

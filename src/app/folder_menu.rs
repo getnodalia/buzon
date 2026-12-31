@@ -97,7 +97,7 @@ impl AppModel {
         let Some(h) = self.hierarchy_for_change(account_id) else {
             return;
         };
-        let leaf = match h.leaf_for(&new_name) {
+        let leaf = match crate::models::leaf_for(&h, &new_name) {
             Ok(leaf) => leaf,
             Err(why) => return self.notice_error(why),
         };
@@ -263,7 +263,7 @@ impl AppModel {
                 // Encoded as the account names folders: modified UTF-7 on
                 // IMAP (issue #1, in the other direction), the delimiter
                 // refused where a name can't hold it (#554).
-                let leaf = match h.leaf_for(&name) {
+                let leaf = match crate::models::leaf_for(&h, &name) {
                     Ok(leaf) => leaf,
                     Err(why) => return self.notice_error(why),
                 };

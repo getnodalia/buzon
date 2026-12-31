@@ -315,7 +315,7 @@ impl Mail {
         let mut out = Vec::new();
         for a in accounts {
             for f in cache.load_folders(a.id) {
-                if !a.grant.folder_allowed(&f.path, f.kind) {
+                if !crate::config::folder_allowed(&a.grant, &f.path, f.kind) {
                     continue;
                 }
                 out.push(FolderOut {
@@ -436,7 +436,7 @@ impl Mail {
                 args.folder.unwrap_or_default()
             ));
         }
-        let hits = cache.find_messages(&scopes, &query, limit, offset);
+        let hits = crate::cache::find_messages(&cache, &scopes, &query, limit, offset);
         let out: Vec<SummaryOut> = hits
             .into_iter()
             .filter_map(|(account_id, path, m)| {
@@ -618,7 +618,7 @@ impl Mail {
         // rows would be another account's: see `MailScope::shared_paths`.
         let folders = cache.load_folders(account.id);
         let folder = folders.iter().find(|f| f.path == path).ok_or_else(gone)?;
-        if !account.grant.folder_allowed(path, folder.kind) {
+        if !crate::config::folder_allowed(&account.grant, path, folder.kind) {
             return Err(gone());
         }
         let message = cache.message_at(account.id, path, uid).ok_or_else(gone)?;
@@ -809,7 +809,7 @@ pub(super) fn resolve_folder(cache: &Cache, account: &Account, folder: &str) -> 
     let folders: Vec<_> = cache
         .load_folders(account.id)
         .into_iter()
-        .filter(|f| account.grant.folder_allowed(&f.path, f.kind))
+        .filter(|f| crate::config::folder_allowed(&account.grant, &f.path, f.kind))
         .collect();
     if let Some(f) = folders.iter().find(|f| f.path == folder) {
         return Some(Target::Path(f.path.clone()));
@@ -836,7 +836,7 @@ pub(super) fn shared_paths(cache: &Cache, account: &Account) -> Vec<String> {
     cache
         .load_folders(account.id)
         .into_iter()
-        .filter(|f| account.grant.folder_allowed(&f.path, f.kind))
+        .filter(|f| crate::config::folder_allowed(&account.grant, &f.path, f.kind))
         .map(|f| f.path)
         .collect()
 }

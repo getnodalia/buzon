@@ -1,0 +1,21 @@
+[package]
+name = "buzon-graph"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Pure-Rust Microsoft Graph Mail v1.0 protocol client, sync planner, and search helpers for Buzón"
+
+[dependencies]
+buzon-cache = { path = "../buzon-cache" }
+buzon-config = { path = "../buzon-config" }
+buzon-formats = { path = "../buzon-formats" }
+buzon-mail-io = { path = "../buzon-mail-io" }
+buzon-models = { path = "../buzon-models" }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "time", "rt"] }
+tracing = "0.1"
+ureq = { version = "2", features = ["json"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

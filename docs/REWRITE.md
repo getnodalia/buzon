@@ -71,6 +71,24 @@ Steps 5 and 6 are new screens written directly with Nodalia Design widgets.
 | Links without trackers and redirectors | `buzon-formats::link_clean` | RFC 3986 and the trackers' own parameter names |
 | Addresses written out in text, in Markdown messages | `buzon-formats::find_urls` | Behaviour of the app |
 | Unfolding header values | `buzon-formats::header_value` | RFC 5322 §2.2.3 |
+| Reply attribution templates | `buzon-formats::attribution` | Behaviour of the app |
+| Sensitivity labels (`msip_labels` and `Sensitivity`) | `buzon-formats::sensitivity` | Microsoft Purview, RFC 2156 |
+| Mail merge CSV parsing, placeholders and draft stand-ins | `buzon-formats::merge` | RFC 4180, RFC 5322 |
+| Markdown rendering, HTML-to-Markdown and outgoing sanitization | `buzon-formats::markdown` | CommonMark, GFM, HTML |
+| Quoting replies and forwards, plain-text detection | `buzon-formats::quote` | HTML, CSS inline styling |
+| Reader View HTML normalization and block extraction | `buzon-formats::reader` | HTML |
+| Mailing-list unsubscribe detection | `buzon-formats::unsubscribe` | RFC 2369, RFC 8058 |
+| Meeting invitation parsing and iTIP replies | `buzon-formats::invite` | RFC 5545, RFC 5546 |
+| Sender verification and provider vouching | `buzon-formats::verify` | RFC 8601, RFC 8058 §4 |
+| OpenPGP detection, protected headers, Autocrypt and GnuPG status/keyring parsing | `buzon-formats::pgp` | RFC 3156, RFC 9788, Autocrypt |
+| Accounts, preferences, filters, smart folders, tags, focus mode, state, toolbar, window, remembered lists and settings bundles | `buzon-config` | TOML 1.0, `~/.config/buzon` schemas |
+| Domain models (accounts, folders, hierarchy, messages, attachments, outbox, receipts, verdicts) | `buzon-models` | Behaviour of the app, RFC 3501 / RFC 5545 / stored enum codes |
+| Local SQLite/SQLCipher 4 cache, migrations (v0–v24), FTS5 body index, threading, outbox, offline retention, gallery, address history, assistant scoped search and smart scans | `buzon-cache` | SQLite 3 / SQLCipher 4, FTS5, `~/.local/share/buzon/cache.db` schema (also fixes empty-`keep` SQL syntax bug in `remove_downloaded_sparing`) |
+| Outgoing RFC 5322/MIME composition, recipient parsing, OpenPGP/MIME wrapping, Maildir++ local storage & importer, POP3/STLS wire client, TLS helpers and SipHash-1-3 UID derivation | `buzon-mail-io` | RFC 5322, RFC 2046, RFC 3156, RFC 8098, RFC 9788, RFC 1939, RFC 2595, Maildir++ |
+| Contacts domain, vCard 2.1/3.0/4.0 parsing & patching, local SQLite address book (`local_contacts.db`), read-only EDS SQLite reader, background photo index, `contacts.toml` source switches, CardDAV/LDAP `.source` INI codecs and Microsoft Graph directory client | `buzon-contacts` | RFC 2426, RFC 6350, RFC 2045, GKeyFile `.source` format, Microsoft Graph v1.0 |
+| Microsoft Graph Mail v1.0 protocol client, HTTP Retry-After backoff, folder tree & well-known role probing, message/MAPI-verb/due-date parsing, incremental backfill planner and KQL search | `buzon-graph` | Microsoft Graph Mail REST API v1.0, MAPI extended properties |
+| JMAP protocol client, auth-preserving session discovery, batched RPC, blob upload/download, RFC 9425 quota, mailbox hierarchy, `queryState`-guarded backfill, `EmailSubmission/set` with rollback, SSE EventSource push and search | `buzon-jmap` | RFC 8620, RFC 8621, RFC 9425 |
+| Translations: the language, the lookups and the writing direction | `buzon-i18n` | GNU gettext manual, behaviour of the app |
 
 ## Parity checklist
 

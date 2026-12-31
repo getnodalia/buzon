@@ -136,7 +136,7 @@ impl AppModel {
         sources: Vec<Source>,
         sender: &ComponentSender<Self>,
     ) {
-        let body = crate::mail::quote::message_text(&m.body);
+        let body = buzon_formats::quote::message_text(&m.body);
         let notes = format!("{}\n\n{}", sender_lines(m), body.trim());
         let start = crate::ui::calendar_item::Start {
             kind,

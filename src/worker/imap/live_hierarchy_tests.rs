@@ -56,7 +56,7 @@ fn live_folders_go_where_the_server_puts_them() {
             fs.iter().map(|f| (f.path.clone(), f.childless)).collect()
         };
         let mut top = h
-            .child("", &h.leaf_for("h554 Café").unwrap())
+            .child("", &crate::models::leaf_for(&h, "h554 Café").unwrap())
             .expect("a top-level path");
         // As the worker does: a server that didn't say where its folders go
         // and refuses this one at the top takes it inside the Inbox.
@@ -97,7 +97,9 @@ fn live_folders_go_where_the_server_puts_them() {
         let child = h
             .child(
                 &top,
-                &h.leaf_for("v1.2").or_else(|_| h.leaf_for("v1_2")).unwrap(),
+                &crate::models::leaf_for(&h, "v1.2")
+                    .or_else(|_| crate::models::leaf_for(&h, "v1_2"))
+                    .unwrap(),
             )
             .unwrap();
         create_folder(&mut sess, &child)
@@ -110,7 +112,9 @@ fn live_folders_go_where_the_server_puts_them() {
         assert_eq!(h.parent(&child), top);
 
         // Out to the top under a new name, as a drag and a rename do.
-        let moved = h.child("", &h.leaf_for("h554 moved").unwrap()).unwrap();
+        let moved = h
+            .child("", &crate::models::leaf_for(&h, "h554 moved").unwrap())
+            .unwrap();
         rename_folder(&mut sess, &child, &moved)
             .await
             .expect("move to top");
