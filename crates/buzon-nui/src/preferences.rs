@@ -25,6 +25,22 @@ pub struct Page {
     pub icon: Icon,
 }
 
+/// A line of the list of pages.
+pub enum Nav<'a> {
+    Heading(&'a str),
+    Page { id: u64, name: &'a str, icon: Icon },
+}
+
+impl<'a> Nav<'a> {
+    fn page(page: &'a Page) -> Self {
+        Self::Page {
+            id: page.id,
+            name: &page.name,
+            icon: page.icon,
+        }
+    }
+}
+
 pub struct Model {
     /// "Preferences", or the name of the account being set up.
     pub title: String,
@@ -99,53 +115,12 @@ pub fn show(ui: &mut Ui, look: &Look, model: &mut Model) -> Outcome {
         pos2(nav.left() + 10.0, field.bottom() + 10.0),
         pos2(nav.right() - 10.0, nav.bottom() - 8.0),
     );
+    let entries: Vec<Nav> = model.pages.iter().map(Nav::page).collect();
     ui.scope_builder(UiBuilder::new().id_salt("pages").max_rect(list), |ui| {
         ui.set_clip_rect(list);
-        ScrollArea::vertical().show(ui, |ui| {
-            ui.spacing_mut().item_spacing.y = 1.0;
-            for page in &model.pages {
-                let (rect, response) =
-                    ui.allocate_exact_size(vec2(ui.available_width(), 32.0), Sense::click());
-                let chosen = page.id == model.current;
-                response
-                    .widget_info(|| WidgetInfo::selected(Role::Button, true, chosen, &page.name));
-                if chosen {
-                    ui.painter()
-                        .rect_filled(rect, CornerRadius::same(16), look.paper);
-                } else if response.hovered() {
-                    ui.painter().rect_filled(
-                        rect,
-                        CornerRadius::same(16),
-                        look.window.lerp_to_gamma(look.ink, 0.06),
-                    );
-                }
-                let y = rect.center().y;
-                let ink = if chosen { look.accent } else { look.quiet };
-                icon(
-                    ui.painter(),
-                    pos2(rect.left() + 18.0, y),
-                    16.0,
-                    page.icon,
-                    ink,
-                );
-                let font = if chosen {
-                    look.medium(13.5)
-                } else {
-                    look.regular(13.5)
-                };
-                text(
-                    ui,
-                    pos2(rect.left() + 36.0, y),
-                    &page.name,
-                    font,
-                    look.ink,
-                    rect.width() - 42.0,
-                );
-                if response.on_hover_cursor(CursorIcon::PointingHand).clicked() {
-                    outcome.page = Some(page.id);
-                }
-            }
-        });
+        if let Some(page) = page_list(ui, look, &entries, model.current) {
+            outcome.page = Some(page);
+        }
     });
 
     if icon_button(
@@ -193,4 +168,78 @@ pub fn show(ui: &mut Ui, look: &Look, model: &mut Model) -> Outcome {
         },
     );
     outcome
+}
+
+/// The pages, under their headings, with `current` marked. Returns the one picked.
+pub fn page_list(ui: &mut Ui, look: &Look, entries: &[Nav<'_>], current: u64) -> Option<u64> {
+    let mut picked = None;
+    ScrollArea::vertical()
+        .auto_shrink([false, false])
+        .show(ui, |ui| {
+            ui.spacing_mut().item_spacing.y = 1.0;
+            for entry in entries {
+                match *entry {
+                    Nav::Heading(words) => {
+                        let (rect, _) = ui
+                            .allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::hover());
+                        text(
+                            ui,
+                            pos2(rect.left() + 10.0, rect.bottom() - 12.0),
+                            words,
+                            look.medium(12.0),
+                            look.quiet,
+                            rect.width() - 16.0,
+                        );
+                    }
+                    Nav::Page {
+                        id,
+                        name,
+                        icon: drawing,
+                    } => {
+                        if page_row(ui, look, name, drawing, id == current) {
+                            picked = Some(id);
+                        }
+                    }
+                }
+            }
+        });
+    picked
+}
+
+fn page_row(ui: &mut Ui, look: &Look, name: &str, drawing: Icon, chosen: bool) -> bool {
+    let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 32.0), Sense::click());
+    response.widget_info(|| WidgetInfo::selected(Role::Button, true, chosen, name));
+    if chosen {
+        ui.painter()
+            .rect_filled(rect, CornerRadius::same(16), look.paper);
+    } else if response.hovered() || response.has_focus() {
+        ui.painter().rect_filled(
+            rect,
+            CornerRadius::same(16),
+            look.window.lerp_to_gamma(look.ink, 0.06),
+        );
+    }
+    let y = rect.center().y;
+    let ink = if chosen { look.accent } else { look.quiet };
+    icon(
+        ui.painter(),
+        pos2(rect.left() + 18.0, y),
+        16.0,
+        drawing,
+        ink,
+    );
+    let font = if chosen {
+        look.medium(13.5)
+    } else {
+        look.regular(13.5)
+    };
+    text(
+        ui,
+        pos2(rect.left() + 36.0, y),
+        name,
+        font,
+        look.ink,
+        rect.width() - 42.0,
+    );
+    response.on_hover_cursor(CursorIcon::PointingHand).clicked()
 }

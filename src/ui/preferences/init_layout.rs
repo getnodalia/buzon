@@ -113,6 +113,9 @@ impl Preferences {
         root: &ndl::Window,
     ) {
         self.side_list = Some(widgets.side_list.clone());
+        if crate::ui::nui::wanted() {
+            super::nui::add_side_list(&widgets.side_scroller, &widgets.side_list);
+        }
         self.search = Some(SettingsSearch::build(
             &widgets.side_toolbar,
             &widgets.side_header,
