@@ -84,6 +84,13 @@ fn offline_text() -> String {
     i18n("no network connection")
 }
 
+/// Keep the remote mailbox usable when local storage is unavailable.
+fn open_worker_cache() -> Option<buzon_cache::Cache> {
+    buzon_cache::Cache::open()
+        .inspect_err(|_| tracing::warn!("mail cache unavailable"))
+        .ok()
+}
+
 /// Run blocking work (an HTTP request, a cache query) off the async
 /// threads; a task that panicked reads as an error.
 async fn blocking<T: Send + 'static>(

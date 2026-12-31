@@ -357,6 +357,7 @@ dependencies = [
  "buzon-contacts",
  "buzon-formats",
  "buzon-graph",
+ "buzon-i18n",
  "buzon-jmap",
  "buzon-mail-io",
  "buzon-models",
@@ -368,7 +369,6 @@ dependencies = [
  "flate2",
  "futures",
  "getrandom 0.4.3",
- "gettext-rs",
  "gio-unix",
  "glib-build-tools",
  "gtk4",
@@ -488,6 +488,13 @@ dependencies = [
  "tokio",
  "tracing",
  "ureq 2.12.1",
+]
+
+[[package]]
+name = "buzon-i18n"
+version = "0.1.0"
+dependencies = [
+ "gettext-rs",
 ]
 
 [[package]]

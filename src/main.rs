@@ -15,7 +15,6 @@ mod config;
 mod contacts;
 mod datefmt;
 mod desktop;
-mod i18n;
 mod mail;
 mod mcp;
 mod models;
@@ -26,6 +25,9 @@ mod ui;
 mod worker;
 
 use relm4::RelmApp;
+
+// The rest of the program reaches the translations as `crate::i18n`.
+use buzon_i18n as i18n;
 
 use crate::app::AppModel;
 pub(crate) use crate::desktop::single_instance::primary_instance_running;
@@ -110,7 +112,7 @@ fn main() {
 
     // Translations first: the text domain must be bound before any string
     // is shown, and the locale set before GTK sets its own.
-    i18n::init();
+    i18n::init(&config::load_language());
     init_tracing();
 
     // The restart helper (see app_icon.rs) never builds a UI: it waits for
@@ -326,7 +328,7 @@ fn install_startup_handlers(adw_app: &gtk::Application) {
     // GTK's own init (the startup class handler runs first) and before
     // relm4's startup handler builds any window.
     adw_app.connect_startup(|_| {
-        if i18n::ui_is_rtl() {
+        if i18n::ui_is_rtl(&config::load_language()) {
             gtk::Widget::set_default_direction(gtk::TextDirection::Rtl);
         }
         i18n::set_rtl(gtk::Widget::default_direction() == gtk::TextDirection::Rtl);

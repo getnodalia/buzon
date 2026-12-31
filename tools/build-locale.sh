@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Compile po/<lang>.po into the message catalogues a source-tree run picks
-# up (po/.build/<lang>/LC_MESSAGES/buzon.mo — see src/i18n.rs). Installs
+# up (po/.build/<lang>/LC_MESSAGES/buzon.mo — see crates/buzon-i18n). Installs
 # don't need this: the Flatpak build and the RPM spec compile the same
 # files into their own share/locale.
 #

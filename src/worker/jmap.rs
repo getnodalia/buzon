@@ -71,9 +71,7 @@ pub(super) async fn run_jmap(
     let mut worker = JmapWorker {
         account_id,
         account: account.clone(),
-        cache: Cache::open()
-            .map_err(|e| tracing::warn!("cache unavailable: {e}"))
-            .ok(),
+        cache: super::open_worker_cache(),
         state: JmapState::new(account.folder_roles.clone(), account.hidden_folders.clone()),
         offline: Offline::default(),
         last_auto_empty: None,
