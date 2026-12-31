@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
-//! Where the mail lives, asked in Nodalia UI before an account's form, for
-//! those who ask for it (`BUZON_NUI=1`).
+//! Where the mail lives, asked in Nodalia UI before an account's form.
 //!
 //! It only chooses a provider: the form itself stays GTK, as its password
 //! entries clear what was typed from memory.

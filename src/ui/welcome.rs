@@ -79,7 +79,7 @@ pub(crate) struct WelcomeWidgets {
     /// The manual page's title, which becomes "Add another email account"
     /// once one came in from Online Accounts.
     acct_title: gtk::Label,
-    /// With `BUZON_NUI=1`, the drawn list of providers and the form it
+    /// With Nodalia UI, the drawn list of providers and the form it
     /// stands in front of.
     nui: Option<(gtk::Widget, gtk::Box)>,
     // Online Accounts page.

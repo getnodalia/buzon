@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
-//! The thumbnail wall drawn in Nodalia UI, for those who ask for it
-//! (`BUZON_NUI=1`).
+//! The thumbnail wall drawn in Nodalia UI (see [`crate::ui::nui::wanted`]).
 //!
 //! The GTK grid is still built, unseen: it renders the thumbnails, and every
 //! click here sends what a click there would. The table stays GTK.

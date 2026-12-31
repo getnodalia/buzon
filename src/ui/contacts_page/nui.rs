@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
-//! The address book's list drawn in Nodalia UI, for those who ask for it
-//! (`BUZON_NUI=1`).
+//! The address book's list drawn in Nodalia UI (see [`crate::ui::nui::wanted`]).
 //!
 //! It shows the page's own store and picks lines in its own selection, so the
 //! card at the right, the bulk actions, the menus and dragging to the sidebar

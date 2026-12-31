@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
-//! What surrounds the message in the reading pane, drawn in Nodalia UI for
-//! those who ask for it (`BUZON_NUI=1`): the warnings and the subject above
-//! it, the reply bar below it and the pane with nothing open. The message
-//! itself stays in the web view, and the find bar stays GTK's.
+//! What surrounds the message in the reading pane, drawn in Nodalia UI: the
+//! warnings and the subject above it, the reply bar below it and the pane with
+//! nothing open. The message itself stays in the web view, and the find bar
+//! stays GTK's.
 
 use std::cell::RefCell;
 use std::rc::Rc;

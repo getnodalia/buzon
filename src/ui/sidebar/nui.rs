@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
-//! The sidebar drawn in Nodalia UI, for those who ask for it (`BUZON_NUI=1`).
+//! The sidebar drawn in Nodalia UI (see [`crate::ui::nui::wanted`]).
 //!
 //! The GTK rows go on being built underneath and this reads the same state they
 //! are built from, sending the same messages, so what a click does is one thing

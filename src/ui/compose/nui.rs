@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
-//! The bar under the message drawn in Nodalia UI, for those who ask for it
-//! (`BUZON_NUI=1`): sending, attaching and signing.
+//! The bar under the message drawn in Nodalia UI: sending, attaching and signing.
 //!
 //! The fields and the editor stay GTK, so what is typed stays in GTK's hands.
 //! Each button sends what the header's button did.

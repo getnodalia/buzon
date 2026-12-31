@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
-//! The list of categories drawn in Nodalia UI, for those who ask for it
-//! (`BUZON_NUI=1`).
+//! The list of categories drawn in Nodalia UI (see [`crate::ui::nui::wanted`]).
 //!
 //! It picks rows in the GTK list, unseen, so asking before an open editor is
 //! left, the search and the narrow window work as they do there. The pages

@@ -559,6 +559,25 @@ fn cursor_name(cursor: egui::CursorIcon) -> &'static str {
 
 /// The painter of the context that is current, which is the area's while it renders. GTK loads
 /// OpenGL through libepoxy, so the functions are asked of it.
+/// Whether a surface could draw here: an OpenGL context can be had and egui's
+/// painter made in it.
+pub(super) fn opengl_works() -> bool {
+    let context = gdk::Display::default()
+        .ok_or_else(|| "no display".to_string())
+        .and_then(|d| d.create_gl_context().map_err(|e| e.to_string()))
+        .and_then(|c| c.realize().map(|_| c).map_err(|e| e.to_string()));
+    let works = context.and_then(|context| {
+        context.make_current();
+        let made = make_painter().map(|mut painter| painter.destroy());
+        gdk::GLContext::clear_current();
+        made
+    });
+    if let Err(why) = &works {
+        tracing::warn!("no OpenGL for Nodalia UI, keeping the GTK interface: {why}");
+    }
+    works.is_ok()
+}
+
 fn make_painter() -> Result<egui_glow::Painter, String> {
     thread_local! {
         static EPOXY: Option<libloading::Library> = {

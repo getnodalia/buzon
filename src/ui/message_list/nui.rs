@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Daniel Miguel Tejedor
 
-//! The rows of the message list drawn in Nodalia UI, for those who ask for it
-//! (`BUZON_NUI=1`).
+//! The rows of the message list drawn in Nodalia UI (see [`crate::ui::nui::wanted`]).
 //!
 //! It shows the list's own model and picks rows in its own selection, so the
 //! reader, the bulk bar, the menus and the keys work as with the GTK rows. The

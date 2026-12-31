@@ -5,14 +5,40 @@
 
 mod surface;
 
+use std::sync::OnceLock;
+
 use buzon_nui::look::Look;
 use ndl::prelude::*;
 
 pub(crate) use surface::Surface;
 
-/// Whether the person asked for the new interface.
+/// Whether to draw the interface with Nodalia UI, settled once per run.
+///
+/// It is, unless the desktop can't give it OpenGL or a screen reader is on,
+/// which reads the GTK widgets and not what is drawn: then the GTK interface
+/// stands. `BUZON_NUI=0` asks for that one, and `BUZON_NUI=1` for this one
+/// whatever the screen reader says.
 pub(crate) fn wanted() -> bool {
-    std::env::var_os("BUZON_NUI").is_some_and(|v| v == "1")
+    static WANTED: OnceLock<bool> = OnceLock::new();
+    *WANTED.get_or_init(|| {
+        let asked = std::env::var("BUZON_NUI").ok();
+        match asked.as_deref() {
+            Some("0") => false,
+            Some("1") => surface::opengl_works(),
+            _ => !screen_reader() && surface::opengl_works(),
+        }
+    })
+}
+
+/// Whether the desktop says a screen reader is running.
+fn screen_reader() -> bool {
+    use gtk::gio;
+    const SCHEMA: &str = "org.gnome.desktop.a11y.applications";
+    // Asking for settings with no schema installed ends the program.
+    gio::SettingsSchemaSource::default()
+        .and_then(|source| source.lookup(SCHEMA, true))
+        .is_some_and(|schema| schema.has_key("screen-reader-enabled"))
+        && gio::Settings::new(SCHEMA).boolean("screen-reader-enabled")
 }
 
 /// The look a surface draws with, made anew when the desktop's changes.
