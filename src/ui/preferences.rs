@@ -26,6 +26,7 @@ mod init_message_rows;
 mod init_rows;
 mod messages;
 mod navigation;
+mod nui;
 mod pages;
 mod reading;
 mod rows;

@@ -217,6 +217,12 @@ pub(super) fn thumb_cache_key(data: &[u8]) -> u64 {
     h.finish()
 }
 
+/// What the cache holds under `key` (see [`thumb_cache_key`]): `None` while a
+/// render has not landed, `Some(None)` when there is no picture to be had.
+pub(super) fn cached_thumbnail(key: u64) -> Option<Option<gdk::Texture>> {
+    THUMB_CACHE.with(|c| c.borrow().get(&key).cloned())
+}
+
 /// A grid-cell thumbnail for any attachment type that has one — a decoded
 /// image or a PDF's first page — answered from the render cache, or `Pending`
 /// until a worker produces it.

@@ -288,6 +288,7 @@ impl SimpleComponent for AppModel {
                         #[name = "sidebar_header"]
                         add_top_bar = &ndl::HeaderBar {
                             add_css_class: "flat",
+                            add_css_class: "sidebar-header",
                             // The window's buttons belong to the pane at its edge.
                             set_show_end_title_buttons: false,
                             #[wrap(Some)]
@@ -934,6 +935,9 @@ impl SimpleComponent for AppModel {
         model.init_window_size(&root, &widgets, &sender);
         model.init_hover_peek(&widgets, &sender);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
+        if crate::ui::nui::wanted() {
+            widgets.sidebar_split.add_css_class("nui-sidebar");
+        }
         model.peek_split = Some(widgets.peek_split.clone());
         model.app_title = Some(widgets.app_title.clone());
         model.sidebar_header = Some(widgets.sidebar_header.clone());

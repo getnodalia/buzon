@@ -20,6 +20,7 @@ mod cell;
 mod items;
 mod labels;
 mod msg;
+mod nui;
 mod ratio_box;
 mod scope;
 mod table;
@@ -27,14 +28,15 @@ mod update;
 
 use cell::build_cell;
 pub(crate) use cell::{deleting_label, deleting_over, deleting_veil, fade_out};
-use labels::{caption, column_header, count_text, scan_text};
+use labels::{caption, column_header, count_text, scan_text, type_names};
 use msg::key_of;
 pub(crate) use msg::{FileKey, GalleryInput, GalleryOutput, GalleryRequest};
 
 use crate::ui::attachment_io::open_bytes;
 use crate::ui::thumbnails::{
-    icon_color_class, icon_for, is_pdf_name, lightbox_pdf_texture, spawn_thumbnail_render,
-    texture_from, thumb_cache_key, thumbnail_spinner, thumbnail_texture, Thumbnail, PDF_PREVIEWS,
+    cached_thumbnail, icon_color_class, icon_for, is_pdf_name, lightbox_pdf_texture,
+    spawn_thumbnail_render, texture_from, thumb_cache_key, thumbnail_spinner, thumbnail_texture,
+    Thumbnail, PDF_PREVIEWS,
 };
 use ratio_box::RatioBox;
 pub(crate) use scope::{GalleryAccount, GalleryFolder};
@@ -128,6 +130,8 @@ pub(crate) struct AttachmentsGallery {
     /// Files being deleted from the server (#289), drawn pale red with
     /// "Deleting…" until the server answers.
     deleting: Vec<FileKey>,
+    /// The grid drawn in Nodalia UI, for those who ask for it.
+    nui: Option<nui::NuiGallery>,
 }
 
 #[relm4::component(pub(crate))]
@@ -162,6 +166,7 @@ impl Component for AttachmentsGallery {
                     },
                 },
 
+                #[name = "pages"]
                 gtk::Stack {
                     set_vexpand: true,
                     #[watch]
@@ -433,18 +438,11 @@ impl Component for AttachmentsGallery {
                         },
                     },
 
+                    #[name = "type_dropdown"]
                     pack_start = &gtk::DropDown {
                         set_tooltip_text: Some(i18n("Show only this type").as_str()),
                         #[wrap(Some)]
-                        set_model = &gtk::StringList::new(&[
-                            i18n("All types").as_str(),
-                            i18n("Images").as_str(),
-                            i18n("PDFs").as_str(),
-                            i18n("Documents").as_str(),
-                            i18n("Archives").as_str(),
-                            i18n("Audio & Video").as_str(),
-                            i18n("Other").as_str(),
-                        ]),
+                        set_model = &gtk::StringList::new(&type_names().each_ref().map(String::as_str)),
                         connect_selected_notify[sender] => move |d| {
                             sender.input(GalleryInput::SetTypeFilter(d.selected()));
                         },
@@ -681,7 +679,7 @@ impl Component for AttachmentsGallery {
         for (id, path, on) in saved_folders {
             overrides.entry(id).or_default().insert(path, on);
         }
-        let model = AttachmentsGallery {
+        let mut model = AttachmentsGallery {
             all_items: Vec::new(),
             total: 0,
             loading_more: false,
@@ -710,6 +708,7 @@ impl Component for AttachmentsGallery {
             account_names: gtk::StringList::new(&[i18n("All accounts").as_str()]),
             root: root.clone().upcast(),
             deleting: Vec::new(),
+            nui: None,
         };
         let flow = &model.flow;
         let table = &model.table;
@@ -740,6 +739,11 @@ impl Component for AttachmentsGallery {
             glib::Propagation::Stop
         });
         root.add_controller(key);
+
+        if crate::ui::nui::wanted() {
+            model.nui = nui::NuiGallery::new(&widgets.pages, &widgets.type_dropdown, &sender);
+            model.refresh_nui(&widgets);
+        }
 
         ComponentParts { model, widgets }
     }
@@ -857,6 +861,7 @@ impl Component for AttachmentsGallery {
             GalleryInput::ShowcaseFolders => self.on_showcase_folders(widgets),
         }
         self.update_view(widgets, sender);
+        self.refresh_nui(widgets);
     }
 }
 

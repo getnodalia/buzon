@@ -80,6 +80,8 @@ pub(crate) enum MessageListInput {
     /// Whether conversation rows may expand into their members in the list
     /// (the row keeps its chip and chevron either way).
     SetThreadExpansion(bool),
+    /// Whether rows are washed with their first tag's colour.
+    SetTagRowTint(bool),
     /// Resolve what deleting the current selection means: a lone selected row
     /// that heads a conversation stands for the whole thread (output
     /// `DeleteThread`); anything else is an ordinary `Bulk` delete.

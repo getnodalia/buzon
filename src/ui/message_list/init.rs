@@ -20,6 +20,7 @@ impl MessageList {
     ) -> Self {
         MessageList {
             list_view,
+            nui: None,
             shared,
             input,
             rebuild_queued: None,

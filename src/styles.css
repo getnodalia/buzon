@@ -1741,6 +1741,19 @@ headerbar box.list-tools.compact button {
   min-height: 42px;
 }
 
+/* In Nodalia UI the fields are lines on the sheet, not a card. */
+.compose-pane.nui .compose-fields {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.compose-pane.nui .compose-fields > * {
+  background: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--ndl-color-border-subtle);
+}
+
 /* To, Cc and Bcc hold each address as a pill. */
 .recipient-pill {
   border-radius: 999px;
@@ -2645,6 +2658,14 @@ ndl-overlay-split-view.mail-islands > .ndl-content-pane {
   background-color: transparent;
   border-radius: 0;
   margin: 0;
+}
+
+/* The sidebar drawn in Nodalia UI sits straight on the window, not on an
+   island of its own. */
+ndl-overlay-split-view.mail-islands.nui-sidebar > .ndl-sidebar-pane,
+ndl-overlay-split-view.mail-islands.nui-sidebar > .ndl-sidebar-pane .sidebar-header {
+  background-color: transparent;
+  box-shadow: none;
 }
 
 .mail-split {

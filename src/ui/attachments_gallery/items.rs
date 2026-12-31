@@ -89,7 +89,7 @@ impl AttachmentsGallery {
         self.request_page(offset, sender);
     }
 
-    fn has_more(&self) -> bool {
+    pub(super) fn has_more(&self) -> bool {
         (self.all_items.len() as u32) < self.total
     }
 
@@ -189,6 +189,9 @@ impl AttachmentsGallery {
             self.rebuild_table(sender);
         } else {
             self.rebuild_grid(sender);
+            if let Some(nui) = &self.nui {
+                nui.rebuild(&self.all_items, &self.deleting);
+            }
         }
     }
 
@@ -354,11 +357,15 @@ impl AttachmentsGallery {
 
         // Anchor on the clicked cell/row itself so the click point (already
         // relative to it) needs no coordinate translation.
-        let source: Option<gtk::Widget> = if self.view_table {
-            self.table.row_at_index(index as i32).map(|r| r.upcast())
-        } else {
-            self.flow.child_at_index(index as i32).map(|c| c.upcast())
-        };
+        let source: Option<gtk::Widget> =
+            if let Some(nui) = self.nui.as_ref().filter(|_| !self.view_table) {
+                // The point is already in the drawn area's own coordinates.
+                Some(nui.widget().clone().upcast())
+            } else if self.view_table {
+                self.table.row_at_index(index as i32).map(|r| r.upcast())
+            } else {
+                self.flow.child_at_index(index as i32).map(|c| c.upcast())
+            };
         show_context_menu(source.as_ref().unwrap_or(&self.root), x, y, sections);
     }
 }

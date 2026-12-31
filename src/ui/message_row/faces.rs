@@ -7,6 +7,8 @@ use super::RowData;
 use gtk::glib;
 use ndl::prelude::*;
 use relm4::prelude::*;
+use std::future::Future;
+use std::pin::Pin;
 use std::rc::Rc;
 
 /// A background face lookup's answer, correlated by sender address (a recycled
@@ -106,56 +108,173 @@ pub(super) fn first_recipient_addr(to: &str) -> Option<String> {
     (!addr.is_empty()).then(|| addr.to_string())
 }
 
-impl Row {
-    /// The row's name line: the sender — or, in a Sent folder, who the
-    /// message went to, since every sender there is you (#27).
-    pub(super) fn name_line(&self, data: &RowData, look: &RowLook) -> String {
-        if !look.show_recipient {
-            // A thread head surfaces its NEWEST member's sender.
-            if let Some((name, addr)) = &data.meta.from {
-                return crate::contacts::shown_name(name, addr).into_owned();
-            }
-            return crate::models::shown_from_name(&data.msg).into_owned();
-        }
-        let names = recipient_names(&data.msg.to);
-        if names.is_empty() {
-            crate::models::shown_from_name(&data.msg).into_owned()
-        } else {
-            format!("{} {names}", crate::i18n::i18n("To:"))
-        }
-    }
-
-    /// What the avatar's initials (and face lookups) key on: the first
-    /// recipient in a Sent folder, the sender everywhere else.
-    pub(super) fn face_name(&self, data: &RowData, look: &RowLook) -> String {
-        if look.show_recipient {
-            let names = recipient_names(&data.msg.to);
-            if let Some(first) = names.split(',').next().map(str::trim) {
-                if !first.is_empty() {
-                    return first.to_string();
-                }
-            }
-        }
+/// The row's name line: the sender — or, in a Sent folder, who the
+/// message went to, since every sender there is you (#27).
+pub(crate) fn name_line(data: &RowData, look: &RowLook) -> String {
+    if !look.show_recipient {
+        // A thread head surfaces its NEWEST member's sender.
         if let Some((name, addr)) = &data.meta.from {
             return crate::contacts::shown_name(name, addr).into_owned();
         }
-        crate::models::shown_from_name(&data.msg).into_owned()
+        return crate::models::shown_from_name(&data.msg).into_owned();
     }
+    let names = recipient_names(&data.msg.to);
+    if names.is_empty() {
+        crate::models::shown_from_name(&data.msg).into_owned()
+    } else {
+        format!("{} {names}", crate::i18n::i18n("To:"))
+    }
+}
 
-    /// The address face lookups run against — the first recipient's in a
-    /// Sent folder, so the circle shows who the mail went to.
-    pub(super) fn face_email(&self, data: &RowData, look: &RowLook) -> String {
-        if look.show_recipient {
-            if let Some(addr) = first_recipient_addr(&data.msg.to) {
-                return addr;
+/// What the avatar's initials (and face lookups) key on: the first
+/// recipient in a Sent folder, the sender everywhere else.
+pub(crate) fn face_name(data: &RowData, look: &RowLook) -> String {
+    if look.show_recipient {
+        let names = recipient_names(&data.msg.to);
+        if let Some(first) = names.split(',').next().map(str::trim) {
+            if !first.is_empty() {
+                return first.to_string();
             }
         }
-        if let Some((_, addr)) = &data.meta.from {
-            return addr.clone();
-        }
-        data.msg.from_addr.clone()
     }
+    if let Some((name, addr)) = &data.meta.from {
+        return crate::contacts::shown_name(name, addr).into_owned();
+    }
+    crate::models::shown_from_name(&data.msg).into_owned()
+}
 
+/// The address face lookups run against — the first recipient's in a
+/// Sent folder, so the circle shows who the mail went to.
+pub(crate) fn face_email(data: &RowData, look: &RowLook) -> String {
+    if look.show_recipient {
+        if let Some(addr) = first_recipient_addr(&data.msg.to) {
+            return addr;
+        }
+    }
+    if let Some((_, addr)) = &data.meta.from {
+        return addr.clone();
+    }
+    data.msg.from_addr.clone()
+}
+
+/// A face lookup under way, for what draws rows without a row widget.
+pub(crate) type Lookup = Pin<Box<dyn Future<Output = Answer> + Send>>;
+
+pub(crate) struct Answer(FaceCmd);
+
+impl Answer {
+    /// Keeps what came back. True when the address should be asked again.
+    pub(crate) fn record(self) -> bool {
+        matches!(
+            record(self.0),
+            Recorded::Avatar {
+                retry_stale: true,
+                ..
+            }
+        )
+    }
+}
+
+/// The picture known for an address right now, and the lookup that may bring
+/// one, walking the same tiers as [`Row::load_face`].
+pub(crate) fn known_picture(
+    email: &str,
+    look: &RowLook,
+) -> (Option<gtk::gdk::Texture>, Option<Lookup>) {
+    fn ask(fut: impl Future<Output = FaceCmd> + Send + 'static) -> Option<Lookup> {
+        Some(Box::pin(async move { Answer(fut.await) }))
+    }
+    if email.is_empty() {
+        return (None, None);
+    }
+    if let Some(face) = crate::services::avatar::own_face(email) {
+        let picture = face
+            .gravatar
+            .then(|| crate::services::avatar::own_gravatar(email))
+            .flatten()
+            .or_else(|| {
+                face.picture
+                    .as_deref()
+                    .and_then(crate::ui::initials::avatar_texture)
+            });
+        return (picture, None);
+    }
+    match crate::services::avatar::lookup(email, look.gravatar) {
+        crate::services::avatar::CacheLookup::Texture(texture) => (Some(texture), None),
+        crate::services::avatar::CacheLookup::Missing if !look.sender_logos => (None, None),
+        crate::services::avatar::CacheLookup::Missing => {
+            match crate::services::logo::cached(email) {
+                Some(logo) => {
+                    let again = crate::services::logo::wants_refresh(email)
+                        .then(|| ask(find_logo(email.to_string())))
+                        .flatten();
+                    (Some(logo), again)
+                }
+                None if crate::services::logo::known_missing(email) => (None, None),
+                None => (None, ask(find_logo(email.to_string()))),
+            }
+        }
+        crate::services::avatar::CacheLookup::Fetch { generation, mode } => {
+            let want_logo = look.sender_logos && !crate::services::logo::known_missing(email);
+            (
+                None,
+                ask(find_face(email.to_string(), generation, mode, want_logo)),
+            )
+        }
+    }
+}
+
+/// What a lookup's answer left in the caches.
+enum Recorded {
+    Avatar {
+        email: String,
+        retry_stale: bool,
+    },
+    Logo {
+        email: String,
+        texture: Option<gtk::gdk::Texture>,
+    },
+}
+
+fn record(cmd: FaceCmd) -> Recorded {
+    match cmd {
+        FaceCmd::Avatar {
+            email,
+            generation,
+            mode,
+            outcome,
+            logo,
+        } => {
+            // Record what came back before deciding what to draw — the
+            // caches are shared, so the sender's other rows benefit even
+            // when this row now shows a different message.
+            let retry_stale =
+                crate::services::avatar::cache_result(&email, generation, mode, outcome);
+            match logo {
+                Some(Some(bytes)) => {
+                    crate::services::logo::decode_and_cache(&email, &bytes);
+                }
+                Some(None) => crate::services::logo::remember_missing(&email),
+                None => {}
+            }
+            Recorded::Avatar { email, retry_stale }
+        }
+        FaceCmd::Logo { email, bytes } => {
+            let texture = match bytes {
+                Some(bytes) => crate::services::logo::decode_and_cache(&email, &bytes),
+                None => {
+                    // Remember the miss, so the sender's other rows and
+                    // the next sync don't ask the same domain again.
+                    crate::services::logo::remember_missing(&email);
+                    None
+                }
+            };
+            Recorded::Logo { email, texture }
+        }
+    }
+}
+
+impl Row {
     /// What the avatar circle shows: the sender's picture when one is known,
     /// else their initials drawn ink-centred (see `ui::initials`). The same
     /// paintable is returned for the same name, so the avatar sees no change
@@ -172,9 +291,8 @@ impl Row {
         // A message from one of your own mailboxes wears that mailbox's emoji
         // on its color (#189), the same face the sidebar circle shows. It
         // shares the slot with the initials, keyed by what it draws.
-        if let Some((emoji, color)) =
-            crate::services::avatar::own_face(&self.face_email(data, look))
-                .and_then(|face| face.emoji.map(|emoji| (emoji, face.color)))
+        if let Some((emoji, color)) = crate::services::avatar::own_face(&face_email(data, look))
+            .and_then(|face| face.emoji.map(|emoji| (emoji, face.color)))
         {
             let key = format!("{emoji}\u{1}{color}");
             if st.initials.as_ref().is_none_or(|(n, _)| *n != key) {
@@ -186,7 +304,7 @@ impl Row {
             }
             return st.initials.as_ref().map(|(_, p)| p.clone().upcast());
         }
-        let name = self.face_name(data, look);
+        let name = face_name(data, look);
         if st.initials.as_ref().is_none_or(|(n, _)| *n != name) {
             st.initials =
                 crate::ui::initials::InitialsPaintable::for_name(&name).map(|p| (name.clone(), p));
@@ -269,27 +387,9 @@ impl Row {
     fn face_answer(&self, cmd: FaceCmd) {
         let Some(shared) = self.shared() else { return };
         let look = shared.look.borrow().clone();
-        let current = self.data().map(|d| self.face_email(&d, &look));
-        match cmd {
-            FaceCmd::Avatar {
-                email,
-                generation,
-                mode,
-                outcome,
-                logo,
-            } => {
-                // Record what came back before deciding what to draw — the
-                // caches are shared, so the sender's other rows benefit even
-                // when this row now shows a different message.
-                let retry_stale =
-                    crate::services::avatar::cache_result(&email, generation, mode, outcome);
-                match logo {
-                    Some(Some(bytes)) => {
-                        crate::services::logo::decode_and_cache(&email, &bytes);
-                    }
-                    Some(None) => crate::services::logo::remember_missing(&email),
-                    None => {}
-                }
+        let current = self.data().map(|d| face_email(&d, &look));
+        match record(cmd) {
+            Recorded::Avatar { email, retry_stale } => {
                 if !current.is_some_and(|c| c.eq_ignore_ascii_case(&email)) {
                     return;
                 }
@@ -310,16 +410,7 @@ impl Row {
                     }
                 }
             }
-            FaceCmd::Logo { email, bytes } => {
-                let texture = match bytes {
-                    Some(bytes) => crate::services::logo::decode_and_cache(&email, &bytes),
-                    None => {
-                        // Remember the miss, so the sender's other rows and
-                        // the next sync don't ask the same domain again.
-                        crate::services::logo::remember_missing(&email);
-                        None
-                    }
-                };
+            Recorded::Logo { email, texture } => {
                 if !(current.is_some_and(|c| c.eq_ignore_ascii_case(&email)) && look.sender_logos) {
                     return;
                 }

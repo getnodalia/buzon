@@ -71,6 +71,7 @@ impl AppModel {
             PrefOutput::SetTagRowTint(on) => {
                 if pref!(self.tag_row_tint = on) {
                     self.refresh_tag_css();
+                    self.message_list.emit(MessageListInput::SetTagRowTint(on));
                 }
             }
             PrefOutput::SetOwnMailboxFace(on) => {

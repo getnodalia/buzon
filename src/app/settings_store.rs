@@ -221,6 +221,8 @@ impl AppModel {
         self.message_list
             .emit(MessageListInput::SetThreadExpansion(self.thread_expansion));
         self.message_list
+            .emit(MessageListInput::SetTagRowTint(self.tag_row_tint));
+        self.message_list
             .emit(MessageListInput::SetThreadRowNewest(self.thread_row_newest));
         self.message_list
             .emit(MessageListInput::SetThreadsExpanded(self.threads_expanded));

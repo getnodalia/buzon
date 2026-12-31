@@ -96,8 +96,11 @@ pub(crate) struct SwipeTracker {
 }
 
 impl SwipeTracker {
-    fn new(
-        surface: &SwipeSurface,
+    /// Listens on `surface`; `distance` is what one full swipe costs a
+    /// dragging pointer, in px.
+    pub(crate) fn new(
+        surface: &impl IsA<gtk::Widget>,
+        distance: impl Fn() -> f64 + 'static,
         on_update: impl Fn(f64) + 'static,
         on_end: impl Fn() + 'static,
     ) -> Self {
@@ -118,11 +121,7 @@ impl SwipeTracker {
         }
         {
             let (enabled, swiping, update) = (enabled.clone(), swiping.clone(), on_update.clone());
-            let surface = surface.downgrade();
             drag.connect_drag_update(move |g, dx, dy| {
-                let Some(surface) = surface.upgrade() else {
-                    return;
-                };
                 if !enabled.get() {
                     return;
                 }
@@ -137,7 +136,7 @@ impl SwipeTracker {
                     g.set_state(gtk::EventSequenceState::Claimed);
                     swiping.set(true);
                 }
-                update(-dx / surface.distance());
+                update(-dx / distance());
             });
         }
         {
@@ -377,7 +376,11 @@ impl Row {
                 }
             }
         };
-        let tracker = SwipeTracker::new(&self.w.surface, update, end);
+        let distance = {
+            let surface = self.w.surface.downgrade();
+            move || surface.upgrade().map_or(SWIPE_MAX, |s| s.distance())
+        };
+        let tracker = SwipeTracker::new(&self.w.surface, distance, update, end);
         self.tracker.replace(Some(tracker));
     }
 

@@ -22,6 +22,7 @@ mod invite;
 mod links;
 mod look;
 mod menu;
+mod nui;
 mod on_card_actions;
 mod on_cards;
 mod on_find;
@@ -162,6 +163,8 @@ pub(crate) struct MessageView {
     account_name: Option<String>,
     /// The owning account's color, which the header chip is painted in.
     account_color: Option<String>,
+    /// What surrounds the message in Nodalia UI, when asked for.
+    nui: Option<nui::NuiReader>,
     /// The header chip's per-account colors.
     chip_rules: ClassRules,
     /// Paints the reader's spinner and its inter-document cover in the *message*

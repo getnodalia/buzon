@@ -41,6 +41,19 @@ pub(super) fn folder_label(item: &GalleryItem) -> String {
     }
 }
 
+/// The type filter's rows, in the order of its buckets.
+pub(super) fn type_names() -> [String; 7] {
+    [
+        i18n("All types"),
+        i18n("Images"),
+        i18n("PDFs"),
+        i18n("Documents"),
+        i18n("Archives"),
+        i18n("Audio & Video"),
+        i18n("Other"),
+    ]
+}
+
 /// A column header's label, carrying the sort arrow when it is the active
 /// column: `asc`/`desc` are the two criteria that column maps to.
 pub(super) fn column_header(

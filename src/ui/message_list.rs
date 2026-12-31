@@ -21,6 +21,7 @@ mod init;
 mod layout;
 mod menus;
 mod nav;
+mod nui;
 mod on_look;
 mod on_paging;
 mod on_remove;
@@ -56,6 +57,8 @@ pub(crate) struct MessageList {
     list_view: gtk::ListView,
     /// The model behind it, its selection, and what every row shares.
     shared: Rc<RowShared>,
+    /// The rows in Nodalia UI, when asked for.
+    nui: Option<nui::NuiRows>,
     /// The list's own input sender, for work it schedules on the main loop
     /// (coalesced rebuilds).
     input: relm4::Sender<MessageListInput>,

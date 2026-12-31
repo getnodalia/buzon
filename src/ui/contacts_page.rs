@@ -20,6 +20,7 @@ mod forms;
 mod list;
 mod member_editor;
 mod menus;
+mod nui;
 mod rows;
 mod types;
 
@@ -352,6 +353,7 @@ impl Component for ContactsPage {
             suggestions: Rc::new(RefCell::new(Vec::new())),
             pending: None,
             decoding: std::collections::HashSet::new(),
+            nui: None,
         };
         let widgets = view_output!();
         widgets.detail_overlay.add_overlay(&compose_slot);
@@ -405,6 +407,10 @@ impl Component for ContactsPage {
             sender.input_sender(),
             &model.drag,
         )));
+
+        if crate::ui::nui::wanted() {
+            model.add_nui_list(&widgets.list, sender.input_sender());
+        }
 
         ComponentParts { model, widgets }
     }
@@ -516,6 +522,9 @@ impl Component for ContactsPage {
                 self.on_delete_confirmed(widgets, sender.clone(), keys)
             }
         };
+        if let Some(nui) = &self.nui {
+            nui.redraw();
+        }
         if flow.is_continue() {
             // Overriding `update_with_view` replaces the generated body that ran
             // `update_view` after every message; without this the `#[watch]`

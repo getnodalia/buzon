@@ -24,18 +24,16 @@ mod row;
 mod shared;
 mod swipe;
 
-pub(crate) use faces::recipient_names;
+pub(crate) use faces::{face_email, face_name, known_picture, name_line, recipient_names};
 pub(crate) use headings::{fill_headings, pill_label, tag_menu_entries};
 pub(crate) use model::{MessageModel, RowItem};
 pub(crate) use shared::{
     factory, header_factory, make_spare_rows, RowLook, RowShared, SnoozedRows,
 };
-pub(crate) use swipe::SwipeSurface;
+pub(crate) use swipe::{swipe_progress_px, SwipeSurface, SwipeTracker};
 // The row diff and the swipe math are tested from the list's tests.
 #[cfg(test)]
 pub(crate) use model::{row_edits, section_starts, swap_wanted, RowEdit};
-#[cfg(test)]
-pub(crate) use swipe::swipe_progress_px;
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum RowAction {
@@ -74,7 +72,7 @@ pub(crate) enum RowAction {
 
 /// A full swipe (#swipe): also the surface's swipe `distance`, the px
 /// one full drag (progress ±1.0) spans.
-pub(super) const SWIPE_MAX: f64 = 120.0;
+pub(crate) const SWIPE_MAX: f64 = 120.0;
 
 /// How far a thread member's node dot reaches past the start of the row's
 /// content box (`.thread-node`: 8px wide, pulled 5px out by its negative
@@ -133,7 +131,7 @@ fn column_width(look: &RowLook, column: ListColumn) -> i32 {
 
 /// Distance past which the indicator reads as "armed" (full color) — purely
 /// a visual cue, and the distance a release must reach to commit.
-pub(super) const SWIPE_ARM: f64 = 72.0;
+pub(crate) const SWIPE_ARM: f64 = 72.0;
 
 /// The commit exit (#swipe): a released swipe that cleared `SWIPE_ARM` flies
 /// the row off the side it was dragged to over this long, while the row's

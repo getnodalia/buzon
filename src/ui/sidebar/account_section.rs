@@ -756,6 +756,53 @@ fn account_circle(section: &SectionData, name_str: &str) -> gtk::Box {
 }
 
 /// Right-click an account: act on the account / its inbox.
+/// What the menu on an account's header offers.
+pub(super) fn account_menu_items(
+    id: u32,
+    inbox_id: Option<u32>,
+    own_order: bool,
+    top_level: bool,
+) -> Vec<(&'static str, CtxAction)> {
+    let mut items: Vec<(&'static str, CtxAction)> = Vec::new();
+    if let Some(fid) = inbox_id {
+        items.push((
+            i18n_noop("Mark Inbox as Read"),
+            CtxAction::MarkFolderRead {
+                account_id: id,
+                folder_id: fid,
+            },
+        ));
+        items.push((
+            i18n_noop("Refresh"),
+            CtxAction::RefreshFolder {
+                account_id: id,
+                folder_id: fid,
+            },
+        ));
+    }
+    if top_level {
+        items.push((
+            i18n_noop("New Folder…"),
+            CtxAction::NewFolder {
+                account_id: id,
+                parent: String::new(),
+            },
+        ));
+    }
+    if own_order {
+        items.push((
+            i18n_noop("Reset Folder Order"),
+            CtxAction::ResetFolderOrder(id),
+        ));
+    }
+    items.push((
+        i18n_noop("Account Settings…"),
+        CtxAction::OpenAccountSettings(id),
+    ));
+    items.push((i18n_noop("Remove Account…"), CtxAction::RemoveAccount(id)));
+    items
+}
+
 fn attach_account_menu(
     header: &gtk::Button,
     section: &SectionData,
@@ -774,43 +821,7 @@ fn attach_account_menu(
     let cs = sender.clone();
     let header_w = header.clone();
     click.connect_pressed(move |_, _, x, y| {
-        let mut items: Vec<(&str, CtxAction)> = Vec::new();
-        if let Some(fid) = inbox_id {
-            items.push((
-                i18n_noop("Mark Inbox as Read"),
-                CtxAction::MarkFolderRead {
-                    account_id: id,
-                    folder_id: fid,
-                },
-            ));
-            items.push((
-                i18n_noop("Refresh"),
-                CtxAction::RefreshFolder {
-                    account_id: id,
-                    folder_id: fid,
-                },
-            ));
-        }
-        if top_level {
-            items.push((
-                i18n_noop("New Folder…"),
-                CtxAction::NewFolder {
-                    account_id: id,
-                    parent: String::new(),
-                },
-            ));
-        }
-        if own_order {
-            items.push((
-                i18n_noop("Reset Folder Order"),
-                CtxAction::ResetFolderOrder(id),
-            ));
-        }
-        items.push((
-            i18n_noop("Account Settings…"),
-            CtxAction::OpenAccountSettings(id),
-        ));
-        items.push((i18n_noop("Remove Account…"), CtxAction::RemoveAccount(id)));
+        let items = account_menu_items(id, inbox_id, own_order, top_level);
         show_sidebar_menu(&header_w, x, y, items, &cs);
     });
     header.add_controller(click);

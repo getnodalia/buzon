@@ -20,8 +20,8 @@ pub(super) struct Line {
     /// nobody and cannot be selected. Moves when a contact before it is
     /// deleted.
     pub(super) idx: Cell<Option<usize>>,
-    title: String,
-    subtitle: String,
+    pub(super) title: String,
+    pub(super) subtitle: String,
     pub(super) kind: LineKind,
 }
 
@@ -289,7 +289,7 @@ pub(super) struct DragKeys {
 impl DragKeys {
     /// The drag's text for the row of contact `idx`: [`DRAG_MARK`], then a
     /// line of book and UID, tab apart, per contact.
-    fn payload(&self, idx: usize) -> Option<String> {
+    pub(super) fn payload(&self, idx: usize) -> Option<String> {
         let idxs: Vec<usize> = if self.multi.contains(&idx) {
             self.multi.clone()
         } else {

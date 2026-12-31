@@ -121,6 +121,8 @@ pub(crate) struct RowShared {
     pub(crate) snoozed: RefCell<SnoozedRows>,
     /// Sent mail's read receipts (#520).
     pub(crate) receipt_marks: RefCell<crate::models::ReceiptMarks>,
+    /// Rows are washed with their first tag's colour (#71).
+    pub(crate) row_tint: Cell<bool>,
     /// Swap which side a swipe archives or deletes on.
     pub(crate) swipe_reversed: Cell<bool>,
     /// Whether the swipe gesture is on at all (#92).
@@ -166,6 +168,7 @@ impl RowShared {
             account_names: RefCell::new(HashMap::new()),
             snoozed: RefCell::new(SnoozedRows::default()),
             receipt_marks: RefCell::new(Default::default()),
+            row_tint: Cell::new(false),
             swipe_reversed: Cell::new(privacy.swipe_reversed),
             swipe_enabled: Cell::new(privacy.swipe_enabled),
             swipe_sensitivity: Cell::new(crate::config::load_swipe_sensitivity()),
@@ -307,6 +310,25 @@ impl RowShared {
     }
 
     /// The keys of the selected rows, in list order, for a drag.
+    /// What a drag that starts on `data` carries: the whole selection when the
+    /// row is part of it, and every member of a conversation its row stands for.
+    pub(crate) fn drag_payload_of(&self, data: &RowData) -> gtk::gdk::ContentProvider {
+        let msg = &data.msg;
+        let me = (msg.account_id, msg.folder_id, msg.uid, msg.id);
+        let mut items = self.selected_drag_keys();
+        // Dragging a row outside the selection moves just that row.
+        if !items.iter().any(|k| k.0 == me.0 && k.3 == me.3) {
+            items = vec![me];
+        }
+        // A conversation row stands for its whole thread (#171).
+        let threads = self.thread_drag.borrow();
+        let items: Vec<_> = items
+            .into_iter()
+            .flat_map(|k| threads.get(&(k.0, k.3)).cloned().unwrap_or_else(|| vec![k]))
+            .collect();
+        crate::ui::drag_card::move_payload(&items)
+    }
+
     pub(super) fn selected_drag_keys(&self) -> Vec<(u32, u32, u32, u32)> {
         self.selected_rows()
             .iter()

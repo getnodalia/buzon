@@ -361,11 +361,28 @@ impl SimpleComponent for MessageList {
         model.place_bars();
 
         schedule_midnight_refresh(&sender);
+        if crate::ui::nui::wanted() {
+            model.add_nui_rows(&widgets.scroller);
+        }
 
         ComponentParts { model, widgets }
     }
 
     fn update(&mut self, msg: Self::Input, sender: ComponentSender<Self>) {
+        // What a frame itself asks for must not ask for another frame.
+        let asked = matches!(
+            msg,
+            MessageListInput::AskThreads | MessageListInput::FinishRows
+        );
+        self.on_input(msg, sender);
+        if !asked {
+            self.sync_nui();
+        }
+    }
+}
+
+impl MessageList {
+    fn on_input(&mut self, msg: MessageListInput, sender: ComponentSender<Self>) {
         match msg {
             MessageListInput::SetView { key, fp, restore } => {
                 self.on_set_view(key, fp, restore, &sender)
@@ -410,6 +427,8 @@ impl SimpleComponent for MessageList {
             MessageListInput::SetOwnAddresses(addresses) => self.on_set_own_addresses(addresses),
             MessageListInput::SetThreading(on) => self.on_set_threading(on),
             MessageListInput::SetThreadExpansion(on) => self.on_set_thread_expansion(on),
+            // The GTK rows take theirs from the app's style sheet.
+            MessageListInput::SetTagRowTint(on) => self.shared.row_tint.set(on),
             MessageListInput::ResolveDelete => self.on_resolve_delete(&sender),
             MessageListInput::SetThreadsExpanded(on) => self.on_set_threads_expanded(on),
             // Every row's date, and a conversation's latest, is worked out
@@ -601,6 +620,45 @@ impl SimpleComponent for MessageList {
         if count != self.last_count {
             self.last_count = count.clone();
             let _ = sender.output(MessageListOutput::CountChanged(count));
+        }
+    }
+}
+
+impl MessageList {
+    /// Puts the Nodalia UI rows beside the GTK ones, in the scroller's place.
+    fn add_nui_rows(&mut self, scroller: &gtk::ScrolledWindow) {
+        let Some(overlay) = scroller.parent().and_downcast::<gtk::Overlay>() else {
+            return;
+        };
+        let rows = super::nui::NuiRows::new(&self.shared, &self.input);
+        rows.widget().set_size_request(LIST_MIN_WIDTH, -1);
+        let both = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        overlay.set_child(gtk::Widget::NONE);
+        both.append(scroller);
+        both.append(rows.widget());
+        overlay.set_child(Some(&both));
+        self.nui = Some(rows);
+        self.sync_nui();
+    }
+
+    /// Shows the new rows, or the GTK ones for the one-line layout.
+    fn sync_nui(&self) {
+        let (Some(rows), Some(scroller)) = (&self.nui, &self.scroller) else {
+            return;
+        };
+        let show = !self.single_line;
+        scroller.set_visible(!show);
+        rows.widget().set_visible(show);
+        if show {
+            rows.sync(self.view_key, &self.account_colors);
+        }
+    }
+
+    /// What a menu of the list hangs from: whichever rows are on screen.
+    pub(super) fn menu_anchor(&self) -> gtk::Widget {
+        match &self.nui {
+            Some(rows) if rows.widget().is_visible() => rows.widget().clone().upcast(),
+            _ => self.list_view.clone().upcast(),
         }
     }
 }

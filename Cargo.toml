@@ -1,6 +1,6 @@
 [package]
 name = "buzon"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 description = "The email client of the Nodalia suite"
 license = "AGPL-3.0-or-later"
@@ -29,6 +29,11 @@ buzon-jmap = { path = "crates/buzon-jmap" }
 buzon-mail-io = { path = "crates/buzon-mail-io" }
 buzon-models = { path = "crates/buzon-models" }
 buzon-net = { path = "crates/buzon-net" }
+buzon-nui = { path = "crates/buzon-nui" }
+# The new interface: Nodalia UI painted into a GTK OpenGL area (src/ui/nui).
+egui = "0.37"
+egui_glow = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }
+egui_system_font_provider = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }
 # v4_14 for GtkPrintDialog: printing needs an async dialog, because the older
 # blocking one spins a nested main loop and glib's future executor aborts when
 # re-entered (see MessageViewInput::Print). The GNOME 50 runtime has GTK 4.20.
@@ -103,8 +108,10 @@ serde_json = "1"
 # GNOME Contacts integration via Evolution Data Server (D-Bus)
 zbus = "5.19.2"
 ammonia = "4.1.4"
-# Tray icon (StatusNotifierItem / AppIndicator) for desktops that have a tray
-ksni = { version = "0.3.6", default-features = false, features = ["tokio", "blocking"] }
+# Tray icon (StatusNotifierItem / AppIndicator) for desktops that have a tray.
+# "async-io", not "tokio": it shares zbus with everything else, and a zbus built
+# for tokio panics when a worker makes a blocking call from inside its runtime.
+ksni = { version = "0.3.6", default-features = false, features = ["async-io", "blocking"] }
 pulldown-cmark = { version = "0.13.4", default-features = false, features = ["html"] }
 markup5ever_rcdom = "0.40.0"
 html5ever = "0.40"
@@ -149,3 +156,11 @@ opt-level = 1
 lto = "thin"
 codegen-units = 1
 strip = true
+
+# Nodalia UI: the engine under Buzón's own interface, in place of upstream egui.
+[patch.crates-io]
+ecolor = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }
+egui = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }
+emath = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }
+epaint = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }
+epaint_default_fonts = { git = "https://github.com/getnodalia/nodalia-ui", rev = "7977e172083c01a21dbc197ca9d4ef01fef43efb" }

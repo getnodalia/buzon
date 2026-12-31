@@ -28,7 +28,6 @@ impl Sidebar {
         sections: &[SectionData],
         sender: &ComponentSender<Self>,
     ) -> KindWidgets {
-        let is_inbox = row_kind == UnifiedRow::Kind(FolderKind::Inbox);
         let title = row_title(row_kind);
         let unread = self.row_unread(row_kind);
         let expanded = self.row_shown_open(row_kind);
@@ -178,54 +177,15 @@ impl Sidebar {
                 let _ = s.send(select_msg(row_kind));
             }
         });
-        if is_inbox {
-            // Right-click "All Inboxes": act on every inbox at once.
+        // Right-click the row: act on all it merges. Trash and Junk empty
+        // every account's (#413), each one still a row of its own below.
+        if !unified_menu_items(row_kind).is_empty() {
             let click = gtk::GestureClick::new();
             click.set_button(gtk::gdk::BUTTON_SECONDARY);
             let cs = sender.clone();
             let list_w = list.clone();
             click.connect_pressed(move |_, _, x, y| {
-                show_sidebar_menu(
-                    &list_w,
-                    x,
-                    y,
-                    vec![
-                        (i18n_noop("Mark All as Read"), CtxAction::MarkAllInboxesRead),
-                        (i18n_noop("Refresh"), CtxAction::RefreshAllInboxes),
-                    ],
-                    &cs,
-                );
-            });
-            list.add_controller(click);
-        } else if let UnifiedRow::Kind(kind @ (FolderKind::Trash | FolderKind::Junk)) = row_kind {
-            // Right-click the merged Trash or Junk: empty every account's
-            // (#413), each one still a row of its own below for one at a time.
-            let label = if kind == FolderKind::Trash {
-                i18n_noop("Empty Trash…")
-            } else {
-                i18n_noop("Empty Junk…")
-            };
-            let click = gtk::GestureClick::new();
-            click.set_button(gtk::gdk::BUTTON_SECONDARY);
-            let cs = sender.clone();
-            let list_w = list.clone();
-            click.connect_pressed(move |_, _, x, y| {
-                show_sidebar_menu(&list_w, x, y, vec![(label, CtxAction::EmptyAll(kind))], &cs);
-            });
-            list.add_controller(click);
-        } else if row_kind == UnifiedRow::Smart {
-            let click = gtk::GestureClick::new();
-            click.set_button(gtk::gdk::BUTTON_SECONDARY);
-            let cs = sender.clone();
-            let list_w = list.clone();
-            click.connect_pressed(move |_, _, x, y| {
-                show_sidebar_menu(
-                    &list_w,
-                    x,
-                    y,
-                    vec![(i18n_noop("New Smart Folder…"), CtxAction::NewSmartFolder)],
-                    &cs,
-                );
+                show_sidebar_menu(&list_w, x, y, unified_menu_items(row_kind), &cs);
             });
             list.add_controller(click);
         }
@@ -455,6 +415,73 @@ impl Sidebar {
     }
 }
 
+/// What the menu offers on one account's row under a unified row.
+pub(super) fn inbox_menu_items(kind: FolderKind, r: &InboxRef) -> Vec<(&'static str, CtxAction)> {
+    if r.path.is_empty() {
+        return vec![(
+            i18n_noop("Account Settings…"),
+            CtxAction::OpenAccountSettings(r.account_id),
+        )];
+    }
+    let mut items = vec![
+        (
+            i18n_noop("Mark as Read"),
+            CtxAction::MarkFolderRead {
+                account_id: r.account_id,
+                folder_id: r.folder_id,
+            },
+        ),
+        (
+            i18n_noop("Refresh"),
+            CtxAction::RefreshFolder {
+                account_id: r.account_id,
+                folder_id: r.folder_id,
+            },
+        ),
+    ];
+    // Each account's Trash and Junk empties from here too (#369), as from its
+    // own section.
+    let empty_label = match kind {
+        FolderKind::Trash => Some(i18n_noop("Empty Trash…")),
+        FolderKind::Junk => Some(i18n_noop("Empty Junk…")),
+        _ => None,
+    };
+    if let Some(label) = empty_label {
+        items.push((
+            label,
+            CtxAction::EmptyFolder {
+                account_id: r.account_id,
+                folder_id: r.folder_id,
+                name: r.name.clone(),
+                path: r.path.clone(),
+            },
+        ));
+    }
+    items.push((
+        i18n_noop("Account Settings…"),
+        CtxAction::OpenAccountSettings(r.account_id),
+    ));
+    items
+}
+
+/// What the menu on a unified row itself offers; nothing for most.
+pub(super) fn unified_menu_items(row: UnifiedRow) -> Vec<(&'static str, CtxAction)> {
+    match row {
+        UnifiedRow::Kind(FolderKind::Inbox) => vec![
+            (i18n_noop("Mark All as Read"), CtxAction::MarkAllInboxesRead),
+            (i18n_noop("Refresh"), CtxAction::RefreshAllInboxes),
+        ],
+        UnifiedRow::Kind(kind @ FolderKind::Trash) => {
+            vec![(i18n_noop("Empty Trash…"), CtxAction::EmptyAll(kind))]
+        }
+        UnifiedRow::Kind(kind @ FolderKind::Junk) => {
+            vec![(i18n_noop("Empty Junk…"), CtxAction::EmptyAll(kind))]
+        }
+        UnifiedRow::Smart => vec![(i18n_noop("New Smart Folder…"), CtxAction::NewSmartFolder)],
+        _ => Vec::new(),
+    }
+}
+
 impl Sidebar {
     /// Each account's folder of `kind` (a Starred row with no path for an
     /// account that keeps stars as flags, #482).
@@ -541,52 +568,7 @@ impl Sidebar {
                 .row_at_y(y as i32)
                 .and_then(|row| refs.get(row.index() as usize))
             {
-                if r.path.is_empty() {
-                    let items = vec![(
-                        i18n_noop("Account Settings…"),
-                        CtxAction::OpenAccountSettings(r.account_id),
-                    )];
-                    show_sidebar_menu(&sub_w, x, y, items, &cs);
-                    return;
-                }
-                let mut items = vec![
-                    (
-                        i18n_noop("Mark as Read"),
-                        CtxAction::MarkFolderRead {
-                            account_id: r.account_id,
-                            folder_id: r.folder_id,
-                        },
-                    ),
-                    (
-                        i18n_noop("Refresh"),
-                        CtxAction::RefreshFolder {
-                            account_id: r.account_id,
-                            folder_id: r.folder_id,
-                        },
-                    ),
-                ];
-                // Each account's Trash and Junk empties from here
-                // too (#369), as from its own section.
-                let empty_label = match kind {
-                    FolderKind::Trash => Some(i18n_noop("Empty Trash…")),
-                    FolderKind::Junk => Some(i18n_noop("Empty Junk…")),
-                    _ => None,
-                };
-                if let Some(label) = empty_label {
-                    items.push((
-                        label,
-                        CtxAction::EmptyFolder {
-                            account_id: r.account_id,
-                            folder_id: r.folder_id,
-                            name: r.name.clone(),
-                            path: r.path.clone(),
-                        },
-                    ));
-                }
-                items.push((
-                    i18n_noop("Account Settings…"),
-                    CtxAction::OpenAccountSettings(r.account_id),
-                ));
+                let items = inbox_menu_items(kind, r);
                 show_sidebar_menu(&sub_w, x, y, items, &cs);
             }
         });

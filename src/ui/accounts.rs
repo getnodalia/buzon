@@ -29,6 +29,7 @@ mod form_page;
 mod local;
 mod messages;
 mod navigation;
+mod nui;
 mod oauth;
 mod pages;
 mod providers;
@@ -48,6 +49,7 @@ use form::{
     parse_color, read_account, set_connection_editable, show_quota, trimmed,
 };
 pub(crate) use messages::{AccountsCmd, AccountsInit, AccountsInput, AccountsOutput, TagProposal};
+pub(crate) use nui::provider_picker;
 pub(crate) use oauth::open_online_accounts;
 use pages::{AccountsPage, EditorForm, FiltersPage, SendersPage, SmartPage, TagsPage};
 use providers::provider_at;
@@ -130,6 +132,8 @@ pub(crate) struct AccountsWindow {
     /// filled the form without recording it, where the safe answer is that
     /// it was touched.
     editor_seed: Option<String>,
+    /// The new account's provider list, with Nodalia UI.
+    nui_picker: Option<gtk::Stack>,
     /// The signature's rich editor — a WebKit view, so it is created when
     /// an account's editor first opens rather than with the panel.
     sig_editor: Option<RichEditor>,
@@ -269,6 +273,7 @@ impl Component for AccountsWindow {
                             // editor is up (the shared header hides), so it
                             // is never out of reach.
                             set_show_end_title_buttons: true,
+                            #[name = "save_btn"]
                             pack_end = &gtk::Button {
                                 set_label: &i18n("Save"),
                                 add_css_class: "suggested-action",
@@ -322,6 +327,9 @@ impl Component for AccountsWindow {
         let editor_form = &form.page;
         let widgets = view_output!();
         prepare_editor_page(&widgets, &sender);
+        if crate::ui::nui::wanted() {
+            model.nui_picker = nui::add_editor_picker(&widgets, &sender);
+        }
         tracing::debug!(
             "settings window: accounts view built in {:?}",
             t_init.elapsed()
@@ -352,6 +360,10 @@ impl Component for AccountsWindow {
             AccountsInput::RefreshGoa => self.on_refresh_goa(widgets, sender),
             AccountsInput::CloseEditor => self.on_close_editor(widgets),
             AccountsInput::ReleaseSignatureEditor => self.on_release_signature_editor(widgets),
+            AccountsInput::PickProvider(at) => self.on_pick_provider(at, widgets, sender),
+            AccountsInput::ProviderPicked => {
+                self.editor_seed = Some(self.editor_fingerprint(widgets));
+            }
             AccountsInput::DebugEditLabel(text) => widgets.form.label_row.set_text(&text),
             AccountsInput::DebugProvider(label) => self.on_debug_provider(label, widgets),
             AccountsInput::LeaveRequest(page) => self.on_leave_request(page, widgets, sender),
