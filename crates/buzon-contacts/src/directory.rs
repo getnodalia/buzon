@@ -225,13 +225,12 @@ pub struct DirectoryFailure {
 }
 
 impl DirectoryFailure {
-    /// Human-readable single-line failure summary.
-    pub fn text(&self) -> String {
-        if self.name.is_empty() {
-            self.message.clone()
-        } else {
-            format!("{}: {}", self.name, self.message)
-        }
+    /// The failure worded with `did_not_answer`, a translated template
+    /// naming `{name}` and `{error}`.
+    pub fn text(&self, did_not_answer: &str) -> String {
+        did_not_answer
+            .replace("{name}", &self.name)
+            .replace("{error}", &self.message)
     }
 }
 
@@ -377,7 +376,6 @@ pub struct ErrorStrings<'a> {
     pub offline_plain: &'a str,
     pub starttls_failed: &'a str,
     pub unreachable: &'a str,
-    pub did_not_answer: &'a str,
 }
 
 impl Default for ErrorStrings<'static> {
@@ -392,7 +390,6 @@ impl Default for ErrorStrings<'static> {
             offline_plain: "Could not connect to {server}. Check the server and the port.",
             starttls_failed: "Could not start StartTLS with {server}: the server does not offer it, or its certificate is not trusted.",
             unreachable: "Could not reach {server}. Check the server's name and the network.",
-            did_not_answer: "{name} did not answer: {error}",
         }
     }
 }
@@ -409,7 +406,7 @@ pub fn connect_error(
     let server = if dir.host.trim().is_empty() {
         dir.title()
     } else {
-        dir.host.trim().to_string()
+        format!("{}:{}", dir.host.trim(), dir.port)
     };
 
     match reason {
@@ -440,10 +437,8 @@ pub fn connect_error(
         _ if fallback_error.contains("Offline unavailable") => {
             strings.unreachable.replace("{server}", &server)
         }
-        _ => strings
-            .did_not_answer
-            .replace("{name}", &dir.title())
-            .replace("{error}", fallback_error.trim()),
+        // The list it is shown in already says which directory did not answer.
+        _ => fallback_error.trim().to_string(),
     }
 }
 

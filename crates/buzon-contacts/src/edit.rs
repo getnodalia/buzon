@@ -68,25 +68,31 @@ fn kept_lines_by<F>(original: &str, mut drop_prop: F) -> Vec<String>
 where
     F: FnMut(&str) -> bool,
 {
-    let mut kept = Vec::new();
-    let mut dropping = false;
+    // Each property with its continuation lines. A long one can be folded
+    // before its ':' or inside its name, so it is named from the unfolded text.
+    let mut properties: Vec<Vec<&str>> = Vec::new();
     for raw_line in original.lines() {
         let line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
-        if line.starts_with(' ') || line.starts_with('\t') {
-            if !dropping {
-                kept.push(line.to_string());
-            }
-            continue;
+        match properties.last_mut() {
+            Some(property) if line.starts_with([' ', '\t']) => property.push(line),
+            _ => properties.push(vec![line]),
         }
-        if line.trim().eq_ignore_ascii_case("END:VCARD") {
+    }
+
+    let mut kept = Vec::new();
+    for property in properties {
+        let mut unfolded = String::new();
+        for (i, line) in property.iter().enumerate() {
+            unfolded.push_str(if i == 0 { line } else { &line[1..] });
+        }
+        if unfolded.trim().eq_ignore_ascii_case("END:VCARD") {
             break;
         }
-        let prop_upper = split_vcard_line(line)
+        let name = split_vcard_line(&unfolded)
             .map(|(p, _)| property_name(p).trim().to_ascii_uppercase())
             .unwrap_or_default();
-        dropping = drop_prop(&prop_upper);
-        if !dropping {
-            kept.push(line.to_string());
+        if !drop_prop(&name) {
+            kept.extend(property.into_iter().map(str::to_string));
         }
     }
     kept

@@ -336,7 +336,7 @@ impl Compose {
         sender: &ComponentSender<Self>,
     ) {
         for f in failed {
-            let text = f.text();
+            let text = f.text(&crate::i18n::i18n("{name} did not answer: {error}"));
             if self.directory_errors_shown.insert(text.clone()) {
                 let _ = sender.output(ComposeOutput::DirectoryError(text));
             }

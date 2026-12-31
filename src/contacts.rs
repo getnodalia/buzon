@@ -794,7 +794,6 @@ pub(crate) mod directory {
         String,
         String,
         String,
-        String,
     ) {
         (
             i18n("The directory cannot be searched without signing in. Add a sign-in to it in Settings → Contacts."),
@@ -806,12 +805,11 @@ pub(crate) mod directory {
             i18n("Could not connect to {server}. Check the server and the port."),
             i18n("Could not start StartTLS with {server}: the server does not offer it, or its certificate is not trusted."),
             i18n("Could not reach {server}. Check the server's name and the network."),
-            i18n("{name} did not answer: {error}"),
         )
     }
 
     fn format_connect_error(dir: &Directory, reason: &str, detail: &str, fallback: &str) -> String {
-        let (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10) = localized_error_strings();
+        let (s1, s2, s3, s4, s5, s6, s7, s8, s9) = localized_error_strings();
         let strings = ErrorStrings {
             needs_sign_in: &s1,
             needs_password: &s2,
@@ -822,7 +820,6 @@ pub(crate) mod directory {
             offline_plain: &s7,
             starttls_failed: &s8,
             unreachable: &s9,
-            did_not_answer: &s10,
         };
         connect_error(dir, reason, detail, fallback, strings)
     }
