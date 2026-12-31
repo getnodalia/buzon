@@ -44,7 +44,7 @@ impl Compose {
     fn written_text(&self, fields: &OutgoingFields) -> String {
         match self.format {
             ComposeFormat::Markdown => self.without_markdown_signature(&fields.html),
-            _ => crate::mail::markdown::html_to_text(&without_signature(&fields.html)),
+            _ => buzon_formats::markdown::html_to_text(&without_signature(&fields.html)),
         }
     }
 

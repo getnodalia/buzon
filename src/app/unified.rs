@@ -169,7 +169,7 @@ impl AppModel {
         if self.cache.is_none() || demo_mode() && self.config.is_empty() {
             return;
         }
-        let mut kinds = self.unified_kinds_listed().listed();
+        let mut kinds = crate::config::unified_kinds_listed(self.unified_kinds_listed());
         kinds.push(FolderKind::Inbox);
         let wanted: Vec<(u32, u32, String, FolderKind)> = self
             .accounts
@@ -450,8 +450,7 @@ impl AppModel {
                     // Starred is built from the flags of every folder, and
                     // is small: its first visit builds it.
                     views.extend(
-                        self.unified_kinds_listed()
-                            .listed()
+                        crate::config::unified_kinds_listed(self.unified_kinds_listed())
                             .into_iter()
                             .filter(|k| *k != FolderKind::Starred)
                             .map(UnifiedView::Kind),

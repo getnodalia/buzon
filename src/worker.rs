@@ -30,7 +30,6 @@ mod graph;
 mod headers;
 mod ids;
 mod imap;
-mod index_queue;
 mod jmap;
 mod lane;
 mod local;
@@ -40,7 +39,6 @@ mod outbox;
 mod pop3;
 mod preempt;
 mod preview;
-mod reconcile;
 mod render;
 mod smtp;
 mod strip;
@@ -61,10 +59,10 @@ pub(crate) use compose::recipients::{
     clean_recipient_field, format_recipient, invalid_recipient, parse_recipients,
 };
 pub(crate) use conn_test::{test_alias_smtp_blocking, test_connection_blocking, ConnTest};
+pub(crate) use folders::chip_counts_all;
 pub(crate) use folders::folder_order;
-pub(crate) use folders::{chip_counts_all, snoozed_counts};
 use graph::run_graph;
-pub(crate) use headers::{clean_display_name, decode_header, unescape_quoted_str};
+pub(crate) use headers::{clean_display_name, decode_header};
 pub(crate) use imap::fetch_mode::readable_error;
 pub(crate) use imap::gmail::has_gmail_labels;
 pub(crate) use imap::keywords::is_system_keyword;
@@ -84,6 +82,13 @@ pub(crate) use tls::is_hostname_mismatch;
 /// reports (#442).
 fn offline_text() -> String {
     i18n("no network connection")
+}
+
+/// Keep the remote mailbox usable when local storage is unavailable.
+fn open_worker_cache() -> Option<buzon_cache::Cache> {
+    buzon_cache::Cache::open()
+        .inspect_err(|_| tracing::warn!("mail cache unavailable"))
+        .ok()
 }
 
 /// Run blocking work (an HTTP request, a cache query) off the async

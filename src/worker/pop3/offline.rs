@@ -13,47 +13,10 @@ use crate::worker::offline::{keep, RECHECK};
 use crate::worker::pop3::client::Pop3;
 use crate::worker::{summary_from_raw, WorkerEvent};
 
+use buzon_mail_io::pop3::offline::plan;
+
 /// Messages one step downloads over one connection.
 const BATCH: usize = 10;
-
-/// One message a step downloads: its number this session, its uid, and
-/// whether it is a cached message whose body went rather than older mail.
-#[derive(Debug, PartialEq)]
-struct Wanted {
-    num: u32,
-    uid: u32,
-    lost: bool,
-}
-
-/// What one step downloads from the mailbox listing (newest first): the
-/// lost bodies still on the server, then the newest mail the cache lacks,
-/// `max` at most. `left` says which messages are not tried again.
-fn plan(
-    entries: &[(u32, String)],
-    lost: &[u32],
-    cached: &HashSet<u32>,
-    left: impl Fn(u32) -> bool,
-    max: usize,
-) -> Vec<Wanted> {
-    let numbered: Vec<(u32, u32)> = entries.iter().map(|(n, u)| (*n, hash_uid(u))).collect();
-    let lost = numbered
-        .iter()
-        .filter(|(_, uid)| lost.contains(uid))
-        .map(|&(num, uid)| Wanted {
-            num,
-            uid,
-            lost: true,
-        });
-    let older = numbered
-        .iter()
-        .filter(|(_, uid)| !cached.contains(uid) && !left(*uid))
-        .map(|&(num, uid)| Wanted {
-            num,
-            uid,
-            lost: false,
-        });
-    lost.chain(older).take(max).collect()
-}
 
 impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
     /// One step: download a few messages the period lacks over one

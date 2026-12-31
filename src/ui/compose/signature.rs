@@ -32,7 +32,7 @@ pub(super) fn sig_source(kind: SourceKind, sig: &str, dashes: bool) -> String {
         SourceKind::Markdown => format!(
             "\n\n{}{}\n",
             if dashes { "-- \n" } else { "" },
-            crate::mail::markdown::from_html(&rich_editor::signature_to_html(sig))
+            buzon_formats::markdown::from_html(&rich_editor::signature_to_html(sig))
         ),
     }
 }

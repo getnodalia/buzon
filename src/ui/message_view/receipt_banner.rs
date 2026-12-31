@@ -129,7 +129,7 @@ impl MessageView {
         }
         let mut js = String::from("(function(){var d;");
         for m in &self.thread {
-            let mark = self.receipt_marks.of(m);
+            let mark = crate::models::receipt_mark_of(&self.receipt_marks, m);
             js.push_str(&format!(
                 "d=document.querySelector('.buzon-read[data-key=\"{}:{}\"]');\
                  if(d){{d.className={};d.title={};}}",

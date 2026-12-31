@@ -128,7 +128,7 @@ impl Sidebar {
         // A unified row switched off in Settings (or with nothing
         // left to list): its view stays, nothing shows selected.
         if let Sel::UnifiedKind(kind) = &self.selected {
-            if !self.unified_kinds.has(*kind) {
+            if !crate::config::unified_kinds_has(self.unified_kinds, *kind) {
                 self.selected = Sel::None;
             }
         }
@@ -176,7 +176,7 @@ impl Sidebar {
         // still the open folder: carry the highlight to the
         // account's own row.
         if let Sel::UnifiedKindRow(kind, acc) = self.selected.clone() {
-            if !self.unified_kinds.has(kind) {
+            if !crate::config::unified_kinds_has(self.unified_kinds, kind) {
                 self.selected = self.own_folder_row(acc, kind);
             }
         }

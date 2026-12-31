@@ -89,8 +89,8 @@ impl MessageView {
                 enc = if p.encrypted { " enc" } else { "" },
                 sig = if p.signed() { " sig" } else { "" },
                 cls = p.css_class(),
-                title = p.summary(),
-                label = p.short_label(),
+                title = crate::models::pgp_summary(p),
+                label = crate::models::pgp_short_label(p),
             ),
             None => String::new(),
         };
@@ -103,8 +103,8 @@ impl MessageView {
                  if(l){{l.className='buzon-sens on';l.title={title:?};\
                  l.style.setProperty('--buzon-sens',{color:?});\
                  var t=l.querySelector('.buzon-sens-text');if(t)t.textContent={text:?};}}",
-                title = l.summary(),
-                text = l.short_label(),
+                title = crate::mail::sensitivity::summary(l),
+                text = crate::mail::sensitivity::short_label(l),
                 color = l.color,
             ),
             None => String::new(),
@@ -114,7 +114,7 @@ impl MessageView {
              var b=document.querySelector('.buzon-verify[data-key=\"{account_id}:{id}\"]');\
              if(!b)return;b.className='buzon-verify on {cls}';b.title={title:?};}})()",
             cls = check.trust.css_class(),
-            title = check.trust.label(),
+            title = crate::models::trust_label(check.trust),
         );
         self.run_js(&js);
     }
@@ -160,7 +160,7 @@ impl MessageView {
             head.set_halign(gtk::Align::Start);
             head.add_css_class("heading");
             content.append(&head);
-            let line = gtk::Label::new(Some(&pgp.summary()));
+            let line = gtk::Label::new(Some(&crate::models::pgp_summary(pgp)));
             line.set_halign(gtk::Align::Start);
             line.set_wrap(true);
             line.set_xalign(0.0);
@@ -206,7 +206,7 @@ impl MessageView {
             }
             content.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
         }
-        let heading = gtk::Label::new(Some(&check.trust.label()));
+        let heading = gtk::Label::new(Some(&crate::models::trust_label(check.trust)));
         heading.set_halign(gtk::Align::Start);
         heading.add_css_class("heading");
         content.append(&heading);

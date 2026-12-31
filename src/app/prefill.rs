@@ -6,7 +6,7 @@ use crate::models::Message;
 use crate::ui::compose::ComposePrefill;
 
 use crate::mail::attribution::attribution;
-use crate::mail::quote::{body_is_plain_text, quoted_original};
+use buzon_formats::quote::{body_is_plain_text, quoted_original};
 
 /// A reply's subject: the original's, with one "Re:" in front.
 pub(super) fn reply_subject(subject: &str) -> String {
@@ -184,7 +184,10 @@ pub(super) fn sender_lines(m: &Message) -> String {
     };
     [
         i18n_f("From: {from}", &[("from", &from)]),
-        i18n_f("Date: {date}", &[("date", &m.datetime_full())]),
+        i18n_f(
+            "Date: {date}",
+            &[("date", &crate::models::datetime_full(m))],
+        ),
     ]
     .join("\n")
 }

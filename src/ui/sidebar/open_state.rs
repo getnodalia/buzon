@@ -117,7 +117,7 @@ impl Sidebar {
         self.focus_fold_unified
             || self.collapsed
                 && match row {
-                    UnifiedRow::Kind(kind) => self.rail_fold.folds_kind(kind),
+                    UnifiedRow::Kind(kind) => crate::config::rail_fold_kind(self.rail_fold, kind),
                     UnifiedRow::Favorites | UnifiedRow::Smart | UnifiedRow::Contacts => false,
                     UnifiedRow::Filtered => self.rail_fold.folds_filtered(),
                     UnifiedRow::Tags => self.rail_fold.folds_tags(),
@@ -264,7 +264,7 @@ impl Sidebar {
     /// Sidebar → Unified → Unread counts). Sent and Tags never carry one.
     pub(super) fn chip_shown(&self, row: UnifiedRow) -> bool {
         match row {
-            UnifiedRow::Kind(kind) => self.unified_chips.has(kind),
+            UnifiedRow::Kind(kind) => crate::config::unified_chips_has(self.unified_chips, kind),
             UnifiedRow::Favorites | UnifiedRow::Filtered | UnifiedRow::Smart => true,
             UnifiedRow::Tags | UnifiedRow::Contacts => false,
         }

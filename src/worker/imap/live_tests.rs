@@ -698,7 +698,7 @@ fn open_timing() {
             parsed = mail_parser::MessageParser::default().parse(&raw[..])
         });
         if let Some(m) = parsed.as_ref() {
-            lap(1, &mut || drop(crate::mail::unsubscribe::detect(m)));
+            lap(1, &mut || drop(buzon_formats::unsubscribe::detect(m)));
             lap(2, &mut || drop(crate::mail::invite::detect(m)));
         }
         lap(3, &mut || drop(crate::mail::verify::check_sender(&raw)));

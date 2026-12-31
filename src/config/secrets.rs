@@ -2,6 +2,7 @@
 //! the one thread all keyring calls run on.
 
 use super::accounts::AccountConfig;
+use super::secret_store::{self, Entry};
 
 /// Service name used for keyring entries; password items are keyed by email.
 pub(super) const KEYRING_SERVICE: &str = "dev.danielmiguelt.Buzon";
@@ -134,16 +135,16 @@ pub(super) fn on_keyring_thread<T: Send + 'static>(f: impl FnOnce() -> T + Send 
     }
 }
 
-fn keyring_entry(key: &str) -> keyring::Result<keyring::Entry> {
-    keyring::Entry::new(KEYRING_SERVICE, key)
+fn keyring_entry(key: &str) -> secret_store::Result<Entry> {
+    Entry::new(KEYRING_SERVICE, key)
 }
 
-fn set_secret(key: &str, secret: &str) -> keyring::Result<()> {
+fn set_secret(key: &str, secret: &str) -> secret_store::Result<()> {
     let (key, secret) = (key.to_owned(), secret.to_owned());
     on_keyring_thread(move || keyring_entry(&key)?.set_password(&secret))
 }
 
-fn delete_secret(key: &str) -> keyring::Result<()> {
+fn delete_secret(key: &str) -> secret_store::Result<()> {
     let key = key.to_owned();
     on_keyring_thread(move || keyring_entry(&key)?.delete_credential())
 }
@@ -196,7 +197,7 @@ pub(crate) fn read_cache_key(limit: std::time::Duration) -> Result<Option<String
     on_keyring_thread_within(limit, || {
         match keyring_entry(CACHE_KEY).and_then(|e| e.get_password()) {
             Ok(key) => Ok(Some(key)),
-            Err(keyring::Error::NoEntry) => Ok(None),
+            Err(secret_store::Error::NoEntry) => Ok(None),
             Err(e) => Err(e.to_string()),
         }
     })
@@ -209,7 +210,7 @@ pub(crate) fn store_cache_key(key: &str, limit: std::time::Duration) -> Result<(
     })
 }
 
-pub(crate) fn store_oauth_refresh(email: &str, token: &str) -> keyring::Result<()> {
+pub(crate) fn store_oauth_refresh(email: &str, token: &str) -> secret_store::Result<()> {
     set_secret(&oauth_key(email), token)
 }
 
@@ -217,14 +218,14 @@ pub(crate) fn load_oauth_refresh(email: &str) -> Option<String> {
     load_key(&oauth_key(email))
 }
 
-pub(crate) fn store_password(email: &str, password: &str) -> keyring::Result<()> {
+pub(crate) fn store_password(email: &str, password: &str) -> secret_store::Result<()> {
     set_secret(email, password)
 }
 
 /// Cloud attachments (#144): an account's app password, by `CloudAccount::key`.
 /// The LDAP directories keep theirs through the same three functions, under
 /// `ldap:<source uid>` (see `crate::contacts::directory`).
-pub(crate) fn store_cloud_password(key: &str, password: &str) -> keyring::Result<()> {
+pub(crate) fn store_cloud_password(key: &str, password: &str) -> secret_store::Result<()> {
     set_secret(key, password)
 }
 
@@ -240,32 +241,28 @@ pub(crate) fn delete_cloud_password(key: &str) {
 /// passwords in, found by the source's UID, so EDS signs in to a source
 /// Buzón set up without asking anyone, also while Buzón is not running
 /// (#408).
-fn eds_entry(uid: &str, label: &str) -> keyring::Result<keyring::Entry> {
-    // Buzón's own attributes stay, as the keyring crate finds its items by
-    // them; EDS finds the item by the source UID alone.
-    let mut cred = keyring::secret_service::SsCredential::new_with_target(
-        None,
-        KEYRING_SERVICE,
-        &format!("eds:{uid}"),
-    )?;
-    cred.attributes.extend([
-        (
-            "xdg:schema".to_string(),
-            "org.gnome.Evolution.Data.Source".to_string(),
+fn eds_entry(uid: &str, label: &str) -> secret_store::Result<Entry> {
+    // Buzón's own attributes stay, as its items are found by them; EDS finds
+    // the item by the source UID alone.
+    Ok(
+        Entry::new(KEYRING_SERVICE, &format!("eds:{uid}"))?.with_attributes(
+            format!("Evolution Data Source \"{label}\""),
+            vec![
+                ("xdg:schema", "org.gnome.Evolution.Data.Source".to_string()),
+                ("e-source-uid", uid.to_string()),
+                ("eds-origin", "evolution-data-server".to_string()),
+            ],
         ),
-        ("e-source-uid".to_string(), uid.to_string()),
-        (
-            "eds-origin".to_string(),
-            "evolution-data-server".to_string(),
-        ),
-    ]);
-    cred.label = format!("Evolution Data Source \"{label}\"");
-    Ok(keyring::Entry::new_with_credential(Box::new(cred)))
+    )
 }
 
 /// Store the password EDS signs in to the source `uid` with; `label` names
 /// the source in the keyring's own app.
-pub(crate) fn store_eds_password(uid: &str, label: &str, password: &str) -> keyring::Result<()> {
+pub(crate) fn store_eds_password(
+    uid: &str,
+    label: &str,
+    password: &str,
+) -> secret_store::Result<()> {
     let (uid, label, password) = (uid.to_owned(), label.to_owned(), password.to_owned());
     on_keyring_thread(move || eds_entry(&uid, &label)?.set_password(&password))
 }
@@ -285,7 +282,7 @@ pub(crate) fn load_password(email: &str) -> Option<String> {
     load_key(email)
 }
 
-pub(crate) fn store_smtp_password(email: &str, password: &str) -> keyring::Result<()> {
+pub(crate) fn store_smtp_password(email: &str, password: &str) -> secret_store::Result<()> {
     set_secret(&smtp_key(email), password)
 }
 
@@ -297,7 +294,7 @@ pub(super) fn store_alias_smtp_password(
     email: &str,
     alias_addr: &str,
     password: &str,
-) -> keyring::Result<()> {
+) -> secret_store::Result<()> {
     set_secret(&alias_smtp_key(email, alias_addr), password)
 }
 
@@ -336,7 +333,7 @@ fn read_key(key: &str) -> Result<Option<String>, String> {
     on_keyring_thread(
         move || match keyring_entry(&key).and_then(|e| e.get_password()) {
             Ok(password) => Ok(Some(password)),
-            Err(keyring::Error::NoEntry) => Ok(load_legacy_key(&key)),
+            Err(secret_store::Error::NoEntry) => Ok(load_legacy_key(&key)),
             Err(e) => Err(e.to_string()),
         },
     )
@@ -358,7 +355,7 @@ pub(crate) fn read_smtp_password(email: &str) -> Result<Option<String>, String> 
 /// it is: the old app may still be installed and using it.
 fn load_legacy_key(key: &str) -> Option<String> {
     for pred in crate::desktop::legacy::PREDECESSORS {
-        let Ok(old) = keyring::Entry::new(pred.keyring_service, key) else {
+        let Ok(old) = Entry::new(pred.keyring_service, key) else {
             continue;
         };
         let Ok(password) = old.get_password() else {
@@ -385,7 +382,7 @@ pub(crate) fn delete_password(email: &str) {
 
 fn delete_key(key: &str) {
     match delete_secret(key) {
-        Ok(()) | Err(keyring::Error::NoEntry) => {}
+        Ok(()) | Err(secret_store::Error::NoEntry) => {}
         Err(e) => tracing::warn!("could not delete keyring entry for {key}: {e}"),
     }
 }

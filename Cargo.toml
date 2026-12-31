@@ -16,11 +16,18 @@ members = ["crates/*"]
 # dev.danielmiguelt.Buzon.Beta, a "b"-suffixed version, and — inside Flatpak — the
 # stable app's data dirs, so beta testers share their accounts and mail cache
 # with the stable install instead of setting everything up twice.
-beta = []
+beta = ["buzon-config/beta"]
 
 [dependencies]
+buzon-cache = { path = "crates/buzon-cache" }
+buzon-config = { path = "crates/buzon-config" }
+buzon-contacts = { path = "crates/buzon-contacts" }
 buzon-formats = { path = "crates/buzon-formats" }
+buzon-graph = { path = "crates/buzon-graph" }
 buzon-i18n = { path = "crates/buzon-i18n" }
+buzon-jmap = { path = "crates/buzon-jmap" }
+buzon-mail-io = { path = "crates/buzon-mail-io" }
+buzon-models = { path = "crates/buzon-models" }
 buzon-net = { path = "crates/buzon-net" }
 # v4_14 for GtkPrintDialog: printing needs an async dialog, because the older
 # blocking one spins a nested main loop and glib's future executor aborts when
@@ -48,14 +55,13 @@ poppler-rs = { version = "0.26", features = ["v20_9"] }
 cairo-rs = { version = "0.22", features = ["png", "pdf", "v1_16"] }
 # The printed page footer's text, laid out by Pango so any script prints (#359).
 pangocairo = "0.22"
-# The zbus-based Secret Service backend, not the dbus one: dbus-secret-service
-# gives every D-Bus call a fixed two-second timeout, and a provider that asks
-# for something first (pass-secret-service decrypting with a security key that
-# wants a tap) answers later than that, so the read failed as "keyring
-# unavailable". zbus waits for the answer. "async-io", not "tokio": keyring's
-# blocking calls are made from inside the worker's tokio runtime, where zbus's
-# tokio block_on would panic; async-io's blocks the thread like dbus did.
-keyring = { version = "3", default-features = false, features = ["async-secret-service", "async-io", "crypto-rust"] }
+# The Secret Service through zbus, not libdbus: dbus gives every call a fixed
+# two-second timeout, and a provider that asks for something first
+# (pass-secret-service decrypting with a security key that wants a tap) answers
+# later than that. "async-io", not "tokio": the blocking calls are made from
+# inside the worker's tokio runtime, where zbus's tokio block_on would panic.
+# Used directly (src/config/secret_store.rs): the keyring crate 3 stays on zbus 4.
+secret-service = { version = "5", features = ["rt-async-io-crypto-rust"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
@@ -95,7 +101,7 @@ ureq = { version = "2", features = ["json"] }
 serde_json = "1"
 
 # GNOME Contacts integration via Evolution Data Server (D-Bus)
-zbus = "4"
+zbus = "5.19.2"
 ammonia = "4.1.4"
 # Tray icon (StatusNotifierItem / AppIndicator) for desktops that have a tray
 ksni = { version = "0.3.6", default-features = false, features = ["tokio", "blocking"] }

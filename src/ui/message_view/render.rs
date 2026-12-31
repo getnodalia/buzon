@@ -160,7 +160,7 @@ impl MessageView {
             m.cc.hash(&mut h);
             m.bcc.hash(&mut h);
             m.body.hash(&mut h);
-            m.datetime_full().hash(&mut h);
+            crate::models::datetime_full(m).hash(&mut h);
             self.no_autoread.contains(&key).hash(&mut h);
             self.sender_style.contains(&key).hash(&mut h);
             self.folder_labels.get(&key).hash(&mut h);
@@ -214,7 +214,12 @@ impl MessageView {
             *r.borrow_mut() = self
                 .thread
                 .iter()
-                .filter_map(|m| Some(((m.account_id, m.id), self.receipt_marks.of(m)?)))
+                .filter_map(|m| {
+                    Some((
+                        (m.account_id, m.id),
+                        crate::models::receipt_mark_of(&self.receipt_marks, m)?,
+                    ))
+                })
                 .collect()
         });
         LIVE_FOLDED.with(|f| *f.borrow_mut() = self.folded_cards());

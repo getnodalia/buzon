@@ -104,7 +104,7 @@ impl AppModel {
                 // account's own folder of that kind.
                 let merged = match kind {
                     FolderKind::Inbox => self.unified_inboxes_shown(),
-                    _ => self.unified_kinds_listed().has(kind),
+                    _ => crate::config::unified_kinds_has(self.unified_kinds_listed(), kind),
                 };
                 if merged {
                     self.open_unified(UnifiedView::Kind(kind), sender);

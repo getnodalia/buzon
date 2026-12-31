@@ -398,7 +398,7 @@ impl AppModel {
             let listed = if kind == FolderKind::Inbox {
                 self.unified_inboxes_shown()
             } else {
-                self.unified_kinds_listed().has(kind)
+                crate::config::unified_kinds_has(self.unified_kinds_listed(), kind)
             };
             if listed {
                 go(

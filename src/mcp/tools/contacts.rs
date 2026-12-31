@@ -124,7 +124,10 @@ impl Mail {
                 .take(limit)
                 .map(|s| found_out(s, &policy))
                 .collect(),
-            unreachable_directories: failed.iter().map(|f| f.text()).collect(),
+            unreachable_directories: failed
+                .iter()
+                .map(|f| f.text(&crate::i18n::i18n("{name} did not answer: {error}")))
+                .collect(),
         })
     }
 }

@@ -24,13 +24,16 @@ pub(super) fn folder_sort_menu(
     };
     let follow = i18n_f(
         "Follow Settings: {sort}",
-        &[("sort", &section.default_folder_sort.label())],
+        &[(
+            "sort",
+            &crate::config::folder_sort_label(section.default_folder_sort),
+        )],
     );
     let mut sections = vec![
         vec![pick(follow, None)],
         FolderSort::ALL
             .iter()
-            .map(|&sort| pick(sort.label(), Some(sort)))
+            .map(|&sort| pick(crate::config::folder_sort_label(sort), Some(sort)))
             .collect(),
     ];
     if !section.folder_order.is_empty() {

@@ -11,7 +11,6 @@ use crate::worker::auth::{resolve_keyring_passwords, sign_in_password};
 use crate::worker::compose::build::restore_msgid_case;
 use crate::worker::ids::hash_uid;
 use crate::worker::imap::send::flush_outbox;
-use crate::worker::index_queue::index_pause;
 use crate::worker::offline::Offline;
 use crate::worker::outbox::{
     delete_queued, drop_superseded_outbox, emit_outbox, note_answered, send_failed,
@@ -24,6 +23,7 @@ use crate::worker::strip::strip_refused;
 use crate::worker::{
     answered_copies, render_raw, summary_from_raw, MailRequest, OutgoingMessage, WorkerEvent,
 };
+use buzon_mail_io::sync::index_pause;
 
 pub(super) mod client;
 mod offline;

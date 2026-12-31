@@ -22,9 +22,9 @@ use crate::worker::chores::{auto_empty_due, auto_empty_roles, role_folder_path};
 use crate::worker::folders::{
     chip_count_of, chip_counts_all, classify_with_source, number_folders, snoozed_counts,
 };
-use crate::worker::index_queue::index_pause;
 use crate::worker::offline::{keep, Offline};
 use crate::worker::{summary_from_raw, MailRequest, WorkerEvent};
+use buzon_mail_io::sync::index_pause;
 
 pub(super) mod copy;
 mod handle;

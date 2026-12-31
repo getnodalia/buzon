@@ -491,8 +491,12 @@ fn show_folders(parent: &ndl::ActionRow, address: &str, account_id: u32, state: 
     for folder in folders {
         let row = ndl::SwitchRow::builder()
             .title(gtk::glib::markup_escape_text(&folder.path).as_str())
-            .active(grant.folder_allowed(&folder.path, folder.kind))
-            .sensitive(!grant.full || !AccountGrant::full_covers(folder.kind))
+            .active(crate::config::folder_allowed(
+                &grant,
+                &folder.path,
+                folder.kind,
+            ))
+            .sensitive(!grant.full || !crate::config::full_covers(folder.kind))
             .build();
         let state = state.clone();
         let address = address.to_string();

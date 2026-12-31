@@ -49,7 +49,11 @@ pub(super) fn build_row(
     name.set_xalign(0.0);
     name.set_hexpand(true);
     name.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
-    name.set_tooltip_text(Some(&format!("{} — {}", item.subject, item.human_size())));
+    name.set_tooltip_text(Some(&format!(
+        "{} — {}",
+        item.subject,
+        crate::models::gallery_item_human_size(item)
+    )));
     line.append(&name);
 
     let sender_label = gtk::Label::new(Some(&item.from_name));
@@ -86,7 +90,7 @@ pub(super) fn build_row(
     let date = fixed(&date_text(item.timestamp), 110, 0.0);
     line.append(&date);
 
-    let size = fixed(&item.human_size(), 90, 1.0);
+    let size = fixed(&crate::models::gallery_item_human_size(item), 90, 1.0);
     size.add_css_class("numeric");
     line.append(&size);
 

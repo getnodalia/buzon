@@ -137,7 +137,11 @@ impl AppModel {
                         .collect()
                 };
                 match f.folder {
-                    Some(k) => (a.id, Some(paths_of(&[k.kind()])), Vec::new()),
+                    Some(k) => (
+                        a.id,
+                        Some(paths_of(&[crate::config::smart_folder_kind(k)])),
+                        Vec::new(),
+                    ),
                     None => (a.id, None, paths_of(&[FolderKind::Trash, FolderKind::Junk])),
                 }
             })

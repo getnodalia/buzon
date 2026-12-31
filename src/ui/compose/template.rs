@@ -11,12 +11,12 @@ impl Compose {
         if html.trim().is_empty() {
             return;
         }
-        let html = crate::mail::quote::editable_copy_html(
+        let html = buzon_formats::quote::editable_copy_html(
             &buzon_formats::attachment_reminder::without_signature(&html),
         );
         if let Some(kind) = self.editor.source_kind() {
             let text = match kind {
-                SourceKind::Markdown => crate::mail::markdown::from_html(&html),
+                SourceKind::Markdown => buzon_formats::markdown::from_html(&html),
                 SourceKind::Html => html,
             };
             self.editor

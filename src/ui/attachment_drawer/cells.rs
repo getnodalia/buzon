@@ -236,7 +236,7 @@ pub(super) fn build_list_row(
     name.set_xalign(0.0);
     row.append(&name);
 
-    let size = gtk::Label::new(Some(&att.human_size()));
+    let size = gtk::Label::new(Some(&crate::models::attachment_human_size(att)));
     size.add_css_class("dim-label");
     size.add_css_class("caption");
     size.set_valign(gtk::Align::Center);

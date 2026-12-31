@@ -307,7 +307,7 @@ impl Preferences {
             .set_selected(start_view_index(init.start_view));
         let sort_labels: Vec<String> = crate::config::FolderSort::ALL
             .iter()
-            .map(|s| s.label())
+            .map(|&s| crate::config::folder_sort_label(s))
             .collect();
         let sort_labels: Vec<&str> = sort_labels.iter().map(String::as_str).collect();
         widgets

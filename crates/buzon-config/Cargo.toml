@@ -1,0 +1,18 @@
+[package]
+name = "buzon-config"
+version = "0.1.0"
+edition = "2021"
+description = "Configuration schemas, TOML persistence, filters, and smart folders for Buzón"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[features]
+beta = []
+
+[dependencies]
+buzon-formats = { path = "../buzon-formats" }
+dirs = "5"
+getrandom = "0.4"
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+tracing = "0.1"
