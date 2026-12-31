@@ -7,20 +7,24 @@
 //! are built from, sending the same messages, so what a click does is one thing
 //! in both. The icon rail and the empty state stay GTK's.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use buzon_nui::look;
-use buzon_nui::sidebar::{Action, Entry, Model, Row};
-use egui::Color32;
+use buzon_nui::list::Face;
+use buzon_nui::sidebar::{Action, Entry, Mark, Model, Row};
+use buzon_nui::{list, look, sidebar};
+use egui::{Color32, Pos2};
 
 use super::account_section::account_menu_items;
+use super::dnd::{dragged_folder, folder_drop_zone, FolderDrop};
 use super::menus::{folder_menu_items, folder_sort_menu, show_sidebar_menu};
 use super::tree::{folder_depth, hidden_by_collapse, is_main_row, nests_in_inbox, path_is_under};
 use super::types::{row_title, select_msg, toggle_msg, UnifiedRow};
 use super::unified::{inbox_menu_items, unified_menu_items};
+use super::widgets::account_gravatar;
 use super::*;
-use crate::ui::nui::{Surface, Themed};
+use crate::ui::contacts_page::{dragged_contacts, DropOn};
+use crate::ui::nui::{upload, Surface, Themed};
 
 type Act = Rc<dyn Fn()>;
 type Menu = Rc<dyn Fn(&gtk::Widget, f64, f64)>;
@@ -33,6 +37,26 @@ struct Line {
     fold: Option<Act>,
     menu: Option<Menu>,
     drop: Option<Drop>,
+    /// Mail can be dropped here; the Folders heading takes only folders.
+    refuses_mail: bool,
+    /// What a drag of this row carries.
+    drag: Option<(String, String)>,
+    /// A folder of an account, for placing a folder dragged over it.
+    folder: Option<Rc<FolderAt>>,
+    /// Where contacts dropped here go.
+    contacts: Option<DropOn>,
+    /// The folded account a drag resting here opens.
+    expand: Option<u32>,
+}
+
+/// A folder's place in its account's list, as a dragged folder needs it.
+struct FolderAt {
+    account: u32,
+    folder: Folder,
+    /// The folders that list can nest others under.
+    parents: Rc<Vec<String>>,
+    hierarchy: FolderHierarchy,
+    depth: usize,
 }
 
 /// The view's model, and what each of its ids stands for.
@@ -40,6 +64,8 @@ struct Line {
 struct Shown {
     model: Model,
     lines: Vec<Line>,
+    /// Account pictures, for the frame to upload: the entry each is for.
+    faces: Vec<(usize, String, gtk::gdk::Texture)>,
 }
 
 impl Shown {
@@ -80,14 +106,28 @@ impl NuiSidebar {
         let shown: Rc<RefCell<Shown>> = Default::default();
         let drawn = shown.clone();
         let out = sender.clone();
+        let mark: Rc<Cell<Option<Mark>>> = Default::default();
+        let marked = mark.clone();
         let area: Rc<RefCell<Option<gtk::Widget>>> = Default::default();
         let anchor = area.clone();
         let mut themed = Themed::default();
         let surface = Surface::new(look::fonts(), move |ui| {
             // Nothing behind it: the window's ground, themed as it may be.
             let look = themed.of(ui);
+            {
+                let mut shown = drawn.borrow_mut();
+                let Shown { model, faces, .. } = &mut *shown;
+                model.mark = marked.get();
+                for (at, key, texture) in faces.iter() {
+                    if let Some(handle) = upload(ui.ctx(), key, texture) {
+                        if let Some(Entry::Account { face, .. }) = model.entries.get_mut(*at) {
+                            *face = Face::Picture(handle);
+                        }
+                    }
+                }
+            }
             let mut actions = Vec::new();
-            buzon_nui::sidebar::show(ui, look, &drawn.borrow().model, &mut actions);
+            sidebar::show(ui, look, &drawn.borrow().model, &mut actions);
             for action in actions {
                 perform(&drawn, &out, &anchor, action);
             }
@@ -95,32 +135,8 @@ impl NuiSidebar {
         surface.area.set_vexpand(true);
         *area.borrow_mut() = Some(surface.area.clone().upcast());
 
-        let drop = gtk::DropTarget::new(gtk::glib::types::Type::STRING, gtk::gdk::DragAction::MOVE);
-        let lines = shown.clone();
-        let target = Rc::downgrade(&surface);
-        drop.connect_drop(move |_, value, x, y| {
-            let Some(surface) = target.upgrade() else {
-                return false;
-            };
-            let at = egui::pos2(x as f32, y as f32);
-            let Some(id) = buzon_nui::sidebar::row_at(&surface.context(), at) else {
-                return false;
-            };
-            let drop = lines
-                .borrow()
-                .lines
-                .get(id as usize)
-                .and_then(|l| l.drop.clone());
-            match (drop, value.get::<String>()) {
-                // Only messages: folders are moved from the classic sidebar.
-                (Some(drop), Ok(payload)) if payload.starts_with("buzon-move\t") => {
-                    drop(payload);
-                    true
-                }
-                _ => false,
-            }
-        });
-        surface.area.add_controller(drop);
+        wire_drop(&surface, &shown, &mark, sender);
+        wire_drag(&surface, &shown);
 
         let redraw = Rc::downgrade(&surface);
         ndl::StyleManager::default().connect_dark_notify(move |_| {
@@ -176,6 +192,236 @@ fn perform(
         // The window's header has the menu (`Model::bare`).
         Action::Menu => {}
     }
+}
+
+/// What a drag held at `pos` would do, and how it is shown.
+fn aim(
+    surface: &Surface,
+    shown: &Shown,
+    payload: &str,
+    pos: Pos2,
+) -> Option<(u64, FolderDrop, Mark)> {
+    let ctx = surface.context();
+    let (id, rect) = sidebar::placed_at(&ctx, pos)?;
+    let line = shown.lines.get(id as usize)?;
+    let into = Some((id, FolderDrop::Into, Mark::Into(id)));
+    if payload.starts_with("buzon-move\t") {
+        return into.filter(|_| line.drop.is_some() && !line.refuses_mail);
+    }
+    if dragged_contacts(payload).is_some() {
+        return into.filter(|_| line.contacts.is_some());
+    }
+    dragged_folder(payload)?;
+    let Some(at) = &line.folder else {
+        return into.filter(|_| line.drop.is_some());
+    };
+    let frac = f64::from((pos.y - rect.top()) / rect.height().max(1.0)).clamp(0.0, 1.0);
+    let zone = folder_drop_zone(
+        payload,
+        at.account,
+        &at.folder,
+        &at.parents,
+        &at.hierarchy,
+        frac,
+    );
+    let depth = at.depth;
+    match zone {
+        FolderDrop::Refuse => None,
+        FolderDrop::Into => into,
+        FolderDrop::Before => {
+            let y = rect.top() - 0.5;
+            Some((id, zone, Mark::Line { y, depth }))
+        }
+        FolderDrop::After => {
+            // Past the sub-folders shown under it, which is where it lands.
+            let mut y = rect.bottom() + 0.5;
+            for (next, line) in shown.lines.iter().enumerate().skip(id as usize + 1) {
+                let under = line.folder.as_ref().is_some_and(|f| {
+                    f.account == at.account
+                        && path_is_under(&f.folder.path, &at.folder.path, &at.hierarchy)
+                });
+                if !under {
+                    break;
+                }
+                if let Some(last) = sidebar::rect_of(&ctx, next as u64) {
+                    y = last.bottom() + 0.5;
+                }
+            }
+            Some((id, zone, Mark::Line { y, depth }))
+        }
+    }
+}
+
+/// Whether Ctrl is held: on Wayland a drop's own event carries no keys.
+fn control_held(target: &gtk::DropTarget) -> bool {
+    let keyboard = target
+        .widget()
+        .and_then(|w| w.display().default_seat())
+        .and_then(|seat| seat.keyboard());
+    let state = keyboard
+        .map(|k| k.modifier_state())
+        .unwrap_or(target.current_event_state());
+    (state | target.current_event_state()).contains(gtk::gdk::ModifierType::CONTROL_MASK)
+}
+
+/// Mail, folders and contacts dropped on the rows.
+fn wire_drop(
+    surface: &Rc<Surface>,
+    shown: &Rc<RefCell<Shown>>,
+    mark: &Rc<Cell<Option<Mark>>>,
+    sender: &ComponentSender<Sidebar>,
+) {
+    use gtk::gdk::DragAction;
+
+    let drop = gtk::DropTarget::new(
+        gtk::glib::types::Type::STRING,
+        DragAction::MOVE | DragAction::COPY,
+    );
+    // Read as the drag comes in, so the hover can tell a folder from mail.
+    drop.set_preload(true);
+    // The account a resting drag is about to open, and its timer.
+    let resting: Rc<RefCell<Option<(u32, gtk::glib::SourceId)>>> = Default::default();
+    let rest = {
+        let resting = resting.clone();
+        let input = sender.input_sender().clone();
+        move |account: Option<u32>| {
+            if resting.borrow().as_ref().map(|(a, _)| *a) == account {
+                return;
+            }
+            if let Some((_, timer)) = resting.borrow_mut().take() {
+                timer.remove();
+            }
+            let Some(account) = account else { return };
+            let (held, input) = (resting.clone(), input.clone());
+            let wait = std::time::Duration::from_millis(500);
+            let timer = gtk::glib::timeout_add_local_once(wait, move || {
+                held.borrow_mut().take();
+                let _ = input.send(SidebarInput::ExpandForDrop(account));
+            });
+            *resting.borrow_mut() = Some((account, timer));
+        }
+    };
+
+    let target = Rc::downgrade(surface);
+    let lines = shown.clone();
+    let marked = mark.clone();
+    let hover = rest.clone();
+    drop.connect_motion(move |t, x, y| {
+        let Some(surface) = target.upgrade() else {
+            return DragAction::empty();
+        };
+        let pos = egui::pos2(x as f32, y as f32);
+        let payload = t
+            .value()
+            .and_then(|v| v.get::<String>().ok())
+            .unwrap_or_default();
+        let shown = lines.borrow();
+        hover(
+            sidebar::placed_at(&surface.context(), pos)
+                .and_then(|(id, _)| shown.lines.get(id as usize)?.expand),
+        );
+        let aimed = aim(&surface, &shown, &payload, pos);
+        marked.set(aimed.map(|(.., mark)| mark));
+        surface.redraw();
+        match aimed {
+            None => DragAction::empty(),
+            Some(_) if dragged_contacts(&payload).is_some() && !control_held(t) => DragAction::COPY,
+            Some(_) => DragAction::MOVE,
+        }
+    });
+    let target = Rc::downgrade(surface);
+    let marked = mark.clone();
+    let left = rest.clone();
+    drop.connect_leave(move |_| {
+        left(None);
+        marked.set(None);
+        if let Some(surface) = target.upgrade() {
+            surface.redraw();
+        }
+    });
+    let target = Rc::downgrade(surface);
+    let lines = shown.clone();
+    let marked = mark.clone();
+    let input = sender.input_sender().clone();
+    drop.connect_drop(move |t, value, x, y| {
+        rest(None);
+        marked.set(None);
+        let Some((surface, payload)) = target.upgrade().zip(value.get::<String>().ok()) else {
+            return false;
+        };
+        surface.redraw();
+        let pos = egui::pos2(x as f32, y as f32);
+        // Taken out first: what is sent may rebuild the model.
+        let found = {
+            let shown = lines.borrow();
+            aim(&surface, &shown, &payload, pos).and_then(|(id, zone, _)| {
+                let line = shown.lines.get(id as usize)?;
+                Some((zone, line.clone()))
+            })
+        };
+        let Some((zone, line)) = found else {
+            return false;
+        };
+        if let Some(keys) = dragged_contacts(&payload) {
+            let Some(on) = line.contacts else {
+                return false;
+            };
+            let _ = input.send(SidebarInput::ContactTreeDrop {
+                keys,
+                on,
+                moving: control_held(t),
+            });
+            return true;
+        }
+        match zone {
+            FolderDrop::Before | FolderDrop::After => {
+                let Some(((_, path, _), at)) = dragged_folder(&payload).zip(line.folder) else {
+                    return false;
+                };
+                let _ = input.send(SidebarInput::ReorderFolder {
+                    account_id: at.account,
+                    path: path.to_string(),
+                    target: at.folder.path.clone(),
+                    after: zone == FolderDrop::After,
+                });
+                true
+            }
+            _ => line.drop.map(|drop| drop(payload)).is_some(),
+        }
+    });
+    surface.area.add_controller(drop);
+}
+
+/// Picking a folder up, to move it or put it in another place.
+fn wire_drag(surface: &Rc<Surface>, shown: &Rc<RefCell<Shown>>) {
+    let drag = gtk::DragSource::new();
+    drag.set_actions(gtk::gdk::DragAction::MOVE);
+    let held: Rc<RefCell<String>> = Default::default();
+
+    let target = Rc::downgrade(surface);
+    let lines = shown.clone();
+    let taken = held.clone();
+    drag.connect_prepare(move |_, x, y| {
+        let surface = target.upgrade()?;
+        let at = egui::pos2(x as f32, y as f32);
+        // A press on the scroll bar drags that, not the row beside it.
+        if at.x >= surface.area.width() as f32 - list::BAR {
+            return None;
+        }
+        let id = sidebar::row_at(&surface.context(), at)?;
+        let (payload, name) = lines.borrow().lines.get(id as usize)?.drag.clone()?;
+        taken.replace(name);
+        Some(gtk::gdk::ContentProvider::for_value(&payload.to_value()))
+    });
+    drag.connect_drag_begin(move |_, drag| {
+        // The card a dragged message is drawn as, holding the folder's name.
+        let card = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        card.add_css_class("message-drag-card");
+        card.append(&gtk::Image::from_icon_name("folder-symbolic"));
+        card.append(&gtk::Label::new(Some(&held.borrow())));
+        gtk::DragIcon::for_drag(drag).set_child(Some(&card));
+    });
+    surface.area.add_controller(drag);
 }
 
 fn icon_of(kind: FolderKind) -> &'static str {
@@ -556,6 +802,10 @@ impl Sidebar {
                         continue;
                     }
                     let said = &node.label;
+                    let menu = said.menu.clone().map(|sections| -> Menu {
+                        Rc::new(move |anchor, x, y| show_context_menu(anchor, x, y, sections()))
+                    });
+                    let contacts = said.drop_on.clone();
                     let chosen = self.selected == Sel::ContactScope(scope.clone());
                     let scope = scope.clone();
                     let fold = said.fold.clone();
@@ -576,6 +826,8 @@ impl Sidebar {
                             fold: fold.map(|key| {
                                 send(sender, move || SidebarInput::ToggleContactNode(key.clone()))
                             }),
+                            menu,
+                            contacts,
                             ..Line::default()
                         },
                     );
@@ -633,9 +885,29 @@ impl Sidebar {
         let line = out.line(Line {
             fold: Some(send(sender, move || SidebarInput::ToggleCollapseLocal(id))),
             menu: Some(menu(sender, items)),
+            expand: folded.then_some(id),
             ..Line::default()
         });
+        // Its own Gravatar, picture or emoji, as the classic header shows.
+        let email = &section.account.email;
+        let picture = account_gravatar(email).or_else(|| {
+            let path = section.avatar.as_ref()?;
+            crate::ui::initials::avatar_texture(path)
+        });
+        let emoji = section.emoji.as_deref().filter(|e| !e.is_empty());
+        let face = match (&picture, emoji) {
+            (None, Some(emoji)) => Face::Emoji(
+                emoji.to_string(),
+                colour(&section.color).unwrap_or(Color32::GRAY),
+            ),
+            _ => Face::Initials,
+        };
+        if let Some(texture) = picture {
+            let at = out.model.entries.len();
+            out.faces.push((at, format!("account:{email}"), texture));
+        }
         out.model.entries.push(Entry::Account {
+            face,
             id: line,
             name: account_name(section),
             address: if section.account.is_local() {
@@ -668,6 +940,10 @@ impl Sidebar {
             .filter(|f| f.kind == FolderKind::Custom)
             .collect();
         let shut = self.tree_collapsed.get(&id).cloned().unwrap_or_default();
+        let paths = |folders: &[&Folder]| -> Rc<Vec<String>> {
+            Rc::new(folders.iter().map(|f| f.path.clone()).collect())
+        };
+        let (main_parents, own_parents) = (paths(&inside), paths(&own));
 
         for (i, folder) in main.iter().enumerate() {
             let nested = folder.kind == FolderKind::Custom;
@@ -688,7 +964,19 @@ impl Sidebar {
                 0
             };
             let folds = parent.then(|| !shut.contains(&folder.path));
-            self.nui_folder(out, section, folder, i, depth, folds, sender);
+            let drag = if nested {
+                Some("buzon-folder")
+            } else {
+                (main.len() > 1).then_some("buzon-folder-main")
+            };
+            let place = Place {
+                index: i,
+                depth,
+                folds,
+                drag,
+                parents: &main_parents,
+            };
+            self.nui_folder(out, section, folder, place, sender);
         }
 
         if !self.tags.is_empty() {
@@ -734,6 +1022,7 @@ impl Sidebar {
                         );
                     })),
                     drop: Some(dropped(sender, id, String::new())),
+                    refuses_mail: true,
                     ..Line::default()
                 },
             );
@@ -745,7 +1034,14 @@ impl Sidebar {
                     let parent = own.iter().any(|g| path_is_under(&g.path, &folder.path, h));
                     let folds = parent.then(|| !shut.contains(&folder.path));
                     let depth = folder_depth(folder, &own, h);
-                    self.nui_folder(out, section, folder, main.len() + i, depth, folds, sender);
+                    let place = Place {
+                        index: main.len() + i,
+                        depth,
+                        folds,
+                        drag: Some("buzon-folder"),
+                        parents: &own_parents,
+                    };
+                    self.nui_folder(out, section, folder, place, sender);
                 }
             }
         }
@@ -771,19 +1067,22 @@ impl Sidebar {
         }
     }
 
-    /// A folder of an account; `index` is its place in the section's folders,
-    /// which is what picking it says.
-    #[allow(clippy::too_many_arguments)]
+    /// A folder of an account.
     fn nui_folder(
         &self,
         out: &mut Shown,
         section: &SectionData,
         folder: &Folder,
-        index: usize,
-        depth: usize,
-        folds: Option<bool>,
+        place: Place,
         sender: &ComponentSender<Self>,
     ) {
+        let Place {
+            index,
+            depth,
+            folds,
+            drag,
+            parents,
+        } = place;
         let id = section.account.id;
         let index = index as i32;
         let filtered = section.filtered.iter().any(|f| f.id == folder.id);
@@ -832,9 +1131,33 @@ impl Sidebar {
                 }),
                 menu: Some(menu(sender, items)),
                 drop: Some(dropped(sender, id, folder.path.clone())),
+                drag: drag.map(|kind| {
+                    let payload = format!("{kind}\t{id}\t{}", folder.path);
+                    (payload, folder.name.clone())
+                }),
+                folder: Some(Rc::new(FolderAt {
+                    account: id,
+                    folder: folder.clone(),
+                    parents: parents.clone(),
+                    hierarchy: section.hierarchy.clone(),
+                    depth,
+                })),
+                ..Line::default()
             },
         );
     }
+}
+
+/// Where a folder's row stands.
+struct Place<'a> {
+    /// Its place in the section's folders, which is what picking it says.
+    index: usize,
+    depth: usize,
+    folds: Option<bool>,
+    /// What kind of folder drag it starts, when it can be picked up.
+    drag: Option<&'static str>,
+    /// The folders its list can nest others under.
+    parents: &'a Rc<Vec<String>>,
 }
 
 /// Sends the sidebar what `message` makes.

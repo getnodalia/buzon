@@ -3,6 +3,8 @@
 //! shows; contacts dragged from the list are copied onto a book (moved, with
 //! Ctrl held) or put in a group.
 
+use std::rc::Rc;
+
 use ndl::prelude::*;
 
 use crate::i18n::{i18n, ni18n_f};
@@ -39,7 +41,14 @@ pub(super) struct TreeLabel {
     pub(super) count: Option<usize>,
     /// The key that folds what is under it, when something is.
     pub(super) fold: Option<String>,
+    /// What its menu offers.
+    pub(super) menu: Option<Sections>,
+    /// Where contacts dragged onto it go.
+    pub(super) drop_on: Option<DropOn>,
 }
+
+/// A menu's sections, made each time it opens.
+pub(super) type Sections = Rc<dyn Fn() -> Vec<Vec<MenuEntry>>>;
 
 /// The key that folds a book's groups.
 fn book_key(uid: &str) -> String {
@@ -147,6 +156,7 @@ pub(super) fn fill(
             depth: 0,
             count: (!directories).then_some(total),
             fold: Some(fold.clone()),
+            ..TreeLabel::default()
         };
         out.layout.push(slider(&r, Vec::new(), folded, said));
         out.rows.push((ContactScope::Account(key.to_string()), r));
@@ -224,11 +234,13 @@ impl Ctx<'_> {
         let r = row(
             &book.name, &place, &tip, icon, count, lead, depth, collapsed, inset,
         );
-        if book.writable && !book.directory {
-            drop_target(&r, DropOn::Book(book.uid.clone()), input);
+        let drop_on = (book.writable && !book.directory).then(|| DropOn::Book(book.uid.clone()));
+        if let Some(on) = &drop_on {
+            drop_target(&r, on.clone(), input);
         }
-        if !book.directory {
-            book_menu(&r, book, input);
+        let menu = (!book.directory).then(|| book_menu(book, input));
+        if let Some(menu) = &menu {
+            menu_on(&r, menu.clone());
         }
         list.append(&r);
         let said = TreeLabel {
@@ -236,6 +248,8 @@ impl Ctx<'_> {
             depth,
             count,
             fold: (!book.groups.is_empty()).then(|| key.clone()),
+            menu,
+            drop_on,
         };
         out.layout.push(slider(&r, under.clone(), folded, said));
         out.rows.push((ContactScope::Book(book.uid.clone()), r));
@@ -263,15 +277,12 @@ impl Ctx<'_> {
             false,
             inset,
         );
-        if g.editable {
-            drop_target(
-                &r,
-                DropOn::Group {
-                    book: g.book.clone(),
-                    uid: g.uid.clone(),
-                },
-                input,
-            );
+        let drop_on = g.editable.then(|| DropOn::Group {
+            book: g.book.clone(),
+            uid: g.uid.clone(),
+        });
+        if let Some(on) = &drop_on {
+            drop_target(&r, on.clone(), input);
         }
         let (s, book, uid, editable, any) = (
             input.clone(),
@@ -280,7 +291,7 @@ impl Ctx<'_> {
             g.editable,
             g.count > 0,
         );
-        menu_on(&r, move || {
+        let menu: Sections = Rc::new(move || {
             let act = |action: TreeAction| {
                 let s = s.clone();
                 move || {
@@ -317,12 +328,15 @@ impl Ctx<'_> {
             .icon("user-trash-symbolic");
             vec![first, vec![delete]]
         });
+        menu_on(&r, menu.clone());
         list.append(&r);
         let said = TreeLabel {
             name: g.name.clone(),
             depth,
             count: Some(g.count),
             fold: None,
+            menu: Some(menu),
+            drop_on,
         };
         out.layout.push(slider(&r, under.to_vec(), folded, said));
         out.rows.push((
@@ -337,14 +351,14 @@ impl Ctx<'_> {
 
 /// A book's menu: a new contact or group in it, when it takes them, and
 /// renaming it in Buzón.
-fn book_menu(r: &gtk::ListBoxRow, book: &TreeBook, input: &relm4::Sender<SidebarInput>) {
+fn book_menu(book: &TreeBook, input: &relm4::Sender<SidebarInput>) -> Sections {
     let (s, uid, writable, groups) = (
         input.clone(),
         book.uid.clone(),
         book.writable,
         book.takes_groups,
     );
-    menu_on(r, move || {
+    Rc::new(move || {
         let act = |action: TreeAction| {
             let s = s.clone();
             move || {
@@ -372,7 +386,7 @@ fn book_menu(r: &gtk::ListBoxRow, book: &TreeBook, input: &relm4::Sender<Sidebar
         )
         .icon("document-edit-symbolic")]);
         sections
-    });
+    })
 }
 
 /// The key that folds an account's books.
@@ -503,7 +517,7 @@ fn row(
 }
 
 /// A right-click menu on `row`, made by `sections` each time it opens.
-fn menu_on(row: &gtk::ListBoxRow, sections: impl Fn() -> Vec<Vec<MenuEntry>> + 'static) {
+fn menu_on(row: &gtk::ListBoxRow, sections: Sections) {
     let click = gtk::GestureClick::new();
     click.set_button(3);
     click.connect_pressed(move |gesture, _, x, y| {

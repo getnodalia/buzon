@@ -6,10 +6,11 @@
 
 use buzon_i18n::i18n;
 use egui::{
-    pos2, vec2, Color32, CornerRadius, CursorIcon, Id, Pos2, Rect, Role, ScrollArea, Sense, Stroke,
-    StrokeKind, Ui, UiBuilder, WidgetInfo,
+    pos2, vec2, Align2, Color32, CornerRadius, CursorIcon, Id, Pos2, Rect, Role, ScrollArea, Sense,
+    Stroke, StrokeKind, Ui, UiBuilder, WidgetInfo,
 };
 
+use crate::list::Face;
 use crate::look::Look;
 use crate::widgets::{avatar, avatar_in, icon, icon_button, pill, text, text_right};
 use crate::Icon;
@@ -35,6 +36,8 @@ pub enum Entry {
         open: bool,
         /// The account's own colour, for its initials.
         colour: Option<Color32>,
+        /// A picture or an emoji of its own, in place of the initials.
+        face: Face,
     },
     Gap,
 }
@@ -62,6 +65,17 @@ pub struct Model {
     pub places: Vec<Row>,
     /// The window has its own refresh button and menu above, so leave them out.
     pub bare: bool,
+    /// Where something dragged over the sidebar would land.
+    pub mark: Option<Mark>,
+}
+
+/// Where a drop would land.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Mark {
+    /// Into the row.
+    Into(u64),
+    /// In a gap, at `y`, indented `depth` levels.
+    Line { y: f32, depth: usize },
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -84,6 +98,23 @@ pub fn row_at(ctx: &egui::Context, pos: Pos2) -> Option<u64> {
             .and_then(|rows| rows.into_iter().find(|(_, r)| r.contains(pos)))
     })
     .map(|(id, _)| id)
+}
+
+/// The row under `pos` in the last frame, and where it was drawn.
+pub fn placed_at(ctx: &egui::Context, pos: Pos2) -> Option<(u64, Rect)> {
+    ctx.data(|d| {
+        d.get_temp::<Vec<(u64, Rect)>>(placed())
+            .and_then(|rows| rows.into_iter().find(|(_, r)| r.contains(pos)))
+    })
+}
+
+/// Where row `id` was drawn in the last frame.
+pub fn rect_of(ctx: &egui::Context, id: u64) -> Option<Rect> {
+    ctx.data(|d| {
+        d.get_temp::<Vec<(u64, Rect)>>(placed())
+            .and_then(|rows| rows.into_iter().find(|(row, _)| *row == id))
+    })
+    .map(|(_, r)| r)
 }
 
 fn placed() -> Id {
@@ -155,8 +186,21 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
                         address,
                         open,
                         colour,
-                    } => account(ui, look, (*id, *colour), name, address, *open, actions),
+                        face,
+                    } => account(
+                        ui,
+                        look,
+                        (*id, *colour),
+                        face,
+                        name,
+                        address,
+                        *open,
+                        actions,
+                    ),
                 }
+            }
+            if let Some(mark) = model.mark {
+                mark_drop(ui, look, mark);
             }
         });
     });
@@ -179,6 +223,28 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
             }
         },
     );
+}
+
+/// Outlines the row, or draws the gap, a drop would go to.
+fn mark_drop(ui: &Ui, look: &Look, mark: Mark) {
+    match mark {
+        Mark::Into(id) => {
+            if let Some(rect) = rect_of(ui.ctx(), id) {
+                ui.painter().rect_stroke(
+                    rect,
+                    CornerRadius::same(16),
+                    Stroke::new(2.0, look.accent),
+                    StrokeKind::Inside,
+                );
+            }
+        }
+        Mark::Line { y, depth } => {
+            let area = ui.max_rect();
+            let from = area.left() + 18.0 + depth as f32 * 18.0;
+            ui.painter()
+                .hline(from..=area.right() - 8.0, y, Stroke::new(2.0, look.accent));
+        }
+    }
 }
 
 /// Refresh, the name, the menu.
@@ -336,10 +402,12 @@ fn group(ui: &mut Ui, look: &Look, id: u64, name: &str, open: bool, actions: &mu
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn account(
     ui: &mut Ui,
     look: &Look,
     (id, colour): (u64, Option<Color32>),
+    own: &Face,
     name: &str,
     address: &str,
     open: bool,
@@ -347,11 +415,28 @@ fn account(
 ) {
     let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 42.0), Sense::click());
     response.widget_info(|| WidgetInfo::selected(Role::Button, true, open, name.to_owned()));
+    note(ui, id, rect);
     let y = rect.center().y;
     let face = pos2(rect.left() + 18.0, y);
-    match colour {
-        Some(colour) => avatar_in(ui, look, face, 12.0, name, colour),
-        None => avatar(ui, look, face, 12.0, name),
+    let disc = Rect::from_center_size(face, vec2(24.0, 24.0));
+    match (own, colour) {
+        (Face::Picture(picture), _) => {
+            egui::Image::from_texture(picture)
+                .corner_radius(CornerRadius::same(12))
+                .paint_at(ui, disc);
+        }
+        (Face::Emoji(emoji, fill), _) => {
+            avatar_in(ui, look, face, 12.0, "", *fill);
+            ui.painter().text(
+                face,
+                Align2::CENTER_CENTER,
+                emoji,
+                look.regular(13.0),
+                Color32::WHITE,
+            );
+        }
+        (_, Some(colour)) => avatar_in(ui, look, face, 12.0, name, colour),
+        _ => avatar(ui, look, face, 12.0, name),
     }
     let width = rect.width() - 62.0;
     text(
