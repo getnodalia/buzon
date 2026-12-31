@@ -220,3 +220,29 @@ pub(crate) fn tag(ui: &Ui, look: &Look, right_middle: Pos2, name: &str, dot: Col
     );
     width
 }
+
+/// Nothing to show: what that means and what to do about it.
+pub(crate) fn empty(ui: &Ui, look: &Look, area: Rect, name: Icon, title: &str, why: &str) {
+    let at = area.center();
+    ui.painter()
+        .circle_filled(pos2(at.x, at.y - 44.0), 32.0, look.sunken);
+    icon(
+        ui.painter(),
+        pos2(at.x, at.y - 44.0),
+        28.0,
+        name,
+        look.quiet,
+    );
+    for (text, font, ink, dy) in [
+        (title, look.strong(15.0), look.ink, 8.0),
+        (why, look.regular(13.0), look.quiet, 32.0),
+    ] {
+        ui.painter().text(
+            pos2(at.x, at.y + dy),
+            Align2::CENTER_CENTER,
+            text,
+            font,
+            ink,
+        );
+    }
+}

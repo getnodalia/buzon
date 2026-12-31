@@ -8,6 +8,7 @@
 //! The body of a message is web content, so the reader only reserves its place
 //! (see [`reader::Body`]) for the host to put a web view there.
 
+pub mod about;
 pub mod composer;
 pub mod contacts;
 pub mod dialog;
@@ -19,6 +20,7 @@ pub mod menu;
 pub mod preferences;
 pub mod reader;
 pub mod sidebar;
+pub mod toast;
 pub mod welcome;
 mod widgets;
 pub mod window;

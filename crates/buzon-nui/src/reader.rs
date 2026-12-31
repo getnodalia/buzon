@@ -64,6 +64,8 @@ pub struct Model {
     pub messages: Vec<Message>,
     /// Who a reply would go to.
     pub reply_to: String,
+    /// What to say in place of a conversation, when none is open.
+    pub empty: Option<(String, String)>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -106,6 +108,10 @@ pub fn show(
     actions: &mut Vec<Action>,
 ) -> Vec<Slot> {
     let area = ui.max_rect();
+    if let Some((title, why)) = &model.empty {
+        crate::widgets::empty(ui, look, area, "view-reading", title, why);
+        return Vec::new();
+    }
     toolbar(ui, look, model, area, controls, actions);
     let mut slots = Vec::new();
     let reply = 68.0;

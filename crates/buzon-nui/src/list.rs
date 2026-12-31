@@ -48,6 +48,8 @@ pub struct Model {
     pub unread: String,
     pub filtering: bool,
     pub days: Vec<Day>,
+    /// What to say when there is nothing to list, and why.
+    pub empty: Option<(String, String)>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -117,6 +119,10 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
     }
 
     let body = Rect::from_min_max(pos2(area.left(), area.top() + HEADER), area.max);
+    if let Some((title, why)) = &model.empty {
+        crate::widgets::empty(ui, look, body, "mail", title, why);
+        return;
+    }
     ui.scope_builder(UiBuilder::new().max_rect(body), |ui| {
         ui.set_clip_rect(body);
         ScrollArea::vertical().show(ui, |ui| {
@@ -149,17 +155,11 @@ pub fn show(ui: &mut Ui, look: &Look, model: &Model, actions: &mut Vec<Action>) 
 fn row(ui: &mut Ui, look: &Look, item: &Item) -> Response {
     let (outer, response) = ui.allocate_exact_size(vec2(ui.available_width(), ROW), Sense::click());
     response.widget_info(|| {
-        let state = if item.unread {
-            i18n("Unread")
-        } else {
-            String::new()
-        };
-        WidgetInfo::selected(
-            Role::Button,
-            true,
-            item.chosen,
-            format!("{state} {}, {}, {}", item.sender, item.subject, item.when),
-        )
+        let mut label = format!("{}, {}, {}", item.sender, item.subject, item.when);
+        if item.unread {
+            label = format!("{}, {label}", i18n("Unread"));
+        }
+        WidgetInfo::selected(Role::Button, true, item.chosen, label)
     });
     if !ui.is_rect_visible(outer) {
         return response;

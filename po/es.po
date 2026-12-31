@@ -10662,3 +10662,21 @@ msgstr "¿Dónde está tu correo?"
 
 msgid "Write"
 msgstr "Escribir"
+
+msgid "Code by"
+msgstr "Código de"
+
+msgid "Mail for the Nodalia suite."
+msgstr "El correo de la suite Nodalia."
+
+msgid "Part of Nodalia"
+msgstr "Parte de Nodalia"
+
+msgid "Report an Issue"
+msgstr "Informar de un problema"
+
+msgid "Version {version}"
+msgstr "Versión {version}"
+
+msgid "What's New"
+msgstr "Novedades"
