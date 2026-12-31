@@ -256,6 +256,47 @@ fn file_found_filters_sorts_truncates_and_caches() {
 }
 
 #[test]
+fn file_found_keeps_the_newest_of_each_folder() {
+    let mut folders = HashMap::new();
+    folders.insert("Inbox".to_string(), (1u32, "G_INBOX".to_string()));
+    folders.insert("Archive".to_string(), (2u32, "G_ARCH".to_string()));
+    let items: Vec<_> = [
+        ("M1", "2026-01-01T10:00:00Z", "G_INBOX"),
+        ("M2", "2026-01-03T10:00:00Z", "G_INBOX"),
+        ("M3", "2025-12-01T10:00:00Z", "G_ARCH"),
+    ]
+    .into_iter()
+    .map(|(id, date, folder)| {
+        let mut item = msg_json(id, date);
+        item["parentFolderId"] = json!(folder);
+        item
+    })
+    .collect();
+
+    let mut uids = HashMap::new();
+    let filed = file_found(
+        &items,
+        1,
+        &["Inbox".to_string(), "Archive".to_string()],
+        1,
+        &folders,
+        &mut uids,
+        None,
+        |_| String::new(),
+    );
+    let mut hits = filed.hits;
+    hits.sort();
+    assert_eq!(filed.found, 3);
+    assert_eq!(
+        hits,
+        vec![
+            ("Archive".to_string(), hash_uid("M3")),
+            ("Inbox".to_string(), hash_uid("M2")),
+        ]
+    );
+}
+
+#[test]
 fn last_verb_due_date_pgp_preview_and_preset_colors() {
     for (verb, expected) in [
         (None, (false, false)),
