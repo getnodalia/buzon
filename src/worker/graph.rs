@@ -1460,6 +1460,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 sent_path,
                 ticket,
             } => {
+                restore_msgid_case(self.cache.as_ref(), &mut message);
                 if let Some(at) = message.send_at {
                     if at > now_unix() {
                         schedule_send(
@@ -1481,7 +1482,6 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         return;
                     }
                 }
-                restore_msgid_case(self.cache.as_ref(), &mut message);
                 let email = match build_email(&self.account, &message) {
                     Ok(e) => e,
                     Err(err) => {
