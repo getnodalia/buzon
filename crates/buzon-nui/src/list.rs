@@ -20,10 +20,21 @@ const RECEIVED: Color32 = Color32::from_rgb(0x2e, 0x9e, 0x50);
 /// Each further line of the message's text.
 const LINE: f32 = 17.0;
 
+/// How far a row is swiped aside, and what letting go there does.
+pub struct Slide {
+    /// How far it has moved, left of its place when negative.
+    pub by: f32,
+    /// The action uncovered deletes; otherwise it archives.
+    pub delete: bool,
+    /// Far enough that letting go acts.
+    pub armed: bool,
+}
+
 /// A conversation, or one message when conversations are off.
 #[derive(Default)]
 pub struct Item {
     pub id: u64,
+    pub slide: Option<Slide>,
     pub sender: String,
     pub subject: String,
     pub preview: String,
@@ -345,6 +356,8 @@ pub struct Rows<'a> {
     pub reveal: Option<usize>,
     /// Lines of the message's text under its subject.
     pub lines: u8,
+    /// The month of a row, named beside the scroll bar while it is dragged.
+    pub month: &'a dyn Fn(usize) -> Option<String>,
 }
 
 /// Where the list is scrolled to.
@@ -353,6 +366,8 @@ pub struct Scrolled {
     pub offset: f32,
     pub page: f32,
     pub total: f32,
+    /// The pointer is on the scroll bar, or dragging it.
+    pub on_bar: bool,
 }
 
 const GAP: f32 = 2.0;
@@ -489,11 +504,115 @@ pub fn rows(
             }
         });
     ui.data_mut(|d| d.insert_temp(placed(), seen));
-    Scrolled {
+    let mut scrolled = Scrolled {
         offset: area.state.clamped_offset().y,
         page: area.inner_rect.height(),
         total: area.content_size.y,
+        on_bar: false,
+    };
+    scrolled.on_bar = scrub(ui, look, list, body, &scrolled);
+    scrolled
+}
+
+/// The width at the list's edge that counts as its scroll bar.
+pub const BAR: f32 = 14.0;
+/// How long the month stays once the bar is let go.
+const LINGER: f64 = 0.7;
+
+/// Names the month in the middle of the view while the scroll bar is dragged,
+/// so a long folder can be browsed back by the year. Answers whether the
+/// pointer is on the bar.
+fn scrub(ui: &Ui, look: &Look, list: &Rows, body: Rect, at: &Scrolled) -> bool {
+    if at.total <= at.page || list.len == 0 {
+        return false;
     }
+    let bar = body.with_min_x(body.right() - BAR);
+    let (held, hover, now) = ui.input(|i| {
+        let held =
+            i.pointer.primary_down() && i.pointer.press_origin().is_some_and(|p| bar.contains(p));
+        let hover = i.pointer.hover_pos().is_some_and(|p| bar.contains(p));
+        (held, hover, i.time)
+    });
+    let key = Id::unique("buzon-list-scrub");
+    if held {
+        ui.data_mut(|d| d.insert_temp(key, now));
+    }
+    let since = ui.data(|d| d.get_temp::<f64>(key)).map(|t| now - t);
+    if let Some(since) = since.filter(|s| *s < LINGER) {
+        if let Some(month) = (list.month)(middle_row(list, at.offset + at.page / 2.0)) {
+            // Level with the middle of the thumb, kept inside the view.
+            let thumb = (at.page / at.total * body.height()).clamp(40.0, body.height().max(40.0));
+            let along = at.offset / (at.total - at.page) * (body.height() - thumb);
+            let galley = ui
+                .painter()
+                .layout_no_wrap(month, look.medium(12.5), look.paper);
+            let size = galley.size() + vec2(24.0, 12.0);
+            let y = (body.top() + along + thumb / 2.0 - size.y / 2.0).clamp(
+                body.top() + 6.0,
+                (body.bottom() - size.y - 6.0).max(body.top() + 6.0),
+            );
+            let pill = Rect::from_min_size(pos2(bar.left() - size.x - 6.0, y), size);
+            ui.painter()
+                .rect_filled(pill, CornerRadius::same(12), look.ink);
+            ui.painter()
+                .galley(pill.center() - galley.size() / 2.0, galley, look.paper);
+            if !held {
+                ui.ctx()
+                    .request_repaint_after(std::time::Duration::from_secs_f64(LINGER - since));
+            }
+        }
+    }
+    held || hover
+}
+
+/// The row at `y` from the top of the list.
+fn middle_row(list: &Rows, y: f32) -> usize {
+    let mut low = 0;
+    let mut high = list.len;
+    while low + 1 < high {
+        let mid = (low + high) / 2;
+        if top_of(list, mid) <= y {
+            low = mid;
+        } else {
+            high = mid;
+        }
+    }
+    low
+}
+
+/// What shows in the room a swiped row leaves.
+fn uncover(ui: &Ui, look: &Look, place: Rect, slide: &Slide) {
+    let wide = slide.by.abs().min(place.width());
+    if wide < 1.0 {
+        return;
+    }
+    let (room, at) = if slide.by < 0.0 {
+        let room = place.with_min_x(place.right() - wide);
+        (room, pos2(place.right() - 34.0, place.center().y))
+    } else {
+        let room = place.with_max_x(place.left() + wide);
+        (room, pos2(place.left() + 34.0, place.center().y))
+    };
+    let (name, label, fill) = if slide.delete {
+        ("delete", i18n("Delete"), look.accent)
+    } else {
+        ("archive", i18n("Archive"), look.quiet)
+    };
+    let painter = ui.painter_at(room);
+    let fill = if slide.armed {
+        fill
+    } else {
+        fill.gamma_multiply(0.55)
+    };
+    painter.rect_filled(room, CornerRadius::same(12), fill);
+    icon(&painter, at - vec2(0.0, 9.0), 16.0, name, look.paper);
+    painter.text(
+        at + vec2(0.0, 11.0),
+        Align2::CENTER_CENTER,
+        label,
+        look.medium(11.5),
+        look.paper,
+    );
 }
 
 /// Draws a row where `ui` is. Also answers the clicks on its dot and on its
@@ -522,6 +641,10 @@ fn row(
         rect.min.x += 18.0;
     }
     let radius = CornerRadius::same(12);
+    if let Some(slide) = &item.slide {
+        uncover(ui, look, rect, slide);
+        rect = rect.translate(vec2(slide.by, 0.0));
+    }
     let painter = ui.painter();
     if item.chosen {
         painter.rect_filled(rect, radius, look.accent_soft);

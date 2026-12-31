@@ -20,7 +20,8 @@ use super::types::MessageListInput;
 use super::BulkAction;
 use crate::models::Importance;
 use crate::ui::message_row::{
-    face_email, face_name, known_picture, name_line, RowData, RowLook, RowShared,
+    face_email, face_name, known_picture, name_line, swipe_progress_px, RowData, RowLook,
+    RowShared, SwipeTracker, SWIPE_ARM, SWIPE_MAX,
 };
 use crate::ui::nui::{upload, Surface, Themed};
 
@@ -44,6 +45,9 @@ struct View {
     face_gen: Cell<u64>,
     /// What to redraw when a picture arrives.
     surface: RefCell<Weak<Surface>>,
+    on_bar: Cell<bool>,
+    /// The message being swiped and how far, left of its place when negative.
+    swipe: Cell<Option<((u32, u32), f32)>>,
 }
 
 pub(super) struct NuiRows {
@@ -72,6 +76,7 @@ impl NuiRows {
         *anchor.borrow_mut() = Some(area.downgrade());
 
         wire_keys(&area, shared, &view, input);
+        wire_swipe(&surface, shared, &view, input);
         wire_drag(&surface, shared);
 
         // A new or changed model: the headings and the questions start over.
@@ -160,11 +165,22 @@ fn draw(
         view.asked.borrow_mut().clear();
     }
     let ctx = ui.ctx().clone();
+    // A list in another order than by date has no month to name.
+    let month = |at: usize| {
+        if !shared.by_date.get() {
+            return None;
+        }
+        let data = shared.model.row(at)?;
+        let latest = data.meta.latest_at.as_ref();
+        let when = latest.map_or(data.msg.timestamp, |l| l.0);
+        Some(crate::datefmt::month_year(when))
+    };
     let rows = Rows {
         len: shared.model.len(),
         heads: heads.as_deref().unwrap_or_default(),
         reveal: view.reveal.take(),
         lines: row_look.preview_lines.min(6) as u8,
+        month: &month,
     };
     let cursor = shared.cursor();
     let mut actions = Vec::new();
@@ -193,6 +209,15 @@ fn draw(
                 .and_then(|hex| Color32::from_hex(&hex).ok());
             let mut item = item_of(&data, &row_look, shared);
             item.id = at as u64;
+            item.slide = view
+                .swipe
+                .get()
+                .filter(|(key, _)| *key == (data.msg.account_id, data.msg.id))
+                .map(|(_, by)| list::Slide {
+                    by,
+                    delete: deletes(by, shared),
+                    armed: f64::from(by.abs()) >= SWIPE_ARM,
+                });
             item.chosen = chosen;
             item.edge = edge;
             item.face = face_of(&ctx, view, &data, &row_look);
@@ -202,6 +227,11 @@ fn draw(
     );
     drop(heads);
 
+    // The whole folder before a drag, as a thumb shrinking under one would
+    // throw the list far down.
+    if view.on_bar.replace(scrolled.on_bar) != scrolled.on_bar && scrolled.on_bar {
+        let _ = input.send(MessageListInput::ShowWholeList);
+    }
     // As `watch_bottom` tells it of the GTK scroller.
     let long = scrolled.total > scrolled.page;
     let bottom = long && scrolled.offset + scrolled.page >= scrolled.total - 1.0;
@@ -493,6 +523,82 @@ impl View {
     }
 }
 
+/// Whether the swipe towards `by` deletes; otherwise it archives (#swipe).
+fn deletes(by: f32, shared: &RowShared) -> bool {
+    (by < 0.0) != shared.swipe_reversed.get()
+}
+
+/// Swiping a row aside, with a drag or two fingers, as the GTK rows take it.
+fn wire_swipe(
+    surface: &Rc<Surface>,
+    shared: &Rc<RowShared>,
+    view: &Rc<View>,
+    input: &relm4::Sender<MessageListInput>,
+) {
+    let from = Rc::downgrade(shared);
+    let distance = move || {
+        let factor = from.upgrade().map_or(1.0, |s| s.swipe_sensitivity.get());
+        SWIPE_MAX * factor
+    };
+
+    let target = Rc::downgrade(surface);
+    let from = Rc::downgrade(shared);
+    let held = view.clone();
+    let update = move |progress: f64| {
+        let Some((surface, shared)) = target.upgrade().zip(from.upgrade()) else {
+            return;
+        };
+        if !shared.swipe_enabled.get() {
+            return;
+        }
+        // The row under the pointer as the swipe starts keeps it.
+        let key = held.swipe.get().map(|(key, _)| key).or_else(|| {
+            let at = list::row_at(&surface.context(), surface.pointer())?;
+            let data = shared.model.row(at as usize)?;
+            Some((data.msg.account_id, data.msg.id))
+        });
+        if let Some(key) = key {
+            let px = swipe_progress_px(progress, shared.swipe_sensitivity.get());
+            held.swipe.set(Some((key, -px as f32)));
+            surface.redraw();
+        }
+    };
+
+    let target = Rc::downgrade(surface);
+    let from = Rc::downgrade(shared);
+    let held = view.clone();
+    let out = input.clone();
+    let end = move || {
+        let Some((surface, shared)) = target.upgrade().zip(from.upgrade()) else {
+            return;
+        };
+        let Some((key, by)) = held.swipe.take() else {
+            return;
+        };
+        surface.redraw();
+        if f64::from(by.abs()) < SWIPE_ARM {
+            return;
+        }
+        let row = shared
+            .model
+            .rows()
+            .iter()
+            .find(|row| (row.msg.account_id, row.msg.id) == key)
+            .map(|row| crate::models::Message::clone(&row.msg));
+        if let Some(message) = row {
+            let _ = out.send(MessageListInput::RowAction {
+                action: if deletes(by, &shared) {
+                    super::RowAction::Delete
+                } else {
+                    super::RowAction::Archive
+                },
+                message: Box::new(message),
+            });
+        }
+    };
+    SwipeTracker::new(&surface.area, distance, update, end);
+}
+
 /// Dragging a row onto a folder, with the same load as a GTK row's drag.
 fn wire_drag(surface: &Rc<Surface>, shared: &Rc<RowShared>) {
     let drag = gtk::DragSource::new();
@@ -505,6 +611,15 @@ fn wire_drag(surface: &Rc<Surface>, shared: &Rc<RowShared>) {
     drag.connect_prepare(move |_, x, y| {
         let (surface, shared) = (target.upgrade()?, from.upgrade()?);
         let at = egui::pos2(x as f32, y as f32);
+        // A press on the scroll bar drags that, not the row beside it.
+        if at.x >= surface.area.width() as f32 - list::BAR {
+            return None;
+        }
+        // Sideways is a swipe's, while rows take them.
+        let moved = surface.pointer() - at;
+        if shared.swipe_enabled.get() && moved.x.abs() > moved.y.abs() {
+            return None;
+        }
         let data = shared
             .model
             .row(list::row_at(&surface.context(), at)? as usize)?;

@@ -79,6 +79,11 @@ impl Surface {
         self.area.queue_render();
     }
 
+    /// Where the pointer was last seen, in the view's points.
+    pub(crate) fn pointer(&self) -> Pos2 {
+        self.pointer.get()
+    }
+
     /// Takes the keyboard.
     pub(crate) fn focus(&self) {
         self.area.grab_focus();
