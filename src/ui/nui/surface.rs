@@ -11,7 +11,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use egui::{pos2, vec2, Event, Modifiers, Pos2};
-use egui_glow::glow;
+use egui_glow::glow::{self, HasContext as _};
 use gtk::{gdk, glib, prelude::*};
 
 /// Builds the frame: the view, and what the person did in it.
@@ -560,22 +560,40 @@ fn cursor_name(cursor: egui::CursorIcon) -> &'static str {
 /// The painter of the context that is current, which is the area's while it renders. GTK loads
 /// OpenGL through libepoxy, so the functions are asked of it.
 /// Whether a surface could draw here: an OpenGL context can be had and egui's
-/// painter made in it.
-pub(super) fn opengl_works() -> bool {
+/// painter made in it. With `on_the_processor` false it also has to be a
+/// graphics card that draws: done by the processor, every frame of these views
+/// takes long enough for the desktop to give up on the window.
+pub(super) fn opengl_works(on_the_processor: bool) -> bool {
     let context = gdk::Display::default()
         .ok_or_else(|| "no display".to_string())
         .and_then(|d| d.create_gl_context().map_err(|e| e.to_string()))
         .and_then(|c| c.realize().map(|_| c).map_err(|e| e.to_string()));
     let works = context.and_then(|context| {
         context.make_current();
-        let made = make_painter().map(|mut painter| painter.destroy());
+        let made = make_painter().and_then(|mut painter| {
+            // SAFETY: the painter's context is the current one.
+            let renderer = unsafe { painter.gl().get_parameter_string(glow::RENDERER) };
+            painter.destroy();
+            if !on_the_processor && draws_on_the_processor(&renderer) {
+                return Err(format!("no graphics card, OpenGL is {renderer}"));
+            }
+            Ok(())
+        });
         gdk::GLContext::clear_current();
         made
     });
     if let Err(why) = &works {
-        tracing::warn!("no OpenGL for Nodalia UI, keeping the GTK interface: {why}");
+        tracing::warn!("keeping the GTK interface instead of Nodalia UI: {why}");
     }
     works.is_ok()
+}
+
+/// Whether OpenGL's renderer is one that draws without a graphics card.
+fn draws_on_the_processor(renderer: &str) -> bool {
+    let renderer = renderer.to_ascii_lowercase();
+    ["llvmpipe", "softpipe", "swrast", "software", "swiftshader"]
+        .iter()
+        .any(|name| renderer.contains(name))
 }
 
 fn make_painter() -> Result<egui_glow::Painter, String> {
@@ -601,4 +619,30 @@ fn make_painter() -> Result<egui_glow::Painter, String> {
         Ok::<_, &str>(gl)
     })?;
     egui_glow::Painter::new(Arc::new(gl), "", None, true).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::draws_on_the_processor;
+
+    #[test]
+    fn a_renderer_without_a_graphics_card_is_told_apart() {
+        for name in [
+            "llvmpipe (LLVM 19.1.7, 256 bits)",
+            "softpipe",
+            "Software Rasterizer",
+            "zink Vulkan 1.4(llvmpipe (LLVM 20.1.2, 256 bits) (MESA_LLVMPIPE))",
+            "Google SwiftShader",
+        ] {
+            assert!(draws_on_the_processor(name), "{name}");
+        }
+        for name in [
+            "AMD Radeon RX 9070 XT (radeonsi, gfx1201, ACO, DRM 3.64)",
+            "Mesa Intel(R) Graphics (ADL GT2)",
+            "NVIDIA GeForce RTX 4070/PCIe/SSE2",
+            "virgl (AMD Radeon Graphics)",
+        ] {
+            assert!(!draws_on_the_processor(name), "{name}");
+        }
+    }
 }
