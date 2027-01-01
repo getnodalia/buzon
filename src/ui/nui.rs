@@ -14,18 +14,18 @@ pub(crate) use surface::Surface;
 
 /// Whether to draw the interface with Nodalia UI, settled once per run.
 ///
-/// It is, unless the desktop can't give it OpenGL or a screen reader is on,
-/// which reads the GTK widgets and not what is drawn: then the GTK interface
-/// stands. `BUZON_NUI=0` asks for that one, and `BUZON_NUI=1` for this one
-/// whatever the screen reader says.
+/// It is, unless no graphics card can draw it or a screen reader is on, which
+/// reads the GTK widgets and not what is drawn: then the GTK interface stands.
+/// `BUZON_NUI=0` asks for that one, and `BUZON_NUI=1` for this one whatever the
+/// screen reader says, even drawn by the processor.
 pub(crate) fn wanted() -> bool {
     static WANTED: OnceLock<bool> = OnceLock::new();
     *WANTED.get_or_init(|| {
         let asked = std::env::var("BUZON_NUI").ok();
         match asked.as_deref() {
             Some("0") => false,
-            Some("1") => surface::opengl_works(),
-            _ => !screen_reader() && surface::opengl_works(),
+            Some("1") => surface::opengl_works(true),
+            _ => !screen_reader() && surface::opengl_works(false),
         }
     })
 }

@@ -3,6 +3,10 @@
 Buzón is the email client of the Nodalia suite: native, written in Rust, with no telemetry,
 remote content blocked by default and credentials kept in the system keyring.
 
+## What's new in 0.4.1
+
+- On a desktop that can't use the graphics card, Buzón keeps the previous design. The new one, drawn by the processor, was very slow there and the window closed by itself
+
 ## What's new in 0.4.0
 
 - A new design, drawn with Nodalia UI: sidebar, message list, reading pane, contacts, attachments, the composer's bar, the Settings categories and adding an account. Without OpenGL, or with a screen reader, the previous design stays; `BUZON_NUI=0` asks for it
